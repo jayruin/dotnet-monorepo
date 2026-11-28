@@ -16,12 +16,8 @@ public static class SharedMetadataSearchFields
         ..GetExportTargetFields(exportTargets),
     ];
 
-    public static MetadataSearchField GetTagField(IReadOnlySet<string> tags) => new()
-    {
-        Aliases = ["tag"],
-        Values = [.. tags],
-        ExactMatch = true,
-    };
+    public static MetadataSearchField GetTagField(IReadOnlySet<string> tags)
+        => new(["tag"], [.. tags], true);
 
     public static ImmutableArray<MetadataSearchField> GetMediaIdFields(MediaFullId mediaFullId) =>
     [
@@ -30,40 +26,18 @@ public static class SharedMetadataSearchFields
         GetPartIdField(mediaFullId.PartId),
     ];
 
-    public static MetadataSearchField GetVendorIdField(string vendorId) => new()
-    {
-        Aliases = [nameof(MediaFullId.VendorId)],
-        Values = [vendorId],
-        ExactMatch = true,
-    };
+    public static MetadataSearchField GetVendorIdField(string vendorId)
+        => new([nameof(MediaFullId.VendorId)], [vendorId], true);
 
-    public static MetadataSearchField GetContentIdField(string contentId) => new()
-    {
-        Aliases = [nameof(MediaFullId.ContentId)],
-        Values = [contentId],
-        ExactMatch = true,
-    };
+    public static MetadataSearchField GetContentIdField(string contentId)
+        => new([nameof(MediaFullId.ContentId)], [contentId], true);
 
-    public static MetadataSearchField GetPartIdField(string partId) => new()
-    {
-        Aliases = [nameof(MediaFullId.PartId)],
-        Values = [partId],
-        ExactMatch = true,
-    };
+    public static MetadataSearchField GetPartIdField(string partId)
+        => new([nameof(MediaFullId.PartId)], [partId], true);
 
     public static ImmutableArray<MetadataSearchField> GetExportTargetFields(IReadOnlyCollection<MediaExportTarget> exportTargets) =>
     [
-        new()
-        {
-            Aliases = [nameof(MediaFormat)],
-            Values = [.. exportTargets.SelectMany(et => et.MediaFormats).Select(mf => mf.ToString())],
-            ExactMatch = true,
-        },
-        new()
-        {
-            Aliases = [nameof(MediaType)],
-            Values = [.. exportTargets.Select(et => et.MediaType)],
-            ExactMatch = true,
-        },
+        new([nameof(MediaFormat)], [.. exportTargets.SelectMany(et => et.MediaFormats).Select(mf => mf.ToString())], true),
+        new([nameof(MediaType)], [.. exportTargets.Select(et => et.MediaType)], true),
     ];
 }

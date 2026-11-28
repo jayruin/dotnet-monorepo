@@ -125,12 +125,7 @@ internal sealed class ContentHandler
         ImmutableArray<MetadataSearchField> searchFields = [
             ..metadata.GetSearchFields(),
             ..sharedMetadataSearchFields,
-            new()
-            {
-                Aliases = ["depth"],
-                Values = ["0"],
-                ExactMatch = true,
-            },
+            new([CommonSearchFieldNames.Depth], ["0"], true),
         ];
         yield return new()
         {
@@ -163,23 +158,13 @@ internal sealed class ContentHandler
             ImmutableArray<MetadataSearchField> childSearchFields = [
                 ..metadata.GetSearchFields(),
                 ..childSharedMetadataSearchFields,
-                new()
-                {
-                    Aliases = ["depth"],
-                    Values = [coordinates.Length.ToString() ?? string.Empty],
-                    ExactMatch = true,
-                },
+                new([CommonSearchFieldNames.Depth], [coordinates.Length.ToString()], true),
             ];
             ImmutableArray<MetadataSearchField>.Builder childSearchFieldsBuilder = childSearchFields.ToBuilder();
             (int titleSearchFieldIndex, MetadataSearchField titleSearchField) = childSearchFieldsBuilder
                 .Index()
                 .First(t => t.Item.Aliases.Any(a => a.Equals("title", StringComparison.OrdinalIgnoreCase)));
-            childSearchFieldsBuilder[titleSearchFieldIndex] = new()
-            {
-                Aliases = titleSearchField.Aliases,
-                Values = [resolvedFullTitle],
-                ExactMatch = titleSearchField.ExactMatch,
-            };
+            childSearchFieldsBuilder[titleSearchFieldIndex] = new(titleSearchField.Aliases, [resolvedFullTitle], titleSearchField.ExactMatch);
             yield return new()
             {
                 MediaEntry = new()

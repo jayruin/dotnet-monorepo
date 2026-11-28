@@ -18,50 +18,12 @@ public sealed class EpubMetadataAdapter : ISearchableMetadata, IUniversalizableM
     public MediaMainId Id { get; }
 
     public ImmutableArray<MetadataSearchField> GetSearchFields() => [
-        new()
-        {
-            Aliases = ["title"],
-            Values = [
-                _metadata.Title,
-            ],
-            ExactMatch = false,
-        },
-        new()
-        {
-            Aliases = ["creator"],
-            Values = [
-                .._metadata.Creators.Select(c => c.Name),
-            ],
-            ExactMatch = false,
-        },
-        new()
-        {
-            Aliases = ["description"],
-            Values = _metadata.Description is null
-                ? []
-                : [
-                    _metadata.Description,
-                ],
-            ExactMatch = false,
-        },
-        new()
-        {
-            Aliases = ["series"],
-            Values = _metadata.Series is null
-                ? []
-                : [
-                    _metadata.Series.Name,
-                ],
-            ExactMatch = false,
-        },
-        new()
-        {
-            Aliases = ["isbn"],
-            Values = IsbnIdentifier.TryParse(_metadata.Identifier, out IsbnIdentifier? isbn)
-                ? [isbn.Value]
-                : [],
-            ExactMatch = true,
-        },
+        new([CommonSearchFieldNames.Identifier], [_metadata.Identifier], true),
+        new([CommonSearchFieldNames.Title], [_metadata.Title], false),
+        new([CommonSearchFieldNames.Creator], [.._metadata.Creators.Select(c => c.Name)], false),
+        new([CommonSearchFieldNames.Description], [_metadata.Description], false),
+        new([CommonSearchFieldNames.Series], [_metadata.Series?.Name], false),
+        new([CommonSearchFieldNames.Isbn], [IsbnIdentifier.Parse(_metadata.Identifier)?.Value], true),
     ];
 
     public UniversalMediaMetadata Universalize()
@@ -70,13 +32,9 @@ public sealed class EpubMetadataAdapter : ISearchableMetadata, IUniversalizableM
         ImmutableArray<string> creators = _metadata.Creators
             .Select(c => c.ToString())
             .ToImmutableArray();
-        string description = _metadata.Description ?? string.Empty;
+        string? description = _metadata.Description;
         string? identifier = _metadata.Identifier;
-        string normalizedIdentifier = IsbnIdentifier.Parse(identifier)?.ToFullString()
-            ?? string.Empty;
-        ImmutableArray<string> identifiers = string.IsNullOrWhiteSpace(normalizedIdentifier)
-            ? []
-            : [normalizedIdentifier];
-        return new(title, creators, description, identifiers);
+        string? normalizedIdentifier = IsbnIdentifier.Parse(identifier)?.ToFullString();
+        return new(title, creators, description, [normalizedIdentifier]);
     }
 }

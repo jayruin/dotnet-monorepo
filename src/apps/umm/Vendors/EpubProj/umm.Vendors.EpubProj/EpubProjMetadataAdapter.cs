@@ -16,42 +16,12 @@ internal sealed class EpubProjMetadataAdapter : ISearchableMetadata, IUniversali
     }
 
     public ImmutableArray<MetadataSearchField> GetSearchFields() => [
-        new()
-        {
-            Aliases = ["title"],
-            Values = [_epubProjectMetadata.Title],
-            ExactMatch = false,
-        },
-        new()
-        {
-            Aliases = ["creator"],
-            Values = [.._epubProjectMetadata.Creators.Select(c => c.Name)],
-            ExactMatch = false,
-        },
-        new()
-        {
-            Aliases = ["description"],
-            Values = _epubProjectMetadata.Description is null
-                ? []
-                : [_epubProjectMetadata.Description],
-            ExactMatch = false,
-        },
-        new()
-        {
-            Aliases = ["series"],
-            Values = _epubProjectMetadata.Series is null
-                ? []
-                : [_epubProjectMetadata.Series.Name],
-            ExactMatch = false,
-        },
-        new()
-        {
-            Aliases = ["isbn"],
-            Values = IsbnIdentifier.TryParse(_epubProjectMetadata.Identifier, out IsbnIdentifier? isbn)
-                ? [isbn.Value]
-                : [],
-            ExactMatch = true,
-        },
+        new([CommonSearchFieldNames.Identifier], [_epubProjectMetadata.Identifier], true),
+        new([CommonSearchFieldNames.Title], [_epubProjectMetadata.Title], false),
+        new([CommonSearchFieldNames.Creator], [.._epubProjectMetadata.Creators.Select(c => c.Name)], false),
+        new([CommonSearchFieldNames.Description], [_epubProjectMetadata.Description], false),
+        new([CommonSearchFieldNames.Series], [_epubProjectMetadata.Series?.Name], false),
+        new([CommonSearchFieldNames.Isbn], [GetIsbn()?.Value], true),
     ];
 
     public UniversalMediaMetadata Universalize()
@@ -62,7 +32,9 @@ internal sealed class EpubProjMetadataAdapter : ISearchableMetadata, IUniversali
                 ? $"{c.Name} ({string.Join(", ", c.Roles)})"
                 : c.Name)
             .ToImmutableArray();
-        string description = _epubProjectMetadata.Description ?? string.Empty;
-        return new(title, creators, description, []);
+        string? description = _epubProjectMetadata.Description;
+        return new(title, creators, description, [GetIsbn()?.ToFullString()]);
     }
+
+    private IsbnIdentifier? GetIsbn() => IsbnIdentifier.Parse(_epubProjectMetadata.Identifier);
 }

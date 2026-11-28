@@ -241,25 +241,19 @@ public sealed class EpubProjVendor : IMediaVendor
         }
     }
 
-    private static string GetCoverMediaType(string exportId)
+    private static string GetCoverMediaType(string exportId) => exportId switch
     {
-        return exportId switch
-        {
-            JpgExportId => MediaType.Image.Jpeg,
-            PngExportId => MediaType.Image.Png,
-            WebpExportId => MediaType.Image.Webp,
-            _ => string.Empty,
-        };
-    }
+        JpgExportId => MediaType.Image.Jpeg,
+        PngExportId => MediaType.Image.Png,
+        WebpExportId => MediaType.Image.Webp,
+        _ => string.Empty,
+    };
 
-    private static string GetCoverExportId(string coverMediaType)
+    private static string GetCoverExportId(string coverMediaType) => coverMediaType switch
     {
-        return coverMediaType switch
-        {
-            MediaType.Image.Jpeg => JpgExportId,
-            MediaType.Image.Png => PngExportId,
-            MediaType.Image.Webp => WebpExportId,
-            _ => string.Empty,
-        };
-    }
+        MediaType.Image.Jpeg => JpgExportId,
+        MediaType.Image.Png => PngExportId,
+        MediaType.Image.Webp => WebpExportId,
+        _ => string.Empty,
+    };
 }

@@ -66,7 +66,8 @@ public static class ImgProjectCli
         string projectDirectory, string exportFile, ExportFormat exportFormat, IEnumerable<int> coordinates, string? version)
     {
         IFileStorage fileStorage = serviceProvider.GetRequiredService<IFileStorage>();
-        IImgProject project = await ImgProjectLoader.LoadFromDirectoryAsync(fileStorage.GetDirectory(projectDirectory));
+        IImgProjectLoader projectLoader = serviceProvider.GetRequiredService<IImgProjectLoader>();
+        IImgProject project = await projectLoader.LoadFromDirectoryAsync(fileStorage.GetDirectory(projectDirectory));
         IExporter exporter = serviceProvider.GetRequiredService<IEnumerable<IExporter>>()
             .FirstOrDefault(e => e.ExportFormat == exportFormat)
             ?? throw new ArgumentOutOfRangeException(nameof(exportFormat), "Unsupported format!"); ;
@@ -101,7 +102,8 @@ public static class ImgProjectCli
         string projectDirectory, string outputDirectory, IEnumerable<int> coordinates)
     {
         IFileStorage fileStorage = serviceProvider.GetRequiredService<IFileStorage>();
-        IImgProject project = await ImgProjectLoader.LoadFromDirectoryAsync(fileStorage.GetDirectory(projectDirectory));
+        IImgProjectLoader projectLoader = serviceProvider.GetRequiredService<IImgProjectLoader>();
+        IImgProject project = await projectLoader.LoadFromDirectoryAsync(fileStorage.GetDirectory(projectDirectory));
         IPageComparer pageComparer = serviceProvider.GetRequiredService<IPageComparer>();
         await pageComparer.ComparePageVersionsAsync(project, [.. coordinates], fileStorage.GetDirectory(outputDirectory));
     }
@@ -130,7 +132,8 @@ public static class ImgProjectCli
         string projectDirectory, IEnumerable<int> coordinates, string? version)
     {
         IFileStorage fileStorage = serviceProvider.GetRequiredService<IFileStorage>();
-        IImgProject project = await ImgProjectLoader.LoadFromDirectoryAsync(fileStorage.GetDirectory(projectDirectory));
+        IImgProjectLoader projectLoader = serviceProvider.GetRequiredService<IImgProjectLoader>();
+        IImgProject project = await projectLoader.LoadFromDirectoryAsync(fileStorage.GetDirectory(projectDirectory));
         IPageDeleter deleter = serviceProvider.GetRequiredService<IPageDeleter>();
         await deleter.DeletePagesAsync(project, [.. coordinates], version);
     }
@@ -173,7 +176,8 @@ public static class ImgProjectCli
         string projectDirectory, string sourceDirectory, IEnumerable<int> coordinates, string? version, IEnumerable<string> pageRanges)
     {
         IFileStorage fileStorage = serviceProvider.GetRequiredService<IFileStorage>();
-        IImgProject project = await ImgProjectLoader.LoadFromDirectoryAsync(fileStorage.GetDirectory(projectDirectory));
+        IImgProjectLoader projectLoader = serviceProvider.GetRequiredService<IImgProjectLoader>();
+        IImgProject project = await projectLoader.LoadFromDirectoryAsync(fileStorage.GetDirectory(projectDirectory));
         IPageImporter importer = serviceProvider.GetRequiredService<IPageImporter>();
         await importer.ImportPagesAsync(project, [.. coordinates], version, fileStorage.GetDirectory(sourceDirectory), pageRanges.Select(s => new PageRange(s)).ToImmutableArray());
     }

@@ -30,12 +30,7 @@ public static class MainSearchableMediaEntries
                         MetadataSearchField mainSearchField = mainEntry.MetadataSearchFields
                             .First(sf => aliasesEqualityComparer.Equals(sf.Aliases, aliases));
                         bool exactMatch = mainSearchField.ExactMatch;
-                        return new MetadataSearchField()
-                        {
-                            Aliases = aliases,
-                            Values = values,
-                            ExactMatch = exactMatch,
-                        };
+                        return new MetadataSearchField(aliases, values, exactMatch);
                     })
                     .ToImmutableArray();
                 return new SearchableMediaEntry()

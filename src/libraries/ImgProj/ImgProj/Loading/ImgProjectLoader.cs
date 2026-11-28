@@ -10,9 +10,9 @@ using System.Threading.Tasks;
 
 namespace ImgProj.Loading;
 
-public static class ImgProjectLoader
+public sealed class ImgProjectLoader : IImgProjectLoader
 {
-    public static async Task<IImgProject> LoadFromDirectoryAsync(IDirectory projectDirectory, CancellationToken cancellationToken = default)
+    public async Task<IImgProject> LoadFromDirectoryAsync(IDirectory projectDirectory, CancellationToken cancellationToken = default)
     {
         IFile metadataFile = projectDirectory.GetFile(".metadata.json");
         Stream stream = await metadataFile.OpenReadAsync(cancellationToken).ConfigureAwait(false);

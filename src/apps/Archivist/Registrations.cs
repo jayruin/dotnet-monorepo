@@ -7,6 +7,7 @@ using ImgProj.Covers;
 using ImgProj.Deleting;
 using ImgProj.Exporting;
 using ImgProj.Importing;
+using ImgProj.Loading;
 using MediaTypes;
 using Microsoft.Extensions.DependencyInjection;
 using PdfProj;
@@ -38,6 +39,7 @@ public static class Registrations
             .AddSingleton<IMediaTypeFileExtensionsMapping>(MediaTypeFileExtensionsMapping.Default)
             .AddTransient<IImageLoader, ImageLoader>()
             .AddTransient<IPdfLoader, PdfLoader>()
+            .AddTransient<IImgProjectLoader, ImgProjectLoader>()
             .AddTransient<ICoverGenerator, CoverGenerator>()
             .AddTransient<ICoverResolver, CoverResolver>()
             .AddTransient<IPageComparer, PageComparer>()

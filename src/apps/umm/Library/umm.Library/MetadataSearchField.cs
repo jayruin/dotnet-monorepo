@@ -1,25 +1,35 @@
+using System;
+using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
+using System.Text.Json.Serialization;
 
 namespace umm.Library;
 
 public sealed class MetadataSearchField
 {
-    public required ImmutableArray<string> Aliases
+    public MetadataSearchField(IEnumerable<string?> aliases, IEnumerable<string?> values, bool exactMatch)
     {
-        get;
-        init
+        ImmutableArray<string> validAliases = [.. aliases.Where(s => !string.IsNullOrWhiteSpace(s)).OfType<string>().Distinct()];
+        if (validAliases.Length == 0)
         {
-            field = [.. value.Where(s => !string.IsNullOrWhiteSpace(s)).Distinct()];
+            throw new ArgumentException("Must have at least 1 alias.", nameof(aliases));
         }
+        ImmutableArray<string> validValues = [.. values.Where(s => !string.IsNullOrWhiteSpace(s)).OfType<string>().Distinct()];
+        Aliases = validAliases;
+        Values = validValues;
+        ExactMatch = exactMatch;
     }
-    public required ImmutableArray<string> Values
+
+    [JsonConstructor]
+    private MetadataSearchField(ImmutableArray<string> aliases, ImmutableArray<string> values, bool exactMatch)
     {
-        get;
-        init
-        {
-            field = [.. value.Where(s => !string.IsNullOrWhiteSpace(s)).Distinct()];
-        }
+        Aliases = aliases;
+        Values = values;
+        ExactMatch = exactMatch;
     }
-    public required bool ExactMatch { get; init; }
+
+    public ImmutableArray<string> Aliases { get; }
+    public ImmutableArray<string> Values { get; }
+    public bool ExactMatch { get; }
 }

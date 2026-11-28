@@ -41,36 +41,12 @@ public sealed partial class BasicEpubMetadataOverride : ISerializableMetadata<Ba
     }
 
     public ImmutableArray<MetadataSearchField> GetSearchFields() => [
-        new()
-        {
-            Aliases = ["identifier"],
-            Values = [Identifier ?? string.Empty],
-            ExactMatch = true,
-        },
-        new()
-        {
-            Aliases = ["title"],
-            Values = [Title ?? string.Empty],
-            ExactMatch = false,
-        },
-        new()
-        {
-            Aliases = ["creator"],
-            Values = [..(Creators ?? []).Select(c => c.Name)],
-            ExactMatch = false,
-        },
-        new()
-        {
-            Aliases = ["description"],
-            Values = [Description ?? string.Empty],
-            ExactMatch = false,
-        },
-        new()
-        {
-            Aliases = ["series"],
-            Values = [Series?.Name ?? string.Empty],
-            ExactMatch = false,
-        },
+        new([CommonSearchFieldNames.Identifier], [Identifier], true),
+        new([CommonSearchFieldNames.Title], [Title], false),
+        new([CommonSearchFieldNames.Creator], [..(Creators ?? []).Select(c => c.Name)], false),
+        new([CommonSearchFieldNames.Description], [Description], false),
+        new([CommonSearchFieldNames.Series], [Series?.Name], false),
+        new([CommonSearchFieldNames.Isbn], [IsbnIdentifier.Parse(Identifier)?.Value], true),
     ];
 
     public IReadOnlyList<MetadataPropertyChange> WriteTo(IEpubMetadata epubMetadata)
@@ -144,14 +120,10 @@ public sealed partial class BasicEpubMetadataOverride : ISerializableMetadata<Ba
         ImmutableArray<string> creators = (Creators ?? [])
             .Select(c => c.Name)
             .ToImmutableArray();
-        string description = Description ?? string.Empty;
+        string? description = Description;
         string? identifier = Identifier;
-        string normalizedIdentifier = IsbnIdentifier.Parse(identifier)?.ToFullString()
-            ?? string.Empty;
-        ImmutableArray<string> identifiers = string.IsNullOrWhiteSpace(normalizedIdentifier)
-            ? []
-            : [normalizedIdentifier];
-        return new(title, creators, description, identifiers);
+        string? normalizedIdentifier = IsbnIdentifier.Parse(identifier)?.ToFullString();
+        return new(title, creators, description, [normalizedIdentifier]);
     }
 
     [JsonSourceGenerationOptions(
