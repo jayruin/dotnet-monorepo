@@ -17,6 +17,7 @@ internal static class Cli
         path2Argument.AcceptLegalFilePathsOnly();
         Option<IEnumerable<string>> hashFunctionNamesOption = new("--hash-function-names", "-n")
         {
+            AllowMultipleArgumentsPerToken = true,
             Required = true,
         };
         hashFunctionNamesOption.AcceptOnlyFromAmong([.. HashFunction.GetAllNames()]);

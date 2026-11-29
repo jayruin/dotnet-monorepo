@@ -34,6 +34,7 @@ internal static class Application
     {
         Option<IEnumerable<string>> urlsOption = new("--urls")
         {
+            AllowMultipleArgumentsPerToken = true,
             DefaultValueFactory = _ => [],
         };
         Command command = new("serve")

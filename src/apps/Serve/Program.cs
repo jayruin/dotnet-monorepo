@@ -18,6 +18,7 @@ class Program
         Argument<string> pathArgument = new("path");
         Option<IEnumerable<string>> urlsOption = new("--urls")
         {
+            AllowMultipleArgumentsPerToken = true,
             DefaultValueFactory = _ => [],
         };
         RootCommand rootCommand =
