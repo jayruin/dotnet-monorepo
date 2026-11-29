@@ -66,7 +66,7 @@ internal static class OpdsFeedHandler
             }
             yield return new OpdsResourceLink()
             {
-                Href = ExportEndpoints.GetExportUrl(mediaEntry.Id, exportTarget.ExportId),
+                Href = ExportEndpoints.GetFileExportUrl(mediaEntry.Id, exportTarget.ExportId),
                 Type = exportTarget.MediaType,
                 Title = exportTarget.ExportId,
             };

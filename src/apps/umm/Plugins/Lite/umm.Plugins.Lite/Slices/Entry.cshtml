@@ -1,3 +1,4 @@
+@using MediaTypes
 @using umm.Library
 @using umm.Server
 
@@ -47,9 +48,19 @@
 <dl>
     @foreach (MediaExportTarget exportTarget in Model.ExportTargets)
     {
-        <dt><a href="@ExportEndpoints.GetExportUrl(Model.Id, exportTarget.ExportId)">@exportTarget.ExportId</a></dt>
+        if (!exportTarget.SupportsFile && !exportTarget.SupportsDirectory)
+        {
+            continue;
+        }
+        string exportUrl = exportTarget.SupportsFile 
+            ? ExportEndpoints.GetFileExportUrl(Model.Id, exportTarget.ExportId) 
+            : ExportEndpoints.GetDirectoryZipExportUrl(Model.Id, exportTarget.ExportId);
+        string mediaType = exportTarget.SupportsFile 
+            ? exportTarget.MediaType 
+            : MediaType.Application.Zip;
+        <dt><a href="@exportUrl">@exportTarget.ExportId</a></dt>
         <dd>
-            @exportTarget.MediaType
+            @(mediaType)
             <ul>
                 @foreach (MediaFormat mediaFormat in exportTarget.MediaFormats)
                 {
