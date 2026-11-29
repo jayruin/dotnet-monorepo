@@ -35,6 +35,6 @@ internal static class Initializations
 
     public static void InitializeEndpoints(IEndpointRouteBuilder endpointRouteBuilder)
     {
-        endpointRouteBuilder.MapDownloadEndpoints();
+        endpointRouteBuilder.MapExportEndpoints();
     }
 }

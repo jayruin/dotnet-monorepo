@@ -1,6 +1,8 @@
 using FileStorage;
+using FileStorage.Zip;
 using System.Collections.Generic;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -26,6 +28,28 @@ public static class MediaCatalogExtensions
             await using (stream.ConfigureAwait(false))
             {
                 await mediaCatalog.ExportAsync(id, exportId, stream, cancellationToken).ConfigureAwait(false);
+            }
+        }
+
+        public async Task ExportDirectoryAsZipFileAsync(MediaFullId id, string exportId, Stream stream, CancellationToken cancellationToken = default)
+        {
+            ZipFileStorageOptions zipFileStorageOptions = new()
+            {
+                Mode = ZipArchiveMode.Create,
+            };
+            ZipFileStorage zipFileStorage = await ZipFileStorage.CreateAsync(stream, zipFileStorageOptions, cancellationToken).ConfigureAwait(false);
+            await using (zipFileStorage.ConfigureAwait(false))
+            {
+                await mediaCatalog.ExportAsync(id, exportId, zipFileStorage.GetDirectory(), cancellationToken).ConfigureAwait(false);
+            }
+        }
+
+        public async Task ExportDirectoryAsZipFileAsync(MediaFullId id, string exportId, IFile file, CancellationToken cancellationToken = default)
+        {
+            Stream stream = await file.OpenWriteAsync(cancellationToken).ConfigureAwait(false);
+            await using (stream.ConfigureAwait(false))
+            {
+                await mediaCatalog.ExportDirectoryAsZipFileAsync(id, exportId, stream, cancellationToken).ConfigureAwait(false);
             }
         }
 

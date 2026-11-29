@@ -444,11 +444,6 @@ public sealed class ElasticsearchSearchIndex : ISearchIndex
                                         ["type"] = "keyword",
                                         ["index"] = false,
                                     },
-                                    [jsonNamingPolicy.ConvertName(nameof(MediaExportTarget.SupportsFile))] = new JsonObject()
-                                    {
-                                        ["type"] = "boolean",
-                                        ["index"] = false,
-                                    },
                                     [jsonNamingPolicy.ConvertName(nameof(MediaExportTarget.SupportsDirectory))] = new JsonObject()
                                     {
                                         ["type"] = "boolean",

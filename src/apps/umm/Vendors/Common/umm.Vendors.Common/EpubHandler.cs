@@ -45,7 +45,6 @@ public sealed class EpubHandler
         {
             ExportId = EpubExportId,
             MediaType = MediaType.Application.Epub_Zip,
-            SupportsFile = true,
             SupportsDirectory = true,
             MediaFormats = isPrePaginated ? [MediaFormat.Comic, MediaFormat.Ebook] : [MediaFormat.Ebook],
         };
@@ -59,7 +58,6 @@ public sealed class EpubHandler
                 {
                     ExportId = exportId,
                     MediaType = mediaType,
-                    SupportsFile = true,
                     SupportsDirectory = false,
                     MediaFormats = [MediaFormat.Artwork],
                 };
@@ -71,7 +69,6 @@ public sealed class EpubHandler
             {
                 ExportId = CbzExportId,
                 MediaType = MediaType.Application.Vnd.Comicbook_Zip,
-                SupportsFile = true,
                 SupportsDirectory = true,
                 MediaFormats = [MediaFormat.Comic, MediaFormat.Ebook],
             };

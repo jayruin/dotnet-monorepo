@@ -9,25 +9,28 @@ using umm.Library;
 
 namespace umm.Server;
 
-public static class DownloadEndpoints
+public static class ExportEndpoints
 {
-    public static string GetDownloadUrl(MediaFullId id, string exportId)
+    public static string GetExportUrl(MediaFullId id, string exportId)
         => id.PartId.Length > 0
-            ? $"/download/{exportId}/{id.VendorId}/{id.ContentId}/{id.PartId}"
-            : $"/download/{exportId}/{id.VendorId}/{id.ContentId}";
+            ? $"/export/file/{exportId}/{id.VendorId}/{id.ContentId}/{id.PartId}"
+            : $"/export/file/{exportId}/{id.VendorId}/{id.ContentId}";
 
-    public static void MapDownloadEndpoints(this IEndpointRouteBuilder builder)
+    public static void MapExportEndpoints(this IEndpointRouteBuilder builder)
     {
-        builder.MapMethods("/download/{exportId}/{vendorId}/{contentId}/{partId?}", [HttpMethods.Get, HttpMethods.Head], GetDownloadAsync);
+        builder.MapMethods("/export/file/{exportId}/{vendorId}/{contentId}/{partId?}", [HttpMethods.Get, HttpMethods.Head], ExportFileAsync);
     }
 
-    private static async Task<IResult> GetDownloadAsync(IMediaCatalog catalog, IMediaTypeFileExtensionsMapping mediaTypeFileExtensionsMapping,
+    private static async Task<IResult> ExportFileAsync(IMediaCatalog catalog, IMediaTypeFileExtensionsMapping mediaTypeFileExtensionsMapping,
         string exportId, string vendorId, string contentId, string partId = "",
         CancellationToken cancellationToken = default)
     {
         MediaFullId id = new(vendorId, contentId, partId);
         MediaExportTarget? mediaExportTarget = await catalog.GetMediaExportTargetAsync(id, exportId, cancellationToken).ConfigureAwait(false);
-        if (mediaExportTarget is null) return TypedResults.NotFound();
+        if (mediaExportTarget is null || !mediaExportTarget.SupportsFile)
+        {
+            return TypedResults.NotFound();
+        }
         string mediaType = mediaExportTarget.MediaType;
         string extension = mediaTypeFileExtensionsMapping.GetFileExtension(mediaType, "");
         string name = id.ToCombinedString();

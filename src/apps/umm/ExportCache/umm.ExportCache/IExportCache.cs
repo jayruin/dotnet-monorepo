@@ -11,7 +11,7 @@ public interface IExportCache
     Task<bool> HasFileAsync(MediaFullId id, string exportId, CancellationToken cancellationToken = default);
     Task<bool> HasDirectoryAsync(MediaFullId id, string exportId, CancellationToken cancellationToken = default);
     Task<bool> CanHandleFileAsync(string vendorId, string mediaType, CancellationToken cancellationToken = default);
-    Task<bool> CanHandleDirectoryAsync(string vendorId, string mediaType, CancellationToken cancellationToken = default);
+    Task<bool> CanHandleDirectoryAsync(string vendorId, string? mediaType, CancellationToken cancellationToken = default);
     Task<Stream> GetStreamForCachingAsync(MediaFullId id, string exportId, CancellationToken cancellationToken = default);
     Task<IDirectory> GetDirectoryForCachingAsync(MediaFullId id, string exportId, CancellationToken cancellationToken = default);
     Task ExportAsync(MediaFullId id, string exportId, Stream stream, CancellationToken cancellationToken = default);

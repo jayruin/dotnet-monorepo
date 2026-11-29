@@ -206,7 +206,6 @@ public sealed class EpubProjVendor : IMediaVendor
         {
             ExportId = Epub3ExportId,
             MediaType = MediaType.Application.Epub_Zip,
-            SupportsFile = true,
             SupportsDirectory = true,
             MediaFormats = [MediaFormat.Ebook],
         };
@@ -214,7 +213,6 @@ public sealed class EpubProjVendor : IMediaVendor
         {
             ExportId = Epub2ExportId,
             MediaType = MediaType.Application.Epub_Zip,
-            SupportsFile = true,
             SupportsDirectory = true,
             MediaFormats = [MediaFormat.Ebook],
         };
@@ -232,7 +230,6 @@ public sealed class EpubProjVendor : IMediaVendor
                     {
                         ExportId = exportId,
                         MediaType = mediaType,
-                        SupportsFile = true,
                         SupportsDirectory = false,
                         MediaFormats = [MediaFormat.Artwork],
                     };

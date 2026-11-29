@@ -187,7 +187,6 @@ public sealed class ImgProjVendor : IMediaVendor
         {
             ExportId = Epub3ExportId,
             MediaType = MediaType.Application.Epub_Zip,
-            SupportsFile = true,
             SupportsDirectory = true,
             MediaFormats = [MediaFormat.Ebook, MediaFormat.Comic],
         },
@@ -195,7 +194,6 @@ public sealed class ImgProjVendor : IMediaVendor
         {
             ExportId = CbzExportId,
             MediaType = MediaType.Application.Vnd.Comicbook_Zip,
-            SupportsFile = true,
             SupportsDirectory = true,
             MediaFormats = [MediaFormat.Ebook, MediaFormat.Comic],
         },
@@ -203,7 +201,6 @@ public sealed class ImgProjVendor : IMediaVendor
         {
             ExportId = JpgExportId,
             MediaType = MediaType.Image.Jpeg,
-            SupportsFile = true,
             SupportsDirectory = false,
             MediaFormats = [MediaFormat.Artwork],
         },
@@ -211,7 +208,6 @@ public sealed class ImgProjVendor : IMediaVendor
         {
             ExportId = PngExportId,
             MediaType = MediaType.Image.Png,
-            SupportsFile = true,
             SupportsDirectory = false,
             MediaFormats = [MediaFormat.Artwork],
         },
@@ -219,7 +215,6 @@ public sealed class ImgProjVendor : IMediaVendor
         {
             ExportId = WebpExportId,
             MediaType = MediaType.Image.Webp,
-            SupportsFile = true,
             SupportsDirectory = false,
             MediaFormats = [MediaFormat.Artwork],
         },

@@ -34,10 +34,10 @@ public sealed class FilestorageExportCache : IExportCache
         return Task.FromResult(_options.HandleFiles && CanHandleMediaType(vendorId, mediaType));
     }
 
-    public Task<bool> CanHandleDirectoryAsync(string vendorId, string mediaType, CancellationToken cancellationToken = default)
+    public Task<bool> CanHandleDirectoryAsync(string vendorId, string? mediaType, CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
-        return Task.FromResult(_options.HandleDirectories && CanHandleMediaType(vendorId, mediaType));
+        return Task.FromResult(_options.HandleDirectories && (string.IsNullOrWhiteSpace(mediaType) || CanHandleMediaType(vendorId, mediaType)));
     }
 
     public async Task<Stream> GetStreamForCachingAsync(MediaFullId id, string exportId, CancellationToken cancellationToken = default)

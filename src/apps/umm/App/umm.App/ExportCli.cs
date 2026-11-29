@@ -41,6 +41,7 @@ internal static class ExportCli
         };
         Option<IEnumerable<string>> formatsOption = new("--formats", "-f")
         {
+            AllowMultipleArgumentsPerToken = true,
             DefaultValueFactory = _ => [],
         };
         Command command = new("bulk")
@@ -85,17 +86,28 @@ internal static class ExportCli
                     || formatsList.Any(format =>
                         mediaTypeFileExtensionsMapping.GetMediaType($".{format}") == exportTarget.MediaType);
                 if (!matchesFormat) continue;
-                string name = mediaEntry.Id.ToCombinedString();
-                string outputName = $"{name}.{exportTarget.ExportId}{mediaTypeFileExtensionsMapping.GetFileExtension(exportTarget.MediaType)}";
+                string baseOutputName = $"{mediaEntry.Id.ToCombinedString()}.{exportTarget.ExportId}";
                 if (expanded && exportTarget.SupportsDirectory)
                 {
+                    string outputName = baseOutputName;
                     IDirectory directory = outputDirectory.GetDirectory(outputName);
                     await catalog.ExportAsync(mediaEntry.Id, exportTarget.ExportId, directory, cancellationToken).ConfigureAwait(false);
                 }
-                else if (!expanded && exportTarget.SupportsFile)
+                else if (!expanded && (exportTarget.SupportsFile || exportTarget.SupportsDirectory))
                 {
+                    string mediaType = exportTarget.SupportsFile
+                        ? exportTarget.MediaType
+                        : MediaType.Application.Zip;
+                    string outputName = $"{baseOutputName}{mediaTypeFileExtensionsMapping.GetFileExtension(mediaType)}";
                     IFile file = outputDirectory.GetFile(outputName);
-                    await catalog.ExportAsync(mediaEntry.Id, exportTarget.ExportId, file, cancellationToken).ConfigureAwait(false);
+                    if (exportTarget.SupportsFile)
+                    {
+                        await catalog.ExportAsync(mediaEntry.Id, exportTarget.ExportId, file, cancellationToken).ConfigureAwait(false);
+                    }
+                    else
+                    {
+                        await catalog.ExportDirectoryAsZipFileAsync(mediaEntry.Id, exportTarget.ExportId, file, cancellationToken).ConfigureAwait(false);
+                    }
                 }
             }
         }
@@ -138,11 +150,18 @@ internal static class ExportCli
         IFile file = filesystemFileStorage.GetFile(outputFile);
         MediaExportTarget? mediaExportTarget = await catalog.GetMediaExportTargetAsync(id, exportId, cancellationToken).ConfigureAwait(false)
             ?? throw new InvalidOperationException($"Export target not found.");
-        if (!mediaExportTarget.SupportsFile)
+        if (mediaExportTarget.SupportsFile)
+        {
+            await catalog.ExportAsync(id, exportId, file, cancellationToken).ConfigureAwait(false);
+        }
+        else if (mediaExportTarget.SupportsDirectory)
+        {
+            await catalog.ExportDirectoryAsZipFileAsync(id, exportId, file, cancellationToken).ConfigureAwait(false);
+        }
+        else
         {
             throw new InvalidOperationException("Cannot export file.");
         }
-        await catalog.ExportAsync(id, exportId, file, cancellationToken).ConfigureAwait(false);
     }
 
     private static Command CreateDirectoryCommand()

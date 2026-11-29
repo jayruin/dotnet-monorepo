@@ -47,7 +47,7 @@
 <dl>
     @foreach (MediaExportTarget exportTarget in Model.ExportTargets)
     {
-        <dt><a href="@DownloadEndpoints.GetDownloadUrl(Model.Id, exportTarget.ExportId)">@exportTarget.ExportId</a></dt>
+        <dt><a href="@ExportEndpoints.GetExportUrl(Model.Id, exportTarget.ExportId)">@exportTarget.ExportId</a></dt>
         <dd>
             @exportTarget.MediaType
             <ul>

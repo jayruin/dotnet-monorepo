@@ -58,13 +58,18 @@ internal static class OpdsFeedHandler
 
     public static IEnumerable<OpdsResourceLink> GetResourceLinks(MediaEntry mediaEntry, bool isImage)
     {
-        return mediaEntry.ExportTargets
-            .Where(exportTarget => isImage == exportTarget.MediaFormats.Contains(MediaFormat.Artwork))
-            .Select(exportTarget => new OpdsResourceLink()
+        foreach (MediaExportTarget exportTarget in mediaEntry.ExportTargets)
+        {
+            if (isImage != exportTarget.MediaFormats.Contains(MediaFormat.Artwork) || !exportTarget.SupportsFile)
             {
-                Href = DownloadEndpoints.GetDownloadUrl(mediaEntry.Id, exportTarget.ExportId),
+                continue;
+            }
+            yield return new OpdsResourceLink()
+            {
+                Href = ExportEndpoints.GetExportUrl(mediaEntry.Id, exportTarget.ExportId),
                 Type = exportTarget.MediaType,
                 Title = exportTarget.ExportId,
-            });
+            };
+        }
     }
 }

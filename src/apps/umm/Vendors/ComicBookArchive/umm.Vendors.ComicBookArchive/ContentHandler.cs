@@ -197,7 +197,6 @@ internal sealed class ContentHandler
             {
                 ExportId = EpubExportId,
                 MediaType = MediaType.Application.Epub_Zip,
-                SupportsFile = true,
                 SupportsDirectory = true,
                 MediaFormats = [MediaFormat.Comic, MediaFormat.Ebook],
             },
@@ -205,7 +204,6 @@ internal sealed class ContentHandler
             {
                 ExportId = CbzExportId,
                 MediaType = MediaType.Application.Vnd.Comicbook_Zip,
-                SupportsFile = true,
                 SupportsDirectory = true,
                 MediaFormats = [MediaFormat.Comic, MediaFormat.Ebook],
             },
@@ -213,7 +211,6 @@ internal sealed class ContentHandler
             {
                 ExportId = CoverExportId,
                 MediaType = coverMediaType,
-                SupportsFile = true,
                 SupportsDirectory = false,
                 MediaFormats = [MediaFormat.Artwork],
             },

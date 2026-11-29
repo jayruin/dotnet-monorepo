@@ -13,10 +13,12 @@ internal static class ServeCli
     {
         Option<IEnumerable<string>> urlsOption = new("--urls")
         {
+            AllowMultipleArgumentsPerToken = true,
             DefaultValueFactory = _ => [],
         };
         Option<IEnumerable<string>> disableOption = new("--disable")
         {
+            AllowMultipleArgumentsPerToken = true,
             DefaultValueFactory = _ => [],
         };
         Command command = new("serve")
