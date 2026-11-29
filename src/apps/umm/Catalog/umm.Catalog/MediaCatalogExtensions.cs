@@ -13,7 +13,12 @@ public static class MediaCatalogExtensions
     extension(IMediaCatalog mediaCatalog)
     {
         public IAsyncEnumerable<MediaEntry> EnumerateAsync(string query, SearchOptions searchOptions, CancellationToken cancellationToken = default)
-            => mediaCatalog.EnumerateAsync(new MatchSearchTerm() { Name = null, Value = query, }, searchOptions, cancellationToken);
+        {
+            SearchTerm searchTerm = string.IsNullOrWhiteSpace(query)
+                ? new ConstantSearchTerm() { Constant = true, }
+                : new MatchSearchTerm() { Name = null, Value = query, };
+            return mediaCatalog.EnumerateAsync(searchTerm, searchOptions, cancellationToken);
+        }
 
         public async Task ExportAsync(MediaFullId id, string exportId, IFile file, CancellationToken cancellationToken = default)
         {
