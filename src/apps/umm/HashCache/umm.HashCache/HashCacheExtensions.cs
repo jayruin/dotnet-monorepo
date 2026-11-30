@@ -2,11 +2,11 @@ using Hashing;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.IO;
-using System.IO.Pipelines;
 using System.Threading;
 using System.Threading.Tasks;
 using umm.Library;
 using umm.Vendors.Abstractions;
+using Utils;
 
 namespace umm.HashCache;
 
@@ -41,22 +41,14 @@ public static class HashCacheExtensions
                 {
                     continue;
                 }
-                Pipe pipe = new();
-                Task exportTask = Task.Run(async () =>
-                {
-                    Stream writeStream = pipe.Writer.AsStream();
-                    await using (writeStream.ConfigureAwait(false))
-                    {
-                        await mediaVendor.ExportAsync(entry.Id.ContentId, entry.Id.PartId, exportTarget.ExportId, writeStream).ConfigureAwait(false);
-                    }
-                }, cancellationToken);
-                Stream readStream = pipe.Reader.AsStream();
+                Stream readStream = Stream.FromWriteFunction(
+                    (s, ct) => mediaVendor.ExportAsync(entry.Id.ContentId, entry.Id.PartId, exportTarget.ExportId, s, ct),
+                    cancellationToken);
                 ImmutableSortedDictionary<string, string> hashes;
                 await using (readStream.ConfigureAwait(false))
                 {
                     hashes = await multiHashProvider.ComputeHashesAsync(readStream, cancellationToken).ConfigureAwait(false);
                 }
-                await exportTask.ConfigureAwait(false);
                 await hashCache.SetHashesAsync(entry.Id, exportTarget.ExportId, hashes, cancellationToken).ConfigureAwait(false);
             }
         }

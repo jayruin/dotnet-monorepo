@@ -37,4 +37,10 @@ public static class StreamExtensions
         public Stream Restrict(bool seek = false, bool read = false, bool write = false)
             => new RestrictedStream(stream, seek, read, write);
     }
+
+    extension(Stream)
+    {
+        public static Stream FromWriteFunction(Func<Stream, CancellationToken, Task> writeAsync, CancellationToken cancellationToken = default)
+            => new WriteFunctionReadableStream(writeAsync, cancellationToken);
+    }
 }
