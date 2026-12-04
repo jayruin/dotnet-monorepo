@@ -22,20 +22,21 @@ public sealed class SearchableMetadataWithFallbacks : ISearchableMetadata
     public ImmutableArray<MetadataSearchField> GetSearchFields()
     {
         ImmutableArray<MetadataSearchField>.Builder builder = ImmutableArray.CreateBuilder<MetadataSearchField>();
-        HashSet<string> usedAliases = [with(StringComparer.OrdinalIgnoreCase)];
         foreach (ISearchableMetadata metadata in Metadatas)
         {
             ImmutableArray<MetadataSearchField> searchFields = metadata.GetSearchFields();
             foreach (MetadataSearchField searchField in searchFields)
             {
-                if (searchField.Aliases.Any(usedAliases.Contains))
+                MetadataSearchField? existingSearchField = builder
+                    .FirstOrDefault(sf => sf.Aliases.Intersect(searchField.Aliases, StringComparer.OrdinalIgnoreCase).Any());
+                if (existingSearchField is null)
                 {
-                    continue;
+                    builder.Add(searchField);
                 }
-                builder.Add(searchField);
-                foreach (string alias in searchField.Aliases)
+                else if (existingSearchField.Values.Length == 0 && searchField.Values.Length > 0)
                 {
-                    usedAliases.Add(alias);
+                    builder.Remove(existingSearchField);
+                    builder.Add(new(existingSearchField.Aliases, searchField.Values, existingSearchField.ExactMatch));
                 }
             }
         }
