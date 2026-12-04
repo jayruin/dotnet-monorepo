@@ -125,7 +125,7 @@ internal sealed class ContentHandler
         ImmutableArray<MetadataSearchField> searchFields = [
             ..metadata.GetSearchFields(),
             ..sharedMetadataSearchFields,
-            new([CommonSearchFieldNames.Depth], ["0"], true),
+            CommonSearchFields.Depth("0"),
         ];
         yield return new()
         {
@@ -158,7 +158,7 @@ internal sealed class ContentHandler
             ImmutableArray<MetadataSearchField> childSearchFields = [
                 ..metadata.GetSearchFields(),
                 ..childSharedMetadataSearchFields,
-                new([CommonSearchFieldNames.Depth], [coordinates.Length.ToString()], true),
+                CommonSearchFields.Depth(coordinates.Length.ToString()),
             ];
             ImmutableArray<MetadataSearchField>.Builder childSearchFieldsBuilder = childSearchFields.ToBuilder();
             (int titleSearchFieldIndex, MetadataSearchField titleSearchField) = childSearchFieldsBuilder

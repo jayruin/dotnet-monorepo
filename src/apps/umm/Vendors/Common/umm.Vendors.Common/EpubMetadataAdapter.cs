@@ -5,7 +5,7 @@ using umm.Library;
 
 namespace umm.Vendors.Common;
 
-public sealed class EpubMetadataAdapter : ISearchableMetadata, IUniversalizableMediaMetadata
+public sealed class EpubMetadataAdapter : ISearchableMetadata
 {
     private readonly IEpubMetadata _metadata;
 
@@ -18,12 +18,15 @@ public sealed class EpubMetadataAdapter : ISearchableMetadata, IUniversalizableM
     public MediaMainId Id { get; }
 
     public ImmutableArray<MetadataSearchField> GetSearchFields() => [
-        new([CommonSearchFieldNames.Identifier], [_metadata.Identifier], true),
-        new([CommonSearchFieldNames.Title], [_metadata.Title], false),
-        new([CommonSearchFieldNames.Creator], [.._metadata.Creators.Select(c => c.Name)], false),
-        new([CommonSearchFieldNames.Description], [_metadata.Description], false),
-        new([CommonSearchFieldNames.Series], [_metadata.Series?.Name], false),
-        new([CommonSearchFieldNames.Isbn], [IsbnIdentifier.Parse(_metadata.Identifier)?.Value], true),
+        CommonSearchFields.Identifier(_metadata.Identifier),
+        CommonSearchFields.Title(_metadata.Title),
+        CommonSearchFields.Creator([.._metadata.Creators.Select(c => c.Name)]),
+        CommonSearchFields.Description(_metadata.Description),
+        CommonSearchFields.Series(_metadata.Series?.Name),
+        CommonSearchFields.Language(_metadata.Languages),
+        CommonSearchFields.Subject(_metadata.Subjects),
+        CommonSearchFields.Publisher(_metadata.Publishers),
+        CommonSearchFields.Isbn(GetIsbn()?.Value),
     ];
 
     public UniversalMediaMetadata Universalize()
@@ -33,8 +36,8 @@ public sealed class EpubMetadataAdapter : ISearchableMetadata, IUniversalizableM
             .Select(c => c.ToString())
             .ToImmutableArray();
         string? description = _metadata.Description;
-        string? identifier = _metadata.Identifier;
-        string? normalizedIdentifier = IsbnIdentifier.Parse(identifier)?.ToFullString();
-        return new(title, creators, description, [normalizedIdentifier]);
+        return new(title, creators, description, [GetIsbn()?.ToFullString()]);
     }
+
+    private IsbnIdentifier? GetIsbn() => IsbnIdentifier.Parse(_metadata.Identifier);
 }

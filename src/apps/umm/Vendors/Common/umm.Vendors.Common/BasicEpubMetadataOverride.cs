@@ -15,8 +15,7 @@ using Utils;
 namespace umm.Vendors.Common;
 
 public sealed partial class BasicEpubMetadataOverride : ISerializableMetadata<BasicEpubMetadataOverride>,
-    ISearchableMetadata,
-    IUniversalizableMediaMetadata
+    ISearchableMetadata
 {
     private static BasicEpubMetadataOverrideJsonContext JsonContext => BasicEpubMetadataOverrideJsonContext.Default;
 
@@ -24,9 +23,12 @@ public sealed partial class BasicEpubMetadataOverride : ISerializableMetadata<Ba
     public string? Identifier { get; set; }
     public string? Title { get; set; }
     public List<EpubCreator>? Creators { get; set; }
+    public string? Date { get; set; }
     public string? Description { get; set; }
     public EpubSeries? Series { get; set; }
-    public string? Date { get; set; }
+    public List<string>? Languages { get; set; }
+    public List<string>? Subjects { get; set; }
+    public List<string>? Publishers { get; set; }
     public EpubDirection? Direction { get; set; }
 
     public static async Task<BasicEpubMetadataOverride> FromJsonAsync(Stream stream, CancellationToken cancellationToken = default)
@@ -41,12 +43,15 @@ public sealed partial class BasicEpubMetadataOverride : ISerializableMetadata<Ba
     }
 
     public ImmutableArray<MetadataSearchField> GetSearchFields() => [
-        new([CommonSearchFieldNames.Identifier], [Identifier], true),
-        new([CommonSearchFieldNames.Title], [Title], false),
-        new([CommonSearchFieldNames.Creator], [..(Creators ?? []).Select(c => c.Name)], false),
-        new([CommonSearchFieldNames.Description], [Description], false),
-        new([CommonSearchFieldNames.Series], [Series?.Name], false),
-        new([CommonSearchFieldNames.Isbn], [IsbnIdentifier.Parse(Identifier)?.Value], true),
+        CommonSearchFields.Identifier(Identifier),
+        CommonSearchFields.Title(Title),
+        CommonSearchFields.Creator([..(Creators ?? []).Select(c => c.Name)]),
+        CommonSearchFields.Description(Description),
+        CommonSearchFields.Series(Series?.Name),
+        CommonSearchFields.Language(Languages ?? []),
+        CommonSearchFields.Subject(Subjects ?? []),
+        CommonSearchFields.Publisher(Publishers ?? []),
+        CommonSearchFields.Isbn(GetIsbn()?.Value),
     ];
 
     public IReadOnlyList<MetadataPropertyChange> WriteTo(IEpubMetadata epubMetadata)
@@ -87,6 +92,15 @@ public sealed partial class BasicEpubMetadataOverride : ISerializableMetadata<Ba
             }
             epubMetadata.Creators = Creators;
         }
+        if (Date is not null)
+        {
+            DateTimeOffset? parsedDate = Date.ToDateTimeOffsetNullable();
+            if (parsedDate is DateTimeOffset validParsedDate)
+            {
+                builder.Add(new(nameof(Date), epubMetadata.Date?.ToString(DateTimeFormatting.Iso8601), validParsedDate.ToString(DateTimeFormatting.Iso8601)));
+                epubMetadata.Date = validParsedDate;
+            }
+        }
         if (!string.IsNullOrWhiteSpace(Description))
         {
             builder.Add(new(nameof(Description), epubMetadata.Description, Description));
@@ -97,14 +111,47 @@ public sealed partial class BasicEpubMetadataOverride : ISerializableMetadata<Ba
             builder.Add(new(nameof(Series), epubMetadata.Series?.ToString(), Series.ToString()));
             epubMetadata.Series = Series;
         }
-        if (Date is not null)
+        if (Languages is not null)
         {
-            DateTimeOffset? parsedDate = Date.ToDateTimeOffsetNullable();
-            if (parsedDate is DateTimeOffset validParsedDate)
+            List<string> epubMetadataLanguages = [.. epubMetadata.Languages];
+            for (int i = 0; i < Math.Max(Languages.Count, epubMetadataLanguages.Count); i++)
             {
-                builder.Add(new(nameof(Date), epubMetadata.Date?.ToString(DateTimeFormatting.Iso8601), validParsedDate.ToString(DateTimeFormatting.Iso8601)));
-                epubMetadata.Date = validParsedDate;
+                string? language = i < Languages.Count ? Languages[i] : null;
+                string? epubMetadataLanguage = i < epubMetadataLanguages.Count ? epubMetadataLanguages[i] : null;
+                if (language != epubMetadataLanguage)
+                {
+                    builder.Add(new($"{nameof(Languages)}[{i}]", epubMetadataLanguage, language));
+                }
             }
+            epubMetadata.Languages = Languages;
+        }
+        if (Subjects is not null)
+        {
+            List<string> epubMetadataSubjects = [.. epubMetadata.Subjects];
+            for (int i = 0; i < Math.Max(Subjects.Count, epubMetadataSubjects.Count); i++)
+            {
+                string? subject = i < Subjects.Count ? Subjects[i] : null;
+                string? epubMetadataSubject = i < epubMetadataSubjects.Count ? epubMetadataSubjects[i] : null;
+                if (subject != epubMetadataSubject)
+                {
+                    builder.Add(new($"{nameof(Subjects)}[{i}]", epubMetadataSubject, subject));
+                }
+            }
+            epubMetadata.Subjects = Subjects;
+        }
+        if (Publishers is not null)
+        {
+            List<string> epubMetadataPublishers = [.. epubMetadata.Publishers];
+            for (int i = 0; i < Math.Max(Publishers.Count, epubMetadataPublishers.Count); i++)
+            {
+                string? publisher = i < Publishers.Count ? Publishers[i] : null;
+                string? epubMetadataPublisher = i < epubMetadataPublishers.Count ? epubMetadataPublishers[i] : null;
+                if (publisher != epubMetadataPublisher)
+                {
+                    builder.Add(new($"{nameof(Publishers)}[{i}]", epubMetadataPublisher, publisher));
+                }
+            }
+            epubMetadata.Publishers = Publishers;
         }
         if (Direction is EpubDirection direction)
         {
@@ -121,10 +168,10 @@ public sealed partial class BasicEpubMetadataOverride : ISerializableMetadata<Ba
             .Select(c => c.Name)
             .ToImmutableArray();
         string? description = Description;
-        string? identifier = Identifier;
-        string? normalizedIdentifier = IsbnIdentifier.Parse(identifier)?.ToFullString();
-        return new(title, creators, description, [normalizedIdentifier]);
+        return new(title, creators, description, [GetIsbn()?.ToFullString()]);
     }
+
+    private IsbnIdentifier? GetIsbn() => IsbnIdentifier.Parse(Identifier);
 
     [JsonSourceGenerationOptions(
         PropertyNamingPolicy = JsonKnownNamingPolicy.SnakeCaseLower,

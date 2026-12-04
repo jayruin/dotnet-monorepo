@@ -6,7 +6,7 @@ using Utils;
 
 namespace umm.Vendors.ComicBookArchive;
 
-internal sealed class EpubMetadataOverrideMetadataAdapter : ISearchableMetadata, IUniversalizableMediaMetadata
+internal sealed class EpubMetadataOverrideMetadataAdapter : ISearchableMetadata
 {
     public EpubMetadataOverrideMetadataAdapter(string contentId, BasicEpubMetadataOverride epubMetadataOverride)
     {

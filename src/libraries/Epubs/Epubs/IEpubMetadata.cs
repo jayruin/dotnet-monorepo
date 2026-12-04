@@ -12,5 +12,8 @@ public interface IEpubMetadata
     DateTimeOffset? Date { get; set; }
     string? Description { get; set; }
     EpubSeries? Series { get; set; }
+    IEnumerable<string> Languages { get; set; }
+    IEnumerable<string> Subjects { get; set; }
+    IEnumerable<string> Publishers { get; set; }
     EpubDirection? Direction { get; set; }
 }

@@ -145,10 +145,10 @@ public sealed class EpubHandler
         return new EpubHandlerBasicEnumerationStrategy(_strategy.VendorContext, this, urlsStrategy);
     }
 
-    public ISinglePartSearchEntryEnumerationStrategy<EpubFallbackMetadata<TMetadata>> GetEnumerationStrategy<TMetadata>(string metadataKey, IUrlsStrategy<TMetadata> urlsStrategy)
-        where TMetadata : ISearchableMetadata, IUniversalizableMediaMetadata, ISerializableMetadata<TMetadata>
+    public ISinglePartSearchEntryEnumerationStrategy<SearchableMetadataWithFallbacks> GetEnumerationStrategy<TMetadata>(string metadataKey, IUrlsStrategy<TMetadata> urlsStrategy, bool isMetadataFallback)
+        where TMetadata : ISearchableMetadata, ISerializableMetadata<TMetadata>
     {
-        return new EpubHandlerEnumerationStrategy<TMetadata>(_strategy.VendorContext, this, metadataKey, urlsStrategy);
+        return new EpubHandlerEnumerationStrategy<TMetadata>(_strategy.VendorContext, this, metadataKey, urlsStrategy, isMetadataFallback);
     }
 
     private async Task ModifyMetadataAsync(string contentId, int version, EpubContainer container, IEpubMetadata metadata, CancellationToken cancellationToken)

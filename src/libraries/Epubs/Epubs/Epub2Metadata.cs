@@ -139,6 +139,58 @@ internal sealed class Epub2Metadata : IEpubMetadata, IEpubOpfMetadata
         }
     }
 
+    IEnumerable<string> IEpubMetadata.Languages
+    {
+        get => (Languages ?? [])
+            .Prepend(Language)
+            .Select(e => e.Value);
+        set
+        {
+            IReadOnlyCollection<string> languages = value as IReadOnlyCollection<string> ?? [.. value];
+            Language = new Epub2MetadataEntry()
+            {
+                Value = languages.First(),
+            };
+            Languages = [.. languages
+                .Skip(1)
+                .Select(l => new Epub2MetadataEntry()
+                {
+                    Value = l,
+                }),
+            ];
+        }
+    }
+
+    IEnumerable<string> IEpubMetadata.Subjects
+    {
+        get => (Subjects ?? [])
+            .Select(e => e.Value);
+        set
+        {
+            Subjects = [.. value
+                .Select(l => new Epub2HumanReadableMetadataEntry()
+                {
+                    Value = l,
+                }),
+            ];
+        }
+    }
+
+    IEnumerable<string> IEpubMetadata.Publishers
+    {
+        get => (Publishers ?? [])
+            .Select(e => e.Value);
+        set
+        {
+            Publishers = [.. value
+                .Select(l => new Epub2HumanReadableMetadataEntry()
+                {
+                    Value = l,
+                }),
+            ];
+        }
+    }
+
     EpubDirection? IEpubMetadata.Direction
     {
         get => null;

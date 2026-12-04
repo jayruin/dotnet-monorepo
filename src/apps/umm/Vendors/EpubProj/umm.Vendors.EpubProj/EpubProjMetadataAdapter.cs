@@ -6,7 +6,7 @@ using umm.Vendors.Common;
 
 namespace umm.Vendors.EpubProj;
 
-internal sealed class EpubProjMetadataAdapter : ISearchableMetadata, IUniversalizableMediaMetadata
+internal sealed class EpubProjMetadataAdapter : ISearchableMetadata
 {
     private readonly IEpubProjectMetadata _epubProjectMetadata;
 
@@ -16,12 +16,13 @@ internal sealed class EpubProjMetadataAdapter : ISearchableMetadata, IUniversali
     }
 
     public ImmutableArray<MetadataSearchField> GetSearchFields() => [
-        new([CommonSearchFieldNames.Identifier], [_epubProjectMetadata.Identifier], true),
-        new([CommonSearchFieldNames.Title], [_epubProjectMetadata.Title], false),
-        new([CommonSearchFieldNames.Creator], [.._epubProjectMetadata.Creators.Select(c => c.Name)], false),
-        new([CommonSearchFieldNames.Description], [_epubProjectMetadata.Description], false),
-        new([CommonSearchFieldNames.Series], [_epubProjectMetadata.Series?.Name], false),
-        new([CommonSearchFieldNames.Isbn], [GetIsbn()?.Value], true),
+        CommonSearchFields.Identifier(_epubProjectMetadata.Identifier),
+        CommonSearchFields.Title(_epubProjectMetadata.Title),
+        CommonSearchFields.Creator([.._epubProjectMetadata.Creators.Select(c => c.Name)]),
+        CommonSearchFields.Description(_epubProjectMetadata.Description),
+        CommonSearchFields.Series(_epubProjectMetadata.Series?.Name),
+        CommonSearchFields.Language(_epubProjectMetadata.Languages),
+        CommonSearchFields.Isbn(GetIsbn()?.Value),
     ];
 
     public UniversalMediaMetadata Universalize()

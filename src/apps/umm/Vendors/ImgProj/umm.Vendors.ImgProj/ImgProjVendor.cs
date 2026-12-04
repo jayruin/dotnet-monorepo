@@ -239,7 +239,7 @@ public sealed class ImgProjVendor : IMediaVendor
                 ..metadata.GetSearchFields(),
                 ..SharedMetadataSearchFields.GetAllSharedFields(mediaFullId, tags, exportTargets),
                 new([nameof(metadataVersion.Version)], [metadataVersion.Version], true),
-                new([CommonSearchFieldNames.Depth], [coordinates.Length.ToString()], true),
+                CommonSearchFields.Depth(coordinates.Length.ToString()),
             ],
         };
     }

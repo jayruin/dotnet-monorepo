@@ -6,7 +6,7 @@ using umm.Vendors.Common;
 
 namespace umm.Vendors.ImgProj;
 
-internal sealed class ImgProjMetadataAdapter : ISearchableMetadata, IUniversalizableMediaMetadata
+internal sealed class ImgProjMetadataAdapter : ISearchableMetadata
 {
     private readonly IMetadataVersion _metadataVersion;
 
@@ -18,9 +18,10 @@ internal sealed class ImgProjMetadataAdapter : ISearchableMetadata, IUniversaliz
     private string Title => string.Join(' ', _metadataVersion.TitleParts);
 
     public ImmutableArray<MetadataSearchField> GetSearchFields() => [
-        new([CommonSearchFieldNames.Title], [Title], false),
-        new([CommonSearchFieldNames.Creator], [.._metadataVersion.Creators.Keys], false),
-        new([CommonSearchFieldNames.Description], [_metadataVersion.Description], false),
+        CommonSearchFields.Title(Title),
+        CommonSearchFields.Creator([.._metadataVersion.Creators.Keys]),
+        CommonSearchFields.Description(_metadataVersion.Description),
+        CommonSearchFields.Language(_metadataVersion.Languages),
     ];
 
     public UniversalMediaMetadata Universalize()

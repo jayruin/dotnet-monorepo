@@ -9,7 +9,7 @@ using Utils;
 namespace umm.Vendors.Common;
 
 public sealed class SinglePartSearchEntryEnumerationHandler<TMetadata>
-    where TMetadata : ISearchableMetadata, IUniversalizableMediaMetadata
+    where TMetadata : ISearchableMetadata
 {
     private readonly ISinglePartSearchEntryEnumerationStrategy<TMetadata> _strategy;
 

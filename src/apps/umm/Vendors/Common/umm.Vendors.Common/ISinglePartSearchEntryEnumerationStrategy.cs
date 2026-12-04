@@ -7,7 +7,7 @@ using umm.Library;
 namespace umm.Vendors.Common;
 
 public interface ISinglePartSearchEntryEnumerationStrategy<TMetadata>
-    where TMetadata : ISearchableMetadata, IUniversalizableMediaMetadata
+    where TMetadata : ISearchableMetadata
 {
     MediaVendorContext VendorContext { get; }
     IAsyncEnumerable<string> EnumerateContentIdsAsync(CancellationToken cancellationToken);
