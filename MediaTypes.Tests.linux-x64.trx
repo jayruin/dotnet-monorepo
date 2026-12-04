@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="83ffe095-1f67-495b-b1ec-2ffd07c1891f" name="@ip-10-0-137-106 2026-12-04 13:05:42" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-04T13:05:42.4332163+00:00" queuing="2026-12-04T13:05:42.4332164+00:00" start="2026-12-04T13:05:42.0807422+00:00" finish="2026-12-04T13:05:42.4391017+00:00" />
+  <TestSettings name="default" id="7a8513b7-148d-48e5-98d4-be461695add7">
+    <Deployment runDeploymentRoot="_ip-10-0-137-106_2026-12-04_13_05_42" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="1b52b8eb-748c-4f7e-b2ed-b96a1f0efb49" testId="16871a75-76f2-8de3-b59a-d29b6a96b288" testName="TestNoEmptyArrays" computerName="ip-10-0-137-106" duration="00:00:00.0108353" startTime="2026-12-04T13:05:42.3468931+00:00" endTime="2026-12-04T13:05:42.3720287+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1b52b8eb-748c-4f7e-b2ed-b96a1f0efb49" />
+    <UnitTestResult executionId="ab9a9ac4-c9de-40f2-a8d2-2c290597245e" testId="116eae1f-9144-82c5-aecc-984dcda3184f" testName="TestMultipleFileExtensionsForOneMediaType" computerName="ip-10-0-137-106" duration="00:00:00.0076801" startTime="2026-12-04T13:05:42.3769099+00:00" endTime="2026-12-04T13:05:42.3865354+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ab9a9ac4-c9de-40f2-a8d2-2c290597245e" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="TestNoEmptyArrays" storage="/home/runner/work/dotnet-monorepo/dotnet-monorepo/src/artifacts/bin/mediatypes.tests/release_linux-x64/mediatypes.tests.dll" id="16871a75-76f2-8de3-b59a-d29b6a96b288">
+      <Execution id="1b52b8eb-748c-4f7e-b2ed-b96a1f0efb49" />
+      <TestMethod codeBase="/home/runner/work/dotnet-monorepo/dotnet-monorepo/src/artifacts/bin/MediaTypes.Tests/release_linux-x64/MediaTypes.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="MediaTypes.Tests.MediaTypeFileExtensionsMappingTests" name="TestNoEmptyArrays" />
+    </UnitTest>
+    <UnitTest name="TestMultipleFileExtensionsForOneMediaType" storage="/home/runner/work/dotnet-monorepo/dotnet-monorepo/src/artifacts/bin/mediatypes.tests/release_linux-x64/mediatypes.tests.dll" id="116eae1f-9144-82c5-aecc-984dcda3184f">
+      <Execution id="ab9a9ac4-c9de-40f2-a8d2-2c290597245e" />
+      <TestMethod codeBase="/home/runner/work/dotnet-monorepo/dotnet-monorepo/src/artifacts/bin/MediaTypes.Tests/release_linux-x64/MediaTypes.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="MediaTypes.Tests.MediaTypeFileExtensionsMappingTests" name="TestMultipleFileExtensionsForOneMediaType" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="16871a75-76f2-8de3-b59a-d29b6a96b288" executionId="1b52b8eb-748c-4f7e-b2ed-b96a1f0efb49" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="116eae1f-9144-82c5-aecc-984dcda3184f" executionId="ab9a9ac4-c9de-40f2-a8d2-2c290597245e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="2" executed="2" passed="2" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>Test Parallelization enabled for /home/runner/work/dotnet-monorepo/dotnet-monorepo/src/artifacts/bin/MediaTypes.Tests/release_linux-x64/MediaTypes.Tests.dll (Workers: 4, Scope: ClassLevel)
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="a2cb0e91-20c6-46b5-8fd7-bcdb96244078" name="runneradmin@runnervmadfh8 2026-12-04 13:11:10" runUser="runnervmadfh8\runneradmin" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-04T13:11:10.1602614+00:00" queuing="2026-12-04T13:11:10.1602616+00:00" start="2026-12-04T13:11:08.4379856+00:00" finish="2026-12-04T13:11:10.1717852+00:00" />
+  <TestSettings name="default" id="188efd4d-f0c8-4be6-81ae-cb8463d2e3a0">
+    <Deployment runDeploymentRoot="runneradmin_runnervmadfh8_2026-12-04_13_11_10" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="d57f2167-fbe3-4269-863c-d77ecd18cbc6" testId="1ffcac66-a9ef-849b-a991-465177e44551" testName="TestLoadReadingDirection (RTL)" computerName="runnervmadfh8" duration="00:00:00.0003198" startTime="2026-12-04T13:11:10.0396812+00:00" endTime="2026-12-04T13:11:10.0430172+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d57f2167-fbe3-4269-863c-d77ecd18cbc6" />
+    <UnitTestResult executionId="f9477e10-e50c-4301-9e66-7308a32402a0" testId="14c01320-3b2b-8e05-9233-caf8c40f8b20" testName="TestLoadPageSpreads" computerName="runnervmadfh8" duration="00:00:00.0531769" startTime="2026-12-04T13:11:09.9209150+00:00" endTime="2026-12-04T13:11:10.0203021+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f9477e10-e50c-4301-9e66-7308a32402a0" />
+    <UnitTestResult executionId="61b4c61a-6104-4a1e-8cd8-6bf26bffef18" testId="1bbde17a-1320-88b7-997f-a81e5809a96f" testName="TestLoadReadingDirection (LTR)" computerName="runnervmadfh8" duration="00:00:00.0019970" startTime="2026-12-04T13:11:10.0322299+00:00" endTime="2026-12-04T13:11:10.0390490+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="61b4c61a-6104-4a1e-8cd8-6bf26bffef18" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="TestLoadReadingDirection (LTR)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\imgproj.tests\release_win-x64\imgproj.tests.dll" id="1bbde17a-1320-88b7-997f-a81e5809a96f">
+      <Execution id="61b4c61a-6104-4a1e-8cd8-6bf26bffef18" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\ImgProj.Tests\release_win-x64\ImgProj.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="ImgProj.Tests.LoadingTests" name="TestLoadReadingDirection" />
+    </UnitTest>
+    <UnitTest name="TestLoadReadingDirection (RTL)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\imgproj.tests\release_win-x64\imgproj.tests.dll" id="1ffcac66-a9ef-849b-a991-465177e44551">
+      <Execution id="d57f2167-fbe3-4269-863c-d77ecd18cbc6" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\ImgProj.Tests\release_win-x64\ImgProj.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="ImgProj.Tests.LoadingTests" name="TestLoadReadingDirection" />
+    </UnitTest>
+    <UnitTest name="TestLoadPageSpreads" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\imgproj.tests\release_win-x64\imgproj.tests.dll" id="14c01320-3b2b-8e05-9233-caf8c40f8b20">
+      <Execution id="f9477e10-e50c-4301-9e66-7308a32402a0" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\ImgProj.Tests\release_win-x64\ImgProj.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="ImgProj.Tests.LoadingTests" name="TestLoadPageSpreads" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="1ffcac66-a9ef-849b-a991-465177e44551" executionId="d57f2167-fbe3-4269-863c-d77ecd18cbc6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="14c01320-3b2b-8e05-9233-caf8c40f8b20" executionId="f9477e10-e50c-4301-9e66-7308a32402a0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1bbde17a-1320-88b7-997f-a81e5809a96f" executionId="61b4c61a-6104-4a1e-8cd8-6bf26bffef18" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="3" executed="3" passed="3" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>Test Parallelization enabled for D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\ImgProj.Tests\release_win-x64\ImgProj.Tests.dll (Workers: 4, Scope: ClassLevel)&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>
