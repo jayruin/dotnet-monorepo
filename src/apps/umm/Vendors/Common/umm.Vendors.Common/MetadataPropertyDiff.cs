@@ -27,7 +27,7 @@ public static class MetadataPropertyDiff
             path = oldNode.GetPath();
             if (newNode is null)
             {
-                changes.Add(new(path, oldNode.ToJsonString(), null));
+                changes.Add(new(path, ConvertToString(oldNode), null));
                 return;
             }
         }
@@ -36,7 +36,7 @@ public static class MetadataPropertyDiff
             path = newNode.GetPath();
             if (oldNode is null)
             {
-                changes.Add(new(path, null, newNode.ToJsonString()));
+                changes.Add(new(path, null, ConvertToString(newNode)));
                 return;
             }
         }
@@ -52,7 +52,7 @@ public static class MetadataPropertyDiff
             bool newValue = newNode.GetValue<bool>();
             if (oldValue != newValue)
             {
-                changes.Add(new(path, oldValue.ToString(), newValue.ToString()));
+                changes.Add(new(path, ConvertToString(oldNode), ConvertToString(newNode)));
             }
         }
         else if (oldValueKind != newValueKind)
@@ -65,16 +65,16 @@ public static class MetadataPropertyDiff
             string newValue = newNode.GetValue<string>();
             if (oldValue != newValue)
             {
-                changes.Add(new(path, oldValue, newValue));
+                changes.Add(new(path, ConvertToString(oldNode), ConvertToString(newNode)));
             }
         }
         else if (oldValueKind == JsonValueKind.Number)
         {
-            string oldValue = oldNode.ToJsonString();
-            string newValue = newNode.ToJsonString();
+            double oldValue = oldNode.GetValue<double>();
+            double newValue = newNode.GetValue<double>();
             if (oldValue != newValue)
             {
-                changes.Add(new(path, oldValue, newValue));
+                changes.Add(new(path, ConvertToString(oldNode), ConvertToString(newNode)));
             }
         }
         else if (oldValueKind == JsonValueKind.Array)
@@ -105,4 +105,17 @@ public static class MetadataPropertyDiff
             throw new InvalidOperationException($"Unhandled {nameof(JsonValueKind)} {oldValueKind}");
         }
     }
+
+    private static string? ConvertToString(JsonNode jsonNode) => jsonNode.GetValueKind() switch
+    {
+        JsonValueKind.Undefined => null,
+        JsonValueKind.Object => jsonNode.ToJsonString(),
+        JsonValueKind.Array => jsonNode.ToJsonString(),
+        JsonValueKind.String => jsonNode.GetValue<string>(),
+        JsonValueKind.Number => jsonNode.ToJsonString(),
+        JsonValueKind.True => true.ToString(),
+        JsonValueKind.False => false.ToString(),
+        JsonValueKind.Null => null,
+        _ => jsonNode.ToJsonString(),
+    };
 }
