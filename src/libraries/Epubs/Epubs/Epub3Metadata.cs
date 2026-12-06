@@ -114,10 +114,11 @@ internal sealed class Epub3Metadata : IEpubMetadata, IEpubOpfMetadata
                 };
             }
             return null;
-        })?.FirstOrDefault(s => s is not null);
+        })?.FirstOrDefault(s => s is not null) ?? GetLegacySeries();
         set
         {
             Metas?.RemoveAll(e => e.Property == "belongs-to-collection");
+            LegacyMetas?.RemoveAll(e => e.Name == "calibre:series" || e.Name == "calibre:series_index");
             if (value is null) return;
             Metas ??= [];
             Metas.Add(new()
@@ -230,6 +231,7 @@ internal sealed class Epub3Metadata : IEpubMetadata, IEpubOpfMetadata
     public List<Epub3DirLangMetadataEntry>? Subjects { get; set; }
     public List<Epub3MetadataEntry>? Types { get; set; }
     public List<Epub3MetaEntry>? Metas { get; set; }
+    public List<Epub2MetaEntry>? LegacyMetas { get; set; }
     public string? PageProgressionDirection { get; set; }
 
     private const string PageProgressionDirectionAttributeName = "page-progression-direction";
@@ -371,6 +373,14 @@ internal sealed class Epub3Metadata : IEpubMetadata, IEpubOpfMetadata
             .Select(e => CreateMetaEntry(e, packageMetadata))
             .ToList();
 
+        List<Epub2MetaEntry> legacyMetas = packageMetadata
+            .Elements(MetaName)
+            .Where(e =>
+                !string.IsNullOrWhiteSpace(e.Attribute("name")?.Value.Trim())
+                    && !string.IsNullOrWhiteSpace(e.Attribute("content")?.Value.Trim()))
+            .Select(CreateLegacyMetaEntry)
+            .ToList();
+
         string? pageProgressionDirection = package
             .Element(SpineName)
             ?.Attribute(PageProgressionDirectionAttributeName)
@@ -398,6 +408,7 @@ internal sealed class Epub3Metadata : IEpubMetadata, IEpubOpfMetadata
             Subjects = subjects.Count == 0 ? null : subjects,
             Types = types.Count == 0 ? null : types,
             Metas = metas.Count == 0 ? null : metas,
+            LegacyMetas = legacyMetas.Count == 0 ? null : legacyMetas,
             PageProgressionDirection = pageProgressionDirection,
         };
     }
@@ -412,7 +423,9 @@ internal sealed class Epub3Metadata : IEpubMetadata, IEpubOpfMetadata
             .Elements()
             .Where(e => e.Name.NamespaceName == EpubXmlNamespaces.Dc
                 || e.Name == MetaName
-                    && !string.IsNullOrWhiteSpace(e.Attribute("property")?.Value))
+                    && (!string.IsNullOrWhiteSpace(e.Attribute("property")?.Value)
+                        || (!string.IsNullOrWhiteSpace(e.Attribute("name")?.Value)
+                            && !string.IsNullOrWhiteSpace(e.Attribute("content")?.Value))))
             .Remove();
         packageMetadata.Add(new XElement(MetaName,
             new XAttribute("property", "dcterms:modified"),
@@ -433,6 +446,7 @@ internal sealed class Epub3Metadata : IEpubMetadata, IEpubOpfMetadata
         AddEntries(SubjectName, Subjects ?? [], null, packageMetadata);
         AddEntries(TypeName, Types ?? [], null, packageMetadata);
         AddEntries(MetaName, Metas ?? [], null, packageMetadata);
+        AddLegacyEntries(MetaName, LegacyMetas ?? [], packageMetadata);
         if (!string.IsNullOrWhiteSpace(newCover))
         {
             XElement packageManifest = package.Element(ManifestName)
@@ -501,6 +515,16 @@ internal sealed class Epub3Metadata : IEpubMetadata, IEpubOpfMetadata
         return elements;
     }
 
+    private static Epub2MetaEntry CreateLegacyMetaEntry(XElement element)
+    {
+        return new()
+        {
+            Value = element.Value.Trim(),
+            Name = element.Attribute("name")?.Value.Trim() ?? throw new InvalidOperationException("Missing name on meta."),
+            Content = element.Attribute("content")?.Value.Trim() ?? throw new InvalidOperationException("Missing content on meta."),
+        };
+    }
+
     private static void AddEntries(XName name, IReadOnlyCollection<Epub3MetadataEntry> entries, string? parentId, XElement packageMetadata)
     {
         int index = 0;
@@ -542,5 +566,40 @@ internal sealed class Epub3Metadata : IEpubMetadata, IEpubOpfMetadata
             AddEntries(MetaName, entry.Metas ?? [], currentId, packageMetadata);
             index += 1;
         }
+    }
+
+    private static void AddLegacyEntries(XName name, IReadOnlyCollection<Epub2MetaEntry> entries, XElement packageMetadata)
+    {
+        foreach (Epub2MetaEntry entry in entries)
+        {
+            packageMetadata.Add(new XElement(name,
+                entry.Value,
+                string.IsNullOrWhiteSpace(entry.Name) ? null : new XAttribute("name", entry.Name),
+                string.IsNullOrWhiteSpace(entry.Content) ? null : new XAttribute("content", entry.Content)));
+        }
+    }
+
+    private EpubSeries? GetLegacySeries()
+    {
+        if (LegacyMetas is null) return null;
+        string? seriesName = null;
+        string? seriesIndex = null;
+        LegacyMetas.ForEach(e =>
+        {
+            if (e.Name == "calibre:series")
+            {
+                seriesName ??= e.Content;
+            }
+            if (e.Name == "calibre:series_index")
+            {
+                seriesIndex ??= e.Content;
+            }
+        });
+        if (string.IsNullOrWhiteSpace(seriesName) || string.IsNullOrWhiteSpace(seriesIndex)) return null;
+        return new EpubSeries()
+        {
+            Name = seriesName,
+            Index = seriesIndex,
+        };
     }
 }
