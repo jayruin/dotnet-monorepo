@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="9081296d-3f97-4fe3-b13a-bf1b1b193759" name="@dsm12-be218-0a2357a2-0e66-4908-913c-2efc623989de-16E888D6A9A3 2026-12-06 14:49:46" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-06T14:49:46.8142720+00:00" queuing="2026-12-06T14:49:46.8142720+00:00" start="2026-12-06T14:49:46.5098460+00:00" finish="2026-12-06T14:49:46.8178360+00:00" />
+  <TestSettings name="default" id="a6c2bdaa-802f-4fdf-b34b-e967bae96ae2">
+    <Deployment runDeploymentRoot="_dsm12-be218-0a2357a2-0e66-4908-913c-2efc623989de-16E888D6A9A3_2026-12-06_14_49_46" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="3bfd87cd-a2d4-45d8-9e07-d7c371430d81" testId="1a67efcf-1109-80ee-98c4-46e26240b504" testName="TestTempDirectory" computerName="dsm12-be218-0a2357a2-0e66-4908-913c-2efc623989de-16E888D6A9A3" duration="00:00:00.0005980" startTime="2026-12-06T14:49:46.7827620+00:00" endTime="2026-12-06T14:49:46.7844760+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3bfd87cd-a2d4-45d8-9e07-d7c371430d81" />
+    <UnitTestResult executionId="9005fc63-6b8e-45b3-b884-a1f0e41033fb" testId="1523ac92-df61-88d2-a0ce-9b36e35c85a2" testName="TestTempFile" computerName="dsm12-be218-0a2357a2-0e66-4908-913c-2efc623989de-16E888D6A9A3" duration="00:00:00.0047789" startTime="2026-12-06T14:49:46.7657760+00:00" endTime="2026-12-06T14:49:46.7797520+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9005fc63-6b8e-45b3-b884-a1f0e41033fb" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="TestTempFile" storage="/users/runner/work/dotnet-monorepo/dotnet-monorepo/src/artifacts/bin/temp.tests/release_osx-arm64/temp.tests.dll" id="1523ac92-df61-88d2-a0ce-9b36e35c85a2">
+      <Execution id="9005fc63-6b8e-45b3-b884-a1f0e41033fb" />
+      <TestMethod codeBase="/Users/runner/work/dotnet-monorepo/dotnet-monorepo/src/artifacts/bin/Temp.Tests/release_osx-arm64/Temp.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Temp.Tests.TempTests" name="TestTempFile" />
+    </UnitTest>
+    <UnitTest name="TestTempDirectory" storage="/users/runner/work/dotnet-monorepo/dotnet-monorepo/src/artifacts/bin/temp.tests/release_osx-arm64/temp.tests.dll" id="1a67efcf-1109-80ee-98c4-46e26240b504">
+      <Execution id="3bfd87cd-a2d4-45d8-9e07-d7c371430d81" />
+      <TestMethod codeBase="/Users/runner/work/dotnet-monorepo/dotnet-monorepo/src/artifacts/bin/Temp.Tests/release_osx-arm64/Temp.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Temp.Tests.TempTests" name="TestTempDirectory" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="1a67efcf-1109-80ee-98c4-46e26240b504" executionId="3bfd87cd-a2d4-45d8-9e07-d7c371430d81" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1523ac92-df61-88d2-a0ce-9b36e35c85a2" executionId="9005fc63-6b8e-45b3-b884-a1f0e41033fb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="2" executed="2" passed="2" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>Test Parallelization enabled for /Users/runner/work/dotnet-monorepo/dotnet-monorepo/src/artifacts/bin/Temp.Tests/release_osx-arm64/Temp.Tests.dll (Workers: 5, Scope: ClassLevel)
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

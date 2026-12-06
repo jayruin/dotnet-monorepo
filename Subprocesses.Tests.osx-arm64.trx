@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="724289c1-d64a-4e22-817a-51fb6b9e3e74" name="@dsm12-be218-0a2357a2-0e66-4908-913c-2efc623989de-16E888D6A9A3 2026-12-06 14:49:41" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-06T14:49:41.8351250+00:00" queuing="2026-12-06T14:49:41.8351250+00:00" start="2026-12-06T14:49:40.8521410+00:00" finish="2026-12-06T14:49:41.8389980+00:00" />
+  <TestSettings name="default" id="ab5d51b4-347a-47e4-b48b-7d43080e30cb">
+    <Deployment runDeploymentRoot="_dsm12-be218-0a2357a2-0e66-4908-913c-2efc623989de-16E888D6A9A3_2026-12-06_14_49_41" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="d8f3210a-00ef-4af6-a5c8-4a842598b731" testId="1d0d56e0-30b0-857a-9023-a94ee82b3960" testName="TestNonZeroExitCode" computerName="dsm12-be218-0a2357a2-0e66-4908-913c-2efc623989de-16E888D6A9A3" duration="00:00:00.4253394" startTime="2026-12-06T14:49:41.3756280+00:00" endTime="2026-12-06T14:49:41.8027770+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d8f3210a-00ef-4af6-a5c8-4a842598b731" />
+    <UnitTestResult executionId="4da95cd6-e965-4f2e-b059-7645c5b21f27" testId="189464b8-fc8a-831f-955d-0835ace877c1" testName="TestZeroExitCode" computerName="dsm12-be218-0a2357a2-0e66-4908-913c-2efc623989de-16E888D6A9A3" duration="00:00:00.1390621" startTime="2026-12-06T14:49:41.2199480+00:00" endTime="2026-12-06T14:49:41.3712330+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4da95cd6-e965-4f2e-b059-7645c5b21f27" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="TestZeroExitCode" storage="/users/runner/work/dotnet-monorepo/dotnet-monorepo/src/artifacts/bin/subprocesses.tests/release_osx-arm64/subprocesses.tests.dll" id="189464b8-fc8a-831f-955d-0835ace877c1">
+      <Execution id="4da95cd6-e965-4f2e-b059-7645c5b21f27" />
+      <TestMethod codeBase="/Users/runner/work/dotnet-monorepo/dotnet-monorepo/src/artifacts/bin/Subprocesses.Tests/release_osx-arm64/Subprocesses.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Subprocesses.Tests.SubprocessRunnerTests" name="TestZeroExitCode" />
+    </UnitTest>
+    <UnitTest name="TestNonZeroExitCode" storage="/users/runner/work/dotnet-monorepo/dotnet-monorepo/src/artifacts/bin/subprocesses.tests/release_osx-arm64/subprocesses.tests.dll" id="1d0d56e0-30b0-857a-9023-a94ee82b3960">
+      <Execution id="d8f3210a-00ef-4af6-a5c8-4a842598b731" />
+      <TestMethod codeBase="/Users/runner/work/dotnet-monorepo/dotnet-monorepo/src/artifacts/bin/Subprocesses.Tests/release_osx-arm64/Subprocesses.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Subprocesses.Tests.SubprocessRunnerTests" name="TestNonZeroExitCode" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="1d0d56e0-30b0-857a-9023-a94ee82b3960" executionId="d8f3210a-00ef-4af6-a5c8-4a842598b731" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="189464b8-fc8a-831f-955d-0835ace877c1" executionId="4da95cd6-e965-4f2e-b059-7645c5b21f27" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="2" executed="2" passed="2" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>Test Parallelization enabled for /Users/runner/work/dotnet-monorepo/dotnet-monorepo/src/artifacts/bin/Subprocesses.Tests/release_osx-arm64/Subprocesses.Tests.dll (Workers: 5, Scope: ClassLevel)
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>
