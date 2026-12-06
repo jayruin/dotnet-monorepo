@@ -1,5 +1,6 @@
 using Epubs;
 using FileStorage;
+using FileStorage.Zip;
 using Images;
 using MediaTypes;
 using System;
@@ -149,6 +150,26 @@ public sealed class EpubHandler
         where TMetadata : ISearchableMetadata, ISerializableMetadata<TMetadata>
     {
         return new EpubHandlerEnumerationStrategy<TMetadata>(_strategy.VendorContext, this, metadataKey, urlsStrategy, isMetadataFallback);
+    }
+
+    public async Task PerformUpdateAsync(string contentId, DateTimeOffset timestamp,
+        Func<Stream, CancellationToken, Task> downloadToStreamAsync, CancellationToken cancellationToken)
+    {
+        IDirectory epubDirectory = await GetEpubDirectoryAsync(contentId, cancellationToken).ConfigureAwait(false);
+        MemoryStream memoryStream = new();
+        await using ConfiguredAsyncDisposable configuredMemoryStream = memoryStream.ConfigureAwait(false);
+        await downloadToStreamAsync(memoryStream, cancellationToken).ConfigureAwait(false);
+        memoryStream.Seek(0, SeekOrigin.Begin);
+        ZipFileStorage zip = await ZipFileStorage.CreateAsync(memoryStream, cancellationToken: cancellationToken);
+        await using ConfiguredAsyncDisposable configuredZip = zip.ConfigureAwait(false);
+        //await epubDirectory.DeleteAsync(cancellationToken).ConfigureAwait(false);
+        if (await epubDirectory.ExistsAsync(cancellationToken).ConfigureAwait(false))
+        {
+            string backupDirectoryName = $"{epubDirectory.Name}_{timestamp.ToUnixTimeMilliseconds()}";
+            ImmutableArray<string> backupDirectoryPathParts = [.. epubDirectory.PathParts[..^1], backupDirectoryName];
+            await epubDirectory.MoveAsync(backupDirectoryPathParts, cancellationToken).ConfigureAwait(false);
+        }
+        await zip.GetDirectory().CopyToAsync(epubDirectory, cancellationToken).ConfigureAwait(false);
     }
 
     private async Task ModifyMetadataAsync(string contentId, int version, EpubContainer container, IEpubMetadata metadata, CancellationToken cancellationToken)
