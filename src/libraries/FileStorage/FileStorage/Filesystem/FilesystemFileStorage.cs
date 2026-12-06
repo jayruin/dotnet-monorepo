@@ -33,7 +33,7 @@ public sealed class FilesystemFileStorage : IFileStorage
         return parts;
     }
 
-    private string JoinPaths(IEnumerable<string> paths)
+    internal string JoinPaths(IEnumerable<string> paths)
     {
         string path = Path.Join(paths.ToArray());
         if (!Path.IsPathFullyQualified(path))

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
@@ -35,6 +36,13 @@ internal sealed class SyncToAsyncFileAdapter
     {
         cancellationToken.ThrowIfCancellationRequested();
         _syncFile.Delete();
+        return Task.CompletedTask;
+    }
+
+    public Task MoveAsync(IEnumerable<string> paths, CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        _syncFile.Move(paths);
         return Task.CompletedTask;
     }
 }

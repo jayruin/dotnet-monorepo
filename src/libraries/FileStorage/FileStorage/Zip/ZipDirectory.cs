@@ -85,6 +85,26 @@ internal sealed class ZipDirectory : IDirectory
 
     public Task DeleteAsync(CancellationToken cancellationToken = default) => _asyncAdapter.DeleteAsync(cancellationToken);
 
+    public void Move(IEnumerable<string> paths)
+    {
+        IDirectory destinationDirectory = _fileStorage.GetDirectory(paths);
+        if (destinationDirectory.Exists())
+        {
+            throw new FileStorageException();
+        }
+        try
+        {
+            this.CopyTo(destinationDirectory);
+            Delete();
+        }
+        catch (Exception exception)
+        {
+            throw new FileStorageException(exception);
+        }
+    }
+
+    public Task MoveAsync(IEnumerable<string> paths, CancellationToken cancellationToken = default) => _asyncAdapter.MoveAsync(paths, cancellationToken);
+
     private IEnumerable<string> EnumerateEntryPaths(bool recurse)
     {
         HashSet<string> result = [];

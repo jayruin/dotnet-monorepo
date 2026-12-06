@@ -306,4 +306,72 @@ public abstract class FileStorageTests
         Assert.IsNotNull(parentDirectory);
         Assert.IsTrue(parentDirectory.Exists());
     }
+
+    [TestMethod]
+    public void TestMoveFileWhenDestinationDoesNotExistSucceeds()
+    {
+        IFile file1 = FileStorage.GetFile("file1.txt");
+        file1.OpenWrite().Dispose();
+        IFile file2 = FileStorage.GetFile("file2.txt");
+        file1.Move(file2.PathParts);
+        Assert.IsFalse(file1.Exists());
+        Assert.IsTrue(file2.Exists());
+    }
+
+    [TestMethod]
+    public void TestMoveFileWhenDestinationExistsFails()
+    {
+        IFile file1 = FileStorage.GetFile("file1.txt");
+        file1.OpenWrite().Dispose();
+        IFile file2 = FileStorage.GetFile("file2.txt");
+        file2.OpenWrite().Dispose();
+        Assert.ThrowsExactly<FileStorageException>(() => file1.Move(file2.PathParts));
+    }
+
+    [TestMethod]
+    public void TestMoveFileCreatesParentDirectory()
+    {
+        IFile file1 = FileStorage.GetFile("file1.txt");
+        file1.OpenWrite().Dispose();
+        IFile file2 = FileStorage.GetFile("dir/file2.txt");
+        file1.Move(file2.PathParts);
+        Assert.IsFalse(file1.Exists());
+        Assert.IsTrue(file2.Exists());
+        Assert.IsTrue(FileStorage.GetDirectory("dir").Exists());
+    }
+
+    [TestMethod]
+    public void TestMoveDirectoryWithFilesWhenDestinationDoesNotExistSucceeds()
+    {
+        IDirectory directory1 = FileStorage.GetDirectory("dir1");
+        directory1.GetFile("file1.txt").OpenWrite().Dispose();
+        directory1.GetFile("file2.txt").OpenWrite().Dispose();
+        IDirectory directory2 = FileStorage.GetDirectory("dir2");
+        directory1.Move(directory2.PathParts);
+        Assert.IsFalse(directory1.Exists());
+        Assert.IsTrue(directory2.Exists());
+        Assert.IsTrue(directory2.GetFile("file1.txt").Exists());
+        Assert.IsTrue(directory2.GetFile("file2.txt").Exists());
+    }
+
+    [TestMethod]
+    public void TestMoveEmptyDirectoryWhenDestinationDoesNotExistSucceeds()
+    {
+        IDirectory directory1 = FileStorage.GetDirectory("dir1");
+        directory1.Create();
+        IDirectory directory2 = FileStorage.GetDirectory("dir2");
+        directory1.Move(directory2.PathParts);
+        Assert.IsFalse(directory1.Exists());
+        Assert.IsTrue(directory2.Exists());
+    }
+
+    [TestMethod]
+    public void TestMoveDirectoryWhenDestinationExistsFails()
+    {
+        IDirectory directory1 = FileStorage.GetDirectory("dir1");
+        directory1.Create();
+        IDirectory directory2 = FileStorage.GetDirectory("dir2");
+        directory2.Create();
+        Assert.ThrowsExactly<FileStorageException>(() => directory1.Move(directory2.PathParts));
+    }
 }

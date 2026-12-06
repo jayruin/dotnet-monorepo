@@ -68,6 +68,15 @@ public class SyncToAsyncDirectoryAdapterTests
     }
 
     [TestMethod]
+    public async Task TestMoveAsync()
+    {
+        IDirectory syncDirectory = Substitute.For<IDirectory>();
+        SyncToAsyncDirectoryAdapter asyncAdapter = new(syncDirectory);
+        await asyncAdapter.MoveAsync([], TestContext.CancellationToken);
+        syncDirectory.Received().Move([]);
+    }
+
+    [TestMethod]
     public async Task TestExistsAsyncThrowsIfCancelled()
     {
         using CancellationTokenSource cancellationTokenSource = new();
@@ -115,5 +124,15 @@ public class SyncToAsyncDirectoryAdapterTests
         IDirectory syncDirectory = Substitute.For<IDirectory>();
         SyncToAsyncDirectoryAdapter asyncAdapter = new(syncDirectory);
         await Assert.ThrowsAsync<OperationCanceledException>(() => asyncAdapter.DeleteAsync(cancellationTokenSource.Token));
+    }
+
+    [TestMethod]
+    public async Task TestMoveAsyncThrowsIfCancelled()
+    {
+        using CancellationTokenSource cancellationTokenSource = new();
+        cancellationTokenSource.Cancel();
+        IDirectory syncDirectory = Substitute.For<IDirectory>();
+        SyncToAsyncDirectoryAdapter asyncAdapter = new(syncDirectory);
+        await Assert.ThrowsAsync<OperationCanceledException>(() => asyncAdapter.MoveAsync([], cancellationTokenSource.Token));
     }
 }

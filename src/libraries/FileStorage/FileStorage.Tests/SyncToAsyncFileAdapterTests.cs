@@ -57,6 +57,15 @@ public class SyncToAsyncFileAdapterTests
     }
 
     [TestMethod]
+    public async Task TestMoveAsync()
+    {
+        IFile syncFile = Substitute.For<IFile>();
+        SyncToAsyncFileAdapter asyncAdapter = new(syncFile);
+        await asyncAdapter.MoveAsync([], TestContext.CancellationToken);
+        syncFile.Received().Move([]);
+    }
+
+    [TestMethod]
     public async Task TestExistsAsyncThrowsIfCancelled()
     {
         using CancellationTokenSource cancellationTokenSource = new();
@@ -94,5 +103,15 @@ public class SyncToAsyncFileAdapterTests
         IFile syncFile = Substitute.For<IFile>();
         SyncToAsyncFileAdapter asyncAdapter = new(syncFile);
         await Assert.ThrowsAsync<OperationCanceledException>(() => asyncAdapter.DeleteAsync(cancellationTokenSource.Token));
+    }
+
+    [TestMethod]
+    public async Task TestMoveAsyncThrowsIfCancelled()
+    {
+        using CancellationTokenSource cancellationTokenSource = new();
+        cancellationTokenSource.Cancel();
+        IFile syncFile = Substitute.For<IFile>();
+        SyncToAsyncFileAdapter asyncAdapter = new(syncFile);
+        await Assert.ThrowsAsync<OperationCanceledException>(() => asyncAdapter.MoveAsync([], cancellationTokenSource.Token));
     }
 }

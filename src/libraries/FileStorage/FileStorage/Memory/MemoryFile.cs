@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.IO;
 using System.Threading;
@@ -39,4 +40,8 @@ internal sealed class MemoryFile : IFile
     public void Delete() => _fileStorage.DeleteFile(FullPath);
 
     public Task DeleteAsync(CancellationToken cancellationToken = default) => _asyncAdapter.DeleteAsync(cancellationToken);
+
+    public void Move(IEnumerable<string> paths) => _fileStorage.MoveFile(FullPath, _fileStorage.JoinPaths(paths));
+
+    public Task MoveAsync(IEnumerable<string> paths, CancellationToken cancellationToken = default) => _asyncAdapter.MoveAsync(paths, cancellationToken);
 }

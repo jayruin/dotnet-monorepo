@@ -45,4 +45,11 @@ internal sealed class SyncToAsyncDirectoryAdapter
         _syncDirectory.Delete();
         return Task.CompletedTask;
     }
+
+    public Task MoveAsync(IEnumerable<string> paths, CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        _syncDirectory.Move(paths);
+        return Task.CompletedTask;
+    }
 }

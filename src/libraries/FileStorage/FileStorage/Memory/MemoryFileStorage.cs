@@ -73,6 +73,44 @@ public sealed class MemoryFileStorage : IFileStorage
         _files.Remove(path);
     }
 
+    internal void MoveDirectory(string sourcePath, string destinationPath)
+    {
+        if (DirectoryExists(destinationPath))
+        {
+            throw new FileStorageException();
+        }
+        List<string> sourceDirectoryPaths = _directories
+            .Where(p => p.StartsWith(sourcePath))
+            .ToList();
+        foreach (string sourceDirectoryPath in sourceDirectoryPaths)
+        {
+            string destinationDirectoryPath = string.Concat(destinationPath, sourceDirectoryPath[sourcePath.Length..]);
+            _directories.Remove(sourceDirectoryPath);
+            _directories.Add(destinationDirectoryPath);
+        }
+        List<string> sourceFilePaths = _files.Keys
+            .Where(p => p.StartsWith(sourcePath))
+            .ToList();
+        foreach (string sourceFilePath in sourceFilePaths)
+        {
+            string destinationFilePath = string.Concat(destinationPath, sourceFilePath[sourcePath.Length..]);
+            _files[destinationFilePath] = _files[sourceFilePath];
+            _files.Remove(sourceFilePath);
+        }
+    }
+
+    internal void MoveFile(string sourcePath, string destinationPath)
+    {
+        if (FileExists(destinationPath))
+        {
+            throw new FileStorageException();
+        }
+        ImmutableArray<string> destinationPathParts = [.. SplitFullPath(destinationPath)];
+        CreateDirectory(JoinPaths(destinationPathParts[..^1]));
+        _files[destinationPath] = _files[sourcePath];
+        _files.Remove(sourcePath);
+    }
+
     internal IEnumerable<MemoryFile> EnumerateFiles(string path)
     {
         EnsureDirectoryExists(path);

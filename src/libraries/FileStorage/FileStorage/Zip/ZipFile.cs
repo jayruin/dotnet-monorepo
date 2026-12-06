@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.IO;
 using System.IO.Compression;
@@ -82,6 +83,26 @@ internal sealed class ZipFile : IFile
     }
 
     public Task DeleteAsync(CancellationToken cancellationToken = default) => _asyncAdapter.DeleteAsync(cancellationToken);
+
+    public void Move(IEnumerable<string> paths)
+    {
+        IFile destinationFile = _fileStorage.GetFile(paths);
+        if (destinationFile.Exists())
+        {
+            throw new FileStorageException();
+        }
+        try
+        {
+            this.CopyTo(destinationFile);
+            Delete();
+        }
+        catch (Exception exception)
+        {
+            throw new FileStorageException(exception);
+        }
+    }
+
+    public Task MoveAsync(IEnumerable<string> paths, CancellationToken cancellationToken = default) => _asyncAdapter.MoveAsync(paths, cancellationToken);
 
     private Stream Open(FileAccess access)
     {

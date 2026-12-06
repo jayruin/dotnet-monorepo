@@ -45,4 +45,8 @@ internal sealed class MemoryDirectory : IDirectory
     public void Delete() => _fileStorage.DeleteDirectory(FullPath);
 
     public Task DeleteAsync(CancellationToken cancellationToken = default) => _asyncAdapter.DeleteAsync(cancellationToken);
+
+    public void Move(IEnumerable<string> paths) => _fileStorage.MoveDirectory(FullPath, _fileStorage.JoinPaths(paths));
+
+    public Task MoveAsync(IEnumerable<string> paths, CancellationToken cancellationToken = default) => _asyncAdapter.MoveAsync(paths, cancellationToken);
 }

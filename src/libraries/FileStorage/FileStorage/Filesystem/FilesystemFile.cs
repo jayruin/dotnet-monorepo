@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.IO;
 using System.Threading;
@@ -61,6 +62,22 @@ internal sealed class FilesystemFile : IFile
     }
 
     public Task DeleteAsync(CancellationToken cancellationToken = default) => _asyncAdapter.DeleteAsync(cancellationToken);
+
+    public void Move(IEnumerable<string> paths)
+    {
+        try
+        {
+            string destinationPath = _fileStorage.JoinPaths(paths);
+            Directory.GetParent(destinationPath)?.Create();
+            File.Move(FullPath, destinationPath);
+        }
+        catch (Exception exception)
+        {
+            throw new FileStorageException(exception);
+        }
+    }
+
+    public Task MoveAsync(IEnumerable<string> paths, CancellationToken cancellationToken = default) => _asyncAdapter.MoveAsync(paths, cancellationToken);
 
     private FileStream Open(FileMode mode, FileAccess access, FileShare share)
     {

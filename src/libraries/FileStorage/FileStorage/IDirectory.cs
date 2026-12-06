@@ -16,4 +16,6 @@ public interface IDirectory : IPath
     Task CreateAsync(CancellationToken cancellationToken = default);
     void Delete();
     Task DeleteAsync(CancellationToken cancellationToken = default);
+    void Move(IEnumerable<string> paths);
+    Task MoveAsync(IEnumerable<string> paths, CancellationToken cancellationToken = default);
 }

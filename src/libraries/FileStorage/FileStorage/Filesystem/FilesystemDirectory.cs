@@ -100,4 +100,18 @@ internal sealed class FilesystemDirectory : IDirectory
     }
 
     public Task DeleteAsync(CancellationToken cancellationToken = default) => _asyncAdapter.DeleteAsync(cancellationToken);
+
+    public void Move(IEnumerable<string> paths)
+    {
+        try
+        {
+            Directory.Move(FullPath, _fileStorage.JoinPaths(paths));
+        }
+        catch (Exception exception)
+        {
+            throw new FileStorageException(exception);
+        }
+    }
+
+    public Task MoveAsync(IEnumerable<string> paths, CancellationToken cancellationToken = default) => _asyncAdapter.MoveAsync(paths, cancellationToken);
 }
