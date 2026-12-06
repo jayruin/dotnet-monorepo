@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 
 namespace Utils;
 
-internal abstract class StreamWrapper : Stream
+public abstract class StreamWrapper : Stream
 {
     protected abstract Stream InnerStream { get; }
 
