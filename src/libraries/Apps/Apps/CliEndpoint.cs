@@ -42,7 +42,7 @@ public static class CliEndpoint
         Func<IServiceProvider, Task> run)
     {
         using ConfigurationManager configuration = new();
-        InitializeDefaultConfigurationSources(configuration);
+        InitializeDefaultConfigurationSources(configuration, configuration);
         initialization.InitializeConfigurationSources(configuration, configuration);
         ServiceCollection services = new();
         services.AddSingleton<IConfiguration>(_ => configuration);
@@ -81,7 +81,7 @@ public static class CliEndpoint
         webApplicationBuilder.WebHost.UseKestrelCore()
             //.ConfigureKestrel(o => o.AllowSynchronousIO = true)
             .UseUrls([.. urls]);
-        InitializeDefaultConfigurationSources(webApplicationBuilder.Configuration);
+        InitializeDefaultConfigurationSources(webApplicationBuilder.Configuration, webApplicationBuilder.Configuration);
         initialization.InitializeConfigurationSources(webApplicationBuilder.Configuration, webApplicationBuilder.Configuration);
         initialization.InitializeServices(webApplicationBuilder.Services, webApplicationBuilder.Configuration);
         initialization.InitializeWebHost(webApplicationBuilder.WebHost);
@@ -112,7 +112,7 @@ public static class CliEndpoint
         return RunWebApplicationAsync(initialization, urls ?? []);
     }
 
-    private static void InitializeDefaultConfigurationSources(IConfigurationBuilder configurationBuilder)
+    private static void InitializeDefaultConfigurationSources(IConfigurationBuilder configurationBuilder, IConfiguration configuration)
     {
         string appName = Path.GetFileNameWithoutExtension(Environment.ProcessPath)
             ?? Process.GetCurrentProcess().ProcessName;
@@ -120,18 +120,9 @@ public static class CliEndpoint
         string appDirectory = AppContext.BaseDirectory;
         string currentDirectory = Directory.GetCurrentDirectory();
         configurationBuilder
-            //.AddIniFile(Path.Join(appDirectory, "appsettings.ini"), true, true)
-            //.AddIniFile(Path.Join(appDirectory, $"appsettings.{appName}.ini"), true, true)
-            //.AddXmlFile(Path.Join(appDirectory, "appsettings.xml"), true, true)
-            //.AddXmlFile(Path.Join(appDirectory, $"appsettings.{appName}.xml"), true, true)
-            .AddJsonFile(Path.Join(appDirectory, "appsettings.json"), true, true)
-            .AddJsonFile(Path.Join(appDirectory, $"appsettings.{appName}.json"), true, true)
-            //.AddIniFile(Path.Join(currentDirectory, "appsettings.ini"), true, true)
-            //.AddIniFile(Path.Join(currentDirectory, $"appsettings.{appName}.ini"), true, true)
-            //.AddXmlFile(Path.Join(currentDirectory, "appsettings.xml"), true, true)
-            //.AddXmlFile(Path.Join(currentDirectory, $"appsettings.{appName}.xml"), true, true)
-            .AddJsonFile(Path.Join(currentDirectory, "appsettings.json"), true, true)
-            .AddJsonFile(Path.Join(currentDirectory, $"appsettings.{appName}.json"), true, true)
+            .AddAppsettingsFileConfigurationSources(appName, appDirectory)
+            .AddAppsettingsFileConfigurationSources(appName, currentDirectory)
+            .AddConfiguredConfigurationSources(configuration)
             .AddEnvironmentVariables();
     }
 
