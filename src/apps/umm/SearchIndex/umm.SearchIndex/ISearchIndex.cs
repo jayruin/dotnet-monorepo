@@ -13,4 +13,5 @@ public interface ISearchIndex
     Task AddOrUpdateAsync(IEnumerable<SearchableMediaEntry> entries, CancellationToken cancellationToken = default);
     Task DeleteAsync(MediaMainId id, CancellationToken cancellationToken = default);
     Task ClearAsync(string vendorId, CancellationToken cancellationToken = default);
+    Task ResetAsync(CancellationToken cancellationToken = default);
 }

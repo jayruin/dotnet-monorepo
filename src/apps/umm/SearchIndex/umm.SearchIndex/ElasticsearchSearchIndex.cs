@@ -70,8 +70,6 @@ public sealed class ElasticsearchSearchIndex : ISearchIndex
 
     public async Task DeleteAsync(MediaMainId id, CancellationToken cancellationToken = default)
     {
-        JsonNamingPolicy jsonNamingPolicy = MediaEntriesJsonContext.Default.Options.PropertyNamingPolicy
-            ?? throw new InvalidOperationException("No JsonNamingPolicy");
         JsonNode payload = new JsonObject()
         {
             ["query"] = CreateQueryNode(new AndSearchTerm()
@@ -111,6 +109,16 @@ public sealed class ElasticsearchSearchIndex : ISearchIndex
             using HttpResponseMessage response = await _httpClient.DeleteAsync(indexName, cancellationToken).ConfigureAwait(false);
             response.EnsureSuccessStatusCode();
         }
+    }
+
+    public async Task ResetAsync(CancellationToken cancellationToken = default)
+    {
+        string[] indexNames = (await _httpClient.GetStringAsync("_cat/indices/umm.*.*?h=index", cancellationToken).ConfigureAwait(false))
+            .ReplaceLineEndings("\n")
+            .Split('\n', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
+        if (indexNames.Length == 0) return;
+        using HttpResponseMessage response = await _httpClient.DeleteAsync(string.Join(',', indexNames), cancellationToken).ConfigureAwait(false);
+        response.EnsureSuccessStatusCode();
     }
 
     private static JsonNode CreateQueryNode(SearchTerm searchTerm)

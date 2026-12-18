@@ -9,6 +9,7 @@ using System;
 using umm.Catalog;
 using umm.ExportCache;
 using umm.HashCache;
+using umm.IndexCacheManagement;
 using umm.SearchIndex;
 using umm.Server;
 using umm.Storages;
@@ -30,7 +31,8 @@ internal static class Initializations
             .AddMediaCatalog(configuration)
             .AddSearchIndex(configuration)
             .AddExportCache(configuration)
-            .AddHashCache(configuration);
+            .AddHashCache(configuration)
+            .AddTransient<IIndexCacheManager, IndexCacheManager>();
     }
 
     public static void InitializeEndpoints(IEndpointRouteBuilder endpointRouteBuilder)

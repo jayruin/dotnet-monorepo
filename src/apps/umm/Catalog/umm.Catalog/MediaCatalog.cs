@@ -26,7 +26,7 @@ public sealed class MediaCatalog : IMediaCatalog
     public MediaCatalog(IEnumerable<IMediaVendor> mediaVendors, ILogger<MediaCatalog> logger,
         ISearchIndex? searchIndex = null, IExportCache? exportCache = null)
     {
-        _mediaVendors = mediaVendors.ToFrozenDictionary(m => m.VendorId, m => m);
+        _mediaVendors = mediaVendors.ToFrozenDictionary(v => v.VendorId, v => v);
         _logger = logger;
         _searchIndex = searchIndex;
         _exportCache = exportCache;
@@ -119,7 +119,7 @@ public sealed class MediaCatalog : IMediaCatalog
         }
     }
 
-    private IAsyncEnumerable<SearchableMediaEntry> ApplyPaginationOptionsAsync(IAsyncEnumerable<SearchableMediaEntry> entries, PaginationOptions? paginationOptions)
+    private static IAsyncEnumerable<SearchableMediaEntry> ApplyPaginationOptionsAsync(IAsyncEnumerable<SearchableMediaEntry> entries, PaginationOptions? paginationOptions)
     {
         IAsyncEnumerable<SearchableMediaEntry> results = entries;
         if (paginationOptions is not null)

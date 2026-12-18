@@ -93,6 +93,16 @@ public sealed class JsonFileSearchIndex : ISearchIndex, IDisposable
         }
     }
 
+    public async Task ResetAsync(CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        using (await _semaphoreSlim.EnterScopeAsync(cancellationToken).ConfigureAwait(false))
+        {
+            _allEntries.Clear();
+            await WriteAllEntriesAsync(cancellationToken).ConfigureAwait(false);
+        }
+    }
+
     public void Dispose()
     {
         _semaphoreSlim.Dispose();
