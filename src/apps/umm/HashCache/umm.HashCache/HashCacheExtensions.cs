@@ -37,7 +37,7 @@ public static class HashCacheExtensions
             foreach (MediaExportTarget exportTarget in entry.ExportTargets)
             {
                 if (!exportTarget.SupportsFile
-                    || !await hashCache.CanHandleAsync(exportTarget.MediaType, cancellationToken).ConfigureAwait(false))
+                    || !await hashCache.CanHandleAsync(mediaVendor.VendorId, exportTarget.MediaType, cancellationToken).ConfigureAwait(false))
                 {
                     continue;
                 }

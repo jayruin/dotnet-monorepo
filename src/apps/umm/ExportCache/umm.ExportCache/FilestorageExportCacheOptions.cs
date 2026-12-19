@@ -9,5 +9,5 @@ public sealed class FilestorageExportCacheOptions
     public required bool HandleFiles { get; init; }
     public required bool HandleDirectories { get; init; }
     public required FrozenSet<string> MediaTypes { get; init; }
-    public required FrozenDictionary<string, FilestorageExportCacheVendorOverrideOptions> VendorOverrides { get; init; }
+    public required FrozenDictionary<string, ExportCacheVendorOverrideOptions> VendorOverrides { get; init; }
 }

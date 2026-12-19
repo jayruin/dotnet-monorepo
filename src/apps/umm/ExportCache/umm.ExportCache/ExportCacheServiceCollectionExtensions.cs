@@ -35,7 +35,7 @@ public static class ExportCacheServiceCollectionExtensions
                         VendorOverrides = (vendorOverrides ?? [])
                             .ToFrozenDictionary(
                                 kvp => kvp.Key,
-                                kvp => new FilestorageExportCacheVendorOverrideOptions()
+                                kvp => new ExportCacheVendorOverrideOptions()
                                 {
                                     MediaTypes = (kvp.Value.MediaTypes ?? []).ToFrozenSet(),
                                 }),

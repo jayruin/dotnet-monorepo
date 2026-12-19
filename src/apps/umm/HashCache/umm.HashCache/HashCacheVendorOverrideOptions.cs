@@ -1,8 +1,8 @@
 using System.Collections.Frozen;
 
-namespace umm.ExportCache;
+namespace umm.HashCache;
 
-public sealed class FilestorageExportCacheVendorOverrideOptions
+public sealed class HashCacheVendorOverrideOptions
 {
     public required FrozenSet<string> MediaTypes { get; init; }
 }

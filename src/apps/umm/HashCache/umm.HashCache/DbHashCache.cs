@@ -19,9 +19,12 @@ public sealed class DbHashCache : IHashCache
         _options = options;
     }
 
-    public Task<bool> CanHandleAsync(string mediaType, CancellationToken cancellationToken = default)
+    public Task<bool> CanHandleAsync(string vendorId, string mediaType, CancellationToken cancellationToken = default)
     {
-        return Task.FromResult(_options.MediaTypes.Contains(mediaType));
+        bool result = _options.VendorOverrides.TryGetValue(vendorId, out HashCacheVendorOverrideOptions? vendorOverride)
+            ? vendorOverride.MediaTypes.Contains(mediaType)
+            : _options.MediaTypes.Contains(mediaType);
+        return Task.FromResult(result);
     }
 
     public async Task<ImmutableSortedDictionary<string, string>> GetHashesAsync(MediaFullId id, string exportId, CancellationToken cancellationToken = default)

@@ -5,6 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Npgsql;
 using System;
+using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Data.Common;
 using System.Linq;
@@ -43,6 +44,14 @@ public static class HashCacheServiceCollectionExtensions
         HashCacheOptions hashCacheOptions = new()
         {
             MediaTypes = [.. hashCacheMutableOptions?.MediaTypes ?? []],
+            VendorOverrides = hashCacheMutableOptions?.VendorOverrides?
+                .ToFrozenDictionary(
+                    o => o.Key,
+                    o => new HashCacheVendorOverrideOptions()
+                    {
+                        MediaTypes = [.. o.Value.MediaTypes ?? []],
+                    })
+                ?? [],
         };
         string? storageType = storageConfiguration["type"];
         if (string.IsNullOrWhiteSpace(storageType))
@@ -68,6 +77,12 @@ public static class HashCacheServiceCollectionExtensions
     }
 
     internal sealed class HashCacheMutableOptions
+    {
+        public List<string>? MediaTypes { get; set; }
+        public Dictionary<string, HashCacheVendorOverrideMutableOptions>? VendorOverrides { get; set; }
+    }
+
+    internal sealed class HashCacheVendorOverrideMutableOptions
     {
         public List<string>? MediaTypes { get; set; }
     }

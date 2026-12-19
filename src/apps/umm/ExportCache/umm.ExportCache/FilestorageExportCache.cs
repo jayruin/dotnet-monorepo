@@ -108,10 +108,9 @@ public sealed class FilestorageExportCache : IExportCache
     }
 
     private bool CanHandleMediaType(string vendorId, string mediaType)
-        => _options.MediaTypes.Count == 0
-            || (_options.VendorOverrides.TryGetValue(vendorId, out FilestorageExportCacheVendorOverrideOptions? vendorOverride)
-                && vendorOverride.MediaTypes.Contains(mediaType))
-            || _options.MediaTypes.Contains(mediaType);
+        => _options.VendorOverrides.TryGetValue(vendorId, out ExportCacheVendorOverrideOptions? vendorOverride)
+            ? vendorOverride.MediaTypes.Contains(mediaType)
+            : _options.MediaTypes.Contains(mediaType);
 
     private IDirectory GetVendorDirectory(string vendorId)
         => _options.RootDirectory.GetDirectory(vendorId);

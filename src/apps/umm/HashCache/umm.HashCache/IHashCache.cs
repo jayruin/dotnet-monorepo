@@ -7,7 +7,7 @@ namespace umm.HashCache;
 
 public interface IHashCache
 {
-    Task<bool> CanHandleAsync(string mediaType, CancellationToken cancellationToken = default);
+    Task<bool> CanHandleAsync(string vendorId, string mediaType, CancellationToken cancellationToken = default);
     Task<ImmutableSortedDictionary<string, string>> GetHashesAsync(MediaFullId id, string exportId, CancellationToken cancellationToken = default);
     Task SetHashesAsync(MediaFullId id, string exportId, ImmutableSortedDictionary<string, string> hashes, CancellationToken cancellationToken = default);
     Task DeleteAsync(MediaMainId id, CancellationToken cancellationToken = default);
