@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="4221bee2-e7d8-4fad-8e50-a259f1eec650" name="@iad20-eo1208-71ffa94a-10f2-407c-b526-24cd364d9d55-C28BE408D798 2026-12-19 02:45:47" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-19T02:45:47.7302130+00:00" queuing="2026-12-19T02:45:47.7302130+00:00" start="2026-12-19T02:45:46.8172050+00:00" finish="2026-12-19T02:45:47.7353350+00:00" />
+  <TestSettings name="default" id="2aea2d54-1b0e-478b-b568-c47a0f8204c3">
+    <Deployment runDeploymentRoot="_iad20-eo1208-71ffa94a-10f2-407c-b526-24cd364d9d55-C28BE408D798_2026-12-19_02_45_47" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="53baa156-dd90-4ddd-9e7b-7f671f46d6a1" testId="1bad3b4a-3da4-878c-8d08-7a8530edda5b" testName="TestReadWriteNullAsync" computerName="iad20-eo1208-71ffa94a-10f2-407c-b526-24cd364d9d55-C28BE408D798" duration="00:00:00.0064054" startTime="2026-12-19T02:45:47.6811030+00:00" endTime="2026-12-19T02:45:47.6888610+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="53baa156-dd90-4ddd-9e7b-7f671f46d6a1" />
+    <UnitTestResult executionId="2cf5e841-aea0-438f-b2e4-61f7103aa7f7" testId="16da70a9-dca3-820f-9739-b8b0844dc44b" testName="TestReadWriteRows" computerName="iad20-eo1208-71ffa94a-10f2-407c-b526-24cd364d9d55-C28BE408D798" duration="00:00:00.1062091" startTime="2026-12-19T02:45:47.5245640+00:00" endTime="2026-12-19T02:45:47.6497910+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2cf5e841-aea0-438f-b2e4-61f7103aa7f7" />
+    <UnitTestResult executionId="323e7b59-23f6-4bff-ac7d-bbaa8447f065" testId="1960e17d-26fa-86e7-a811-7d0c5e0ce4fd" testName="TestReadWriteNull" computerName="iad20-eo1208-71ffa94a-10f2-407c-b526-24cd364d9d55-C28BE408D798" duration="00:00:00.0076635" startTime="2026-12-19T02:45:47.6733200+00:00" endTime="2026-12-19T02:45:47.6810380+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="323e7b59-23f6-4bff-ac7d-bbaa8447f065" />
+    <UnitTestResult executionId="dabd37d6-4bd4-436c-b05e-47c2d3bbd62d" testId="10e6d720-0d80-8255-95fa-c3395d8bc8fa" testName="TestReadWriteRowsAsync" computerName="iad20-eo1208-71ffa94a-10f2-407c-b526-24cd364d9d55-C28BE408D798" duration="00:00:00.0162252" startTime="2026-12-19T02:45:47.6563130+00:00" endTime="2026-12-19T02:45:47.6730300+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="dabd37d6-4bd4-436c-b05e-47c2d3bbd62d" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="TestReadWriteNullAsync" storage="/users/runner/work/dotnet-monorepo/dotnet-monorepo/src/artifacts/bin/databases.tests/release_osx-arm64/databases.tests.dll" id="1bad3b4a-3da4-878c-8d08-7a8530edda5b">
+      <Execution id="53baa156-dd90-4ddd-9e7b-7f671f46d6a1" />
+      <TestMethod codeBase="/Users/runner/work/dotnet-monorepo/dotnet-monorepo/src/artifacts/bin/Databases.Tests/release_osx-arm64/Databases.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Databases.Tests.SqliteTests" name="TestReadWriteNullAsync" />
+    </UnitTest>
+    <UnitTest name="TestReadWriteRows" storage="/users/runner/work/dotnet-monorepo/dotnet-monorepo/src/artifacts/bin/databases.tests/release_osx-arm64/databases.tests.dll" id="16da70a9-dca3-820f-9739-b8b0844dc44b">
+      <Execution id="2cf5e841-aea0-438f-b2e4-61f7103aa7f7" />
+      <TestMethod codeBase="/Users/runner/work/dotnet-monorepo/dotnet-monorepo/src/artifacts/bin/Databases.Tests/release_osx-arm64/Databases.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Databases.Tests.SqliteTests" name="TestReadWriteRows" />
+    </UnitTest>
+    <UnitTest name="TestReadWriteNull" storage="/users/runner/work/dotnet-monorepo/dotnet-monorepo/src/artifacts/bin/databases.tests/release_osx-arm64/databases.tests.dll" id="1960e17d-26fa-86e7-a811-7d0c5e0ce4fd">
+      <Execution id="323e7b59-23f6-4bff-ac7d-bbaa8447f065" />
+      <TestMethod codeBase="/Users/runner/work/dotnet-monorepo/dotnet-monorepo/src/artifacts/bin/Databases.Tests/release_osx-arm64/Databases.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Databases.Tests.SqliteTests" name="TestReadWriteNull" />
+    </UnitTest>
+    <UnitTest name="TestReadWriteRowsAsync" storage="/users/runner/work/dotnet-monorepo/dotnet-monorepo/src/artifacts/bin/databases.tests/release_osx-arm64/databases.tests.dll" id="10e6d720-0d80-8255-95fa-c3395d8bc8fa">
+      <Execution id="dabd37d6-4bd4-436c-b05e-47c2d3bbd62d" />
+      <TestMethod codeBase="/Users/runner/work/dotnet-monorepo/dotnet-monorepo/src/artifacts/bin/Databases.Tests/release_osx-arm64/Databases.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Databases.Tests.SqliteTests" name="TestReadWriteRowsAsync" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="1bad3b4a-3da4-878c-8d08-7a8530edda5b" executionId="53baa156-dd90-4ddd-9e7b-7f671f46d6a1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="16da70a9-dca3-820f-9739-b8b0844dc44b" executionId="2cf5e841-aea0-438f-b2e4-61f7103aa7f7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1960e17d-26fa-86e7-a811-7d0c5e0ce4fd" executionId="323e7b59-23f6-4bff-ac7d-bbaa8447f065" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="10e6d720-0d80-8255-95fa-c3395d8bc8fa" executionId="dabd37d6-4bd4-436c-b05e-47c2d3bbd62d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="4" executed="4" passed="4" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>Test Parallelization enabled for /Users/runner/work/dotnet-monorepo/dotnet-monorepo/src/artifacts/bin/Databases.Tests/release_osx-arm64/Databases.Tests.dll (Workers: 3, Scope: ClassLevel)
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>
