@@ -1,6 +1,3 @@
 namespace Epubs;
 
-internal class Epub2MetadataEntry
-{
-    public required string Value { get; set; }
-}
+internal readonly union Epub2MetadataEntry(Epub2MetadataValueEntry, Epub2MetaEntry);

@@ -519,7 +519,6 @@ internal sealed class Epub3Metadata : IEpubMetadata, IEpubOpfMetadata
     {
         return new()
         {
-            Value = element.Value.Trim(),
             Name = element.Attribute("name")?.Value.Trim() ?? throw new InvalidOperationException("Missing name on meta."),
             Content = element.Attribute("content")?.Value.Trim() ?? throw new InvalidOperationException("Missing content on meta."),
         };
@@ -573,7 +572,6 @@ internal sealed class Epub3Metadata : IEpubMetadata, IEpubOpfMetadata
         foreach (Epub2MetaEntry entry in entries)
         {
             packageMetadata.Add(new XElement(name,
-                entry.Value,
                 string.IsNullOrWhiteSpace(entry.Name) ? null : new XAttribute("name", entry.Name),
                 string.IsNullOrWhiteSpace(entry.Content) ? null : new XAttribute("content", entry.Content)));
         }

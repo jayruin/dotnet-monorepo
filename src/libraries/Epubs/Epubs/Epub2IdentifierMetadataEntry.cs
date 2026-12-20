@@ -1,6 +1,6 @@
 namespace Epubs;
 
-internal class Epub2IdentifierMetadataEntry : Epub2MetadataEntry
+internal class Epub2IdentifierMetadataEntry : Epub2MetadataValueEntry
 {
     public string? Scheme { get; set; }
 }

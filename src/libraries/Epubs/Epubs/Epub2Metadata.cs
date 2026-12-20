@@ -126,13 +126,11 @@ internal sealed class Epub2Metadata : IEpubMetadata, IEpubOpfMetadata
             Metas ??= [];
             Metas.Add(new()
             {
-                Value = "",
                 Name = "calibre:series",
                 Content = value.Name,
             });
             Metas.Add(new()
             {
-                Value = "",
                 Name = "calibre:series_index",
                 Content = value.Index,
             });
@@ -147,13 +145,13 @@ internal sealed class Epub2Metadata : IEpubMetadata, IEpubOpfMetadata
         set
         {
             IReadOnlyCollection<string> languages = value as IReadOnlyCollection<string> ?? [.. value];
-            Language = new Epub2MetadataEntry()
+            Language = new Epub2MetadataValueEntry()
             {
                 Value = languages.First(),
             };
             Languages = [.. languages
                 .Skip(1)
-                .Select(l => new Epub2MetadataEntry()
+                .Select(l => new Epub2MetadataValueEntry()
                 {
                     Value = l,
                 }),
@@ -199,22 +197,22 @@ internal sealed class Epub2Metadata : IEpubMetadata, IEpubOpfMetadata
 
     public required Epub2IdentifierMetadataEntry Identifier { get; set; }
     public required Epub2HumanReadableMetadataEntry Title { get; set; }
-    public required Epub2MetadataEntry Language { get; set; }
+    public required Epub2MetadataValueEntry Language { get; set; }
     public List<Epub2IdentifierMetadataEntry>? Identifiers { get; set; }
     public List<Epub2HumanReadableMetadataEntry>? Titles { get; set; }
-    public List<Epub2MetadataEntry>? Languages { get; set; }
+    public List<Epub2MetadataValueEntry>? Languages { get; set; }
     public List<Epub2CreatorMetadataEntry>? Contributors { get; set; }
     public List<Epub2HumanReadableMetadataEntry>? Coverages { get; set; }
     public List<Epub2CreatorMetadataEntry>? Creators { get; set; }
     public List<Epub2DateMetadataEntry>? Dates { get; set; }
     public List<Epub2HumanReadableMetadataEntry>? Descriptions { get; set; }
-    public List<Epub2MetadataEntry>? Formats { get; set; }
+    public List<Epub2MetadataValueEntry>? Formats { get; set; }
     public List<Epub2HumanReadableMetadataEntry>? Publishers { get; set; }
     public List<Epub2HumanReadableMetadataEntry>? Relations { get; set; }
     public List<Epub2HumanReadableMetadataEntry>? Rights { get; set; }
     public List<Epub2HumanReadableMetadataEntry>? Sources { get; set; }
     public List<Epub2HumanReadableMetadataEntry>? Subjects { get; set; }
-    public List<Epub2MetadataEntry>? Types { get; set; }
+    public List<Epub2MetadataValueEntry>? Types { get; set; }
     public List<Epub2MetaEntry>? Metas { get; set; }
 
     private static readonly XName PackageName = (XNamespace)EpubXmlNamespaces.Opf + "package";
@@ -279,8 +277,8 @@ internal sealed class Epub2Metadata : IEpubMetadata, IEpubOpfMetadata
             .Elements(LanguageName)
             .FirstOrDefault()
                 ?? throw new InvalidOperationException("Missing dc:language.");
-        Epub2MetadataEntry language = CreateMetadataEntry(dcLanguage);
-        List<Epub2MetadataEntry> languages = packageMetadata
+        Epub2MetadataValueEntry language = CreateMetadataEntry(dcLanguage);
+        List<Epub2MetadataValueEntry> languages = packageMetadata
             .Elements(LanguageName)
             .Where(e => e != dcLanguage)
             .Select(CreateMetadataEntry)
@@ -311,7 +309,7 @@ internal sealed class Epub2Metadata : IEpubMetadata, IEpubOpfMetadata
             .Select(CreateHumanReadableMetadataEntry)
             .ToList();
 
-        List<Epub2MetadataEntry> formats = packageMetadata
+        List<Epub2MetadataValueEntry> formats = packageMetadata
             .Elements(FormatName)
             .Select(CreateMetadataEntry)
             .ToList();
@@ -341,7 +339,7 @@ internal sealed class Epub2Metadata : IEpubMetadata, IEpubOpfMetadata
             .Select(CreateHumanReadableMetadataEntry)
             .ToList();
 
-        List<Epub2MetadataEntry> types = packageMetadata
+        List<Epub2MetadataValueEntry> types = packageMetadata
             .Elements(TypeName)
             .Select(CreateMetadataEntry)
             .ToList();
@@ -394,19 +392,19 @@ internal sealed class Epub2Metadata : IEpubMetadata, IEpubOpfMetadata
         AddEntries(IdentifierName, [Identifier, .. Identifiers ?? []], packageMetadata);
         AddEntries(TitleName, [Title, .. Titles ?? []], packageMetadata);
         AddEntries(LanguageName, [Language, .. Languages ?? []], packageMetadata);
-        AddEntries(ContributorName, Contributors ?? [], packageMetadata);
-        AddEntries(CoverageName, Coverages ?? [], packageMetadata);
-        AddEntries(CreatorName, Creators ?? [], packageMetadata);
-        AddEntries(DateName, Dates ?? [], packageMetadata);
-        AddEntries(DescriptionName, Descriptions ?? [], packageMetadata);
-        AddEntries(FormatName, Formats ?? [], packageMetadata);
-        AddEntries(PublisherName, Publishers ?? [], packageMetadata);
-        AddEntries(RelationName, Relations ?? [], packageMetadata);
-        AddEntries(RightsName, Rights ?? [], packageMetadata);
-        AddEntries(SourceName, Sources ?? [], packageMetadata);
-        AddEntries(SubjectName, Subjects ?? [], packageMetadata);
-        AddEntries(TypeName, Types ?? [], packageMetadata);
-        AddEntries(MetaName, Metas ?? [], packageMetadata);
+        AddEntries(ContributorName, [.. Contributors ?? []], packageMetadata);
+        AddEntries(CoverageName, [.. Coverages ?? []], packageMetadata);
+        AddEntries(CreatorName, [.. Creators ?? []], packageMetadata);
+        AddEntries(DateName, [.. Dates ?? []], packageMetadata);
+        AddEntries(DescriptionName, [.. Descriptions ?? []], packageMetadata);
+        AddEntries(FormatName, [.. Formats ?? []], packageMetadata);
+        AddEntries(PublisherName, [.. Publishers ?? []], packageMetadata);
+        AddEntries(RelationName, [.. Relations ?? []], packageMetadata);
+        AddEntries(RightsName, [.. Rights ?? []], packageMetadata);
+        AddEntries(SourceName, [.. Sources ?? []], packageMetadata);
+        AddEntries(SubjectName, [.. Subjects ?? []], packageMetadata);
+        AddEntries(TypeName, [.. Types ?? []], packageMetadata);
+        AddEntries(MetaName, [.. Metas ?? []], packageMetadata);
         if (!string.IsNullOrWhiteSpace(newCover))
         {
             XElement packageManifest = package.Element(ManifestName)
@@ -427,7 +425,7 @@ internal sealed class Epub2Metadata : IEpubMetadata, IEpubOpfMetadata
         }
     }
 
-    private static Epub2MetadataEntry CreateMetadataEntry(XElement element)
+    private static Epub2MetadataValueEntry CreateMetadataEntry(XElement element)
     {
         return new()
         {
@@ -477,7 +475,6 @@ internal sealed class Epub2Metadata : IEpubMetadata, IEpubOpfMetadata
     {
         return new()
         {
-            Value = element.Value.Trim(),
             Name = element.Attribute("name")?.Value.Trim() ?? throw new InvalidOperationException("Missing name on meta."),
             Content = element.Attribute("content")?.Value.Trim() ?? throw new InvalidOperationException("Missing content on meta."),
         };
@@ -502,21 +499,50 @@ internal sealed class Epub2Metadata : IEpubMetadata, IEpubOpfMetadata
                     ?? throw new InvalidOperationException("package metadata has no parent.");
                 package.SetAttributeValue("unique-identifier", currentId);
             }
-            Epub2HumanReadableMetadataEntry? humanReadableEntry = entry as Epub2HumanReadableMetadataEntry;
-            Epub2IdentifierMetadataEntry? identifierEntry = entry as Epub2IdentifierMetadataEntry;
-            Epub2CreatorMetadataEntry? creatorEntry = entry as Epub2CreatorMetadataEntry;
-            Epub2DateMetadataEntry? dateEntry = entry as Epub2DateMetadataEntry;
-            Epub2MetaEntry? metaEntry = entry as Epub2MetaEntry;
-            packageMetadata.Add(new XElement(name,
-                entry.Value,
-                string.IsNullOrWhiteSpace(currentId) ? null : new XAttribute("id", currentId),
-                string.IsNullOrWhiteSpace(humanReadableEntry?.XmlLang) ? null : new XAttribute(XmlLangName, humanReadableEntry.XmlLang),
-                string.IsNullOrWhiteSpace(identifierEntry?.Scheme) ? null : new XAttribute(IdentifierSchemeName, identifierEntry.Scheme),
-                string.IsNullOrWhiteSpace(creatorEntry?.Role) ? null : new XAttribute(CreatorRoleName, creatorEntry.Role),
-                string.IsNullOrWhiteSpace(creatorEntry?.FileAs) ? null : new XAttribute(CreatorFileAsName, creatorEntry.FileAs),
-                string.IsNullOrWhiteSpace(dateEntry?.Event) ? null : new XAttribute(DateEventName, dateEntry.Event),
-                string.IsNullOrWhiteSpace(metaEntry?.Name) ? null : new XAttribute("name", metaEntry.Name),
-                string.IsNullOrWhiteSpace(metaEntry?.Content) ? null : new XAttribute("content", metaEntry.Content)));
+            XElement element = new(name);
+            if (entry is Epub2MetadataValueEntry valueEntry)
+            {
+                element.Value = valueEntry.Value;
+            }
+            if (!string.IsNullOrWhiteSpace(currentId))
+            {
+                element.Add(new XAttribute("id", currentId));
+            }
+            if (entry is Epub2HumanReadableMetadataEntry humanReadableEntry && !string.IsNullOrWhiteSpace(humanReadableEntry?.XmlLang))
+            {
+                element.Add(new XAttribute(XmlLangName, humanReadableEntry.XmlLang));
+            }
+            if (entry is Epub2IdentifierMetadataEntry identifierEntry && !string.IsNullOrWhiteSpace(identifierEntry?.Scheme))
+            {
+                element.Add(new XAttribute(IdentifierSchemeName, identifierEntry.Scheme));
+            }
+            if (entry is Epub2CreatorMetadataEntry creatorEntry)
+            {
+                if (!string.IsNullOrWhiteSpace(creatorEntry?.Role))
+                {
+                    element.Add(new XAttribute(CreatorRoleName, creatorEntry.Role));
+                }
+                if (!string.IsNullOrWhiteSpace(creatorEntry?.FileAs))
+                {
+                    element.Add(new XAttribute(CreatorFileAsName, creatorEntry.FileAs));
+                }
+            }
+            if (entry is Epub2DateMetadataEntry dateEntry && !string.IsNullOrWhiteSpace(dateEntry?.Event))
+            {
+                element.Add(new XAttribute(DateEventName, dateEntry.Event));
+            }
+            if (entry is Epub2MetaEntry metaEntry)
+            {
+                if (!string.IsNullOrWhiteSpace(metaEntry?.Name))
+                {
+                    element.Add(new XAttribute("name", metaEntry.Name));
+                }
+                if (!string.IsNullOrWhiteSpace(metaEntry?.Content))
+                {
+                    element.Add(new XAttribute("content", metaEntry.Content));
+                }
+            }
+            packageMetadata.Add(element);
             index += 1;
         }
     }
