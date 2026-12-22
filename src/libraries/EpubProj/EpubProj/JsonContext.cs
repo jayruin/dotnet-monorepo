@@ -10,6 +10,6 @@ namespace EpubProj;
     UseStringEnumConverter = true)]
 [JsonSerializable(typeof(MutableMetadata))]
 [JsonSerializable(typeof(List<MutableNavItem>))]
-internal sealed partial class JsonContext : JsonSerializerContext
+public sealed partial class JsonContext : JsonSerializerContext
 {
 }
