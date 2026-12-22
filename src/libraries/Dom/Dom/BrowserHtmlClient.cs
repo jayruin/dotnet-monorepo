@@ -82,7 +82,7 @@ internal sealed class BrowserHtmlClient : IHtmlClient, IAsyncDisposable
         {
             Headless = false,
         }).ConfigureAwait(false);
-        _browserContext = await _browser.NewContextAsync(new()
+        _browserContext ??= await _browser.NewContextAsync(new()
         {
             UserAgent = UserAgent,
         }).ConfigureAwait(false);
