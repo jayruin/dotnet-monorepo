@@ -7,7 +7,8 @@ namespace EpubProj;
     PropertyNamingPolicy = JsonKnownNamingPolicy.SnakeCaseLower,
     RespectNullableAnnotations = true,
     RespectRequiredConstructorParameters = true,
-    UseStringEnumConverter = true)]
+    UseStringEnumConverter = true,
+    WriteIndented = true)]
 [JsonSerializable(typeof(MutableMetadata))]
 [JsonSerializable(typeof(List<MutableNavItem>))]
 public sealed partial class EpubProjectJsonContext : JsonSerializerContext
