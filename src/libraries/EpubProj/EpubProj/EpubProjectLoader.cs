@@ -30,17 +30,17 @@ public sealed class EpubProjectLoader : IEpubProjectLoader
 
     public async Task<IEpubProject> LoadFromDirectoryAsync(IDirectory projectDirectory, CancellationToken cancellationToken = default)
     {
-        JsonContext jsonContext = JsonContext.Default;
+        EpubProjectJsonContext jsonContext = EpubProjectJsonContext.Default;
 
         IDirectory contentsDirectory = projectDirectory.GetDirectory(EpubProjectConstants.ContentsDirectoryName);
 
-        IFile metadataFile = projectDirectory.GetFile(".metadata.json");
+        IFile metadataFile = projectDirectory.GetFile(EpubProjectConstants.MetadataFileName);
         Stream metadataStream = await metadataFile.OpenReadAsync(cancellationToken).ConfigureAwait(false);
         await using ConfiguredAsyncDisposable configuredMetadataStream = metadataStream.ConfigureAwait(false);
         MutableMetadata mutableMetadata = await JsonSerializer.DeserializeAsync(metadataStream, jsonContext.MutableMetadata, cancellationToken).ConfigureAwait(false)
             ?? throw new JsonException();
 
-        IFile navFile = projectDirectory.GetFile(".nav.json");
+        IFile navFile = projectDirectory.GetFile(EpubProjectConstants.NavFileName);
         Stream navStream = await navFile.OpenReadAsync(cancellationToken).ConfigureAwait(false);
         await using ConfiguredAsyncDisposable configuredNavStream = navStream.ConfigureAwait(false);
         List<MutableNavItem> mutableNavItems = await JsonSerializer.DeserializeAsync(navStream, jsonContext.ListMutableNavItem, cancellationToken).ConfigureAwait(false)
@@ -76,7 +76,7 @@ public sealed class EpubProjectLoader : IEpubProjectLoader
     public async Task<IReadOnlyCollection<IFile>> GetImplicitGlobalFilesAsync(IDirectory projectDirectory, CancellationToken cancellationToken = default)
     {
         List<IFile> globalFiles = [];
-        IDirectory? implicitGlobalDirectory = projectDirectory.GetParentDirectory()?.GetDirectory("_global");
+        IDirectory? implicitGlobalDirectory = projectDirectory.GetParentDirectory()?.GetDirectory(EpubProjectConstants.GlobalDirectoryName);
         if (implicitGlobalDirectory is not null && await implicitGlobalDirectory.ExistsAsync(cancellationToken).ConfigureAwait(false))
         {
             await foreach (IFile file in implicitGlobalDirectory.EnumerateFilesAsync(cancellationToken).ConfigureAwait(false))
@@ -91,7 +91,7 @@ public sealed class EpubProjectLoader : IEpubProjectLoader
     {
         await foreach (IFile file in directory.EnumerateFilesAsync(cancellationToken).ConfigureAwait(false))
         {
-            if (!file.Stem.Equals(".cover", StringComparison.OrdinalIgnoreCase)) continue;
+            if (!file.Stem.Equals(EpubProjectConstants.CoverStem, StringComparison.OrdinalIgnoreCase)) continue;
             string? mediaType = mediaTypeFileExtensionsMapping.GetMediaType(file.Extension);
             if (mediaType is null) continue;
             if (!_coverFileMediaTypes.Contains(mediaType)) continue;
