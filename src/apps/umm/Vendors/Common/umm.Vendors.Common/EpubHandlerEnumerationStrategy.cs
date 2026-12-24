@@ -32,7 +32,6 @@ internal sealed class EpubHandlerEnumerationStrategy<TMetadata> : ISinglePartSea
     public IAsyncEnumerable<string> EnumerateContentIdsAsync(CancellationToken cancellationToken)
         => VendorContext.MetadataStorage.EnumerateContentAsync(cancellationToken)
             .Where(id => id.VendorId == VendorContext.VendorId)
-            .Where((id, ct) => new ValueTask<bool>(ContainsMetadataAsync(id.ContentId, ct)))
             .Select(id => id.ContentId);
 
     public Task<bool> ContainsMetadataAsync(string contentId, CancellationToken cancellationToken)
@@ -40,8 +39,15 @@ internal sealed class EpubHandlerEnumerationStrategy<TMetadata> : ISinglePartSea
 
     public async Task<SearchableMetadataWithFallbacks> GetMetadataAsync(string contentId, CancellationToken cancellationToken)
     {
-        TMetadata metadata = await VendorContext.MetadataStorage.GetAsync<TMetadata>(new(VendorContext.VendorId, contentId), _metadataKey, cancellationToken).ConfigureAwait(false);
+        MediaMainId id = new(VendorContext.VendorId, contentId);
+        TMetadata? metadata = await VendorContext.MetadataStorage.ContainsAsync(id, _metadataKey, cancellationToken).ConfigureAwait(false)
+            ? await VendorContext.MetadataStorage.GetAsync<TMetadata>(id, _metadataKey, cancellationToken).ConfigureAwait(false)
+            : default;
         EpubMetadataAdapter epubMetadata = new(await _epubHandler.GetEpubMetadataAsync(contentId, cancellationToken).ConfigureAwait(false), new(VendorContext.VendorId, contentId));
+        if (metadata is null)
+        {
+            return new(epubMetadata);
+        }
         return _isMetadataFallback
             ? new(epubMetadata, metadata)
             : new(metadata, epubMetadata);
@@ -54,5 +60,10 @@ internal sealed class EpubHandlerEnumerationStrategy<TMetadata> : ISinglePartSea
         => VendorContext.TagsStorage.GetAsync(new(VendorContext.VendorId, contentId), cancellationToken);
 
     public Task<ImmutableArray<string>> GetUrlsAsync(SearchableMetadataWithFallbacks metadata, CancellationToken cancellationToken)
-        => _urlsStrategy.GetUrlsAsync(metadata.Metadatas.OfType<TMetadata>().Single(), cancellationToken);
+    {
+        TMetadata? mainMetadata = metadata.Metadatas.OfType<TMetadata>().SingleOrDefault();
+        return mainMetadata is null
+            ? Task.FromResult<ImmutableArray<string>>([])
+            : _urlsStrategy.GetUrlsAsync(mainMetadata, cancellationToken);
+    }
 }

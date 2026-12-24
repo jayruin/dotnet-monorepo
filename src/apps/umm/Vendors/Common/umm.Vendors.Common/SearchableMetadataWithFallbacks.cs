@@ -11,9 +11,9 @@ public sealed class SearchableMetadataWithFallbacks : ISearchableMetadata
     public SearchableMetadataWithFallbacks(params IEnumerable<ISearchableMetadata> metadatas)
     {
         Metadatas = [.. metadatas];
-        if (Metadatas.Length < 2)
+        if (Metadatas.Length < 1)
         {
-            throw new ArgumentException("Must have at least 2 metadatas.", nameof(metadatas));
+            throw new ArgumentException("Must have at least 1 metadata.", nameof(metadatas));
         }
     }
 
