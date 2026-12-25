@@ -64,15 +64,23 @@ public sealed class EpubImageExtractor
         {
             EpubPath xhtmlDirectoryPath = xhtmlPath.Parent;
             XDocument xhtmlDocument = await _container.LoadDocumentAsync(xhtmlPath, cancellationToken).ConfigureAwait(false);
-            foreach (XElement img in xhtmlDocument
+            foreach (XElement element in xhtmlDocument
                 .Element((XNamespace)EpubXmlNamespaces.Xhtml + "html")
                 ?.Element((XNamespace)EpubXmlNamespaces.Xhtml + "body")
-                ?.Descendants((XNamespace)EpubXmlNamespaces.Xhtml + "img")
+                ?.Descendants()
                 ?? [])
             {
-                string? src = img.Attribute("src")?.Value;
-                if (string.IsNullOrWhiteSpace(src)) continue;
-                EpubPath imagePath = xhtmlDirectoryPath.Resolve(src);
+                string? imagePathReference = null;
+                if (element.Name == (XNamespace)EpubXmlNamespaces.Xhtml + "img")
+                {
+                    imagePathReference = element.Attribute("src")?.Value;
+                }
+                else if (element.Name == (XNamespace)EpubXmlNamespaces.Svg + "image")
+                {
+                    imagePathReference = element.Attribute((XNamespace)EpubXmlNamespaces.Xlink + "href")?.Value;
+                }
+                if (string.IsNullOrWhiteSpace(imagePathReference)) continue;
+                EpubPath imagePath = xhtmlDirectoryPath.Resolve(imagePathReference);
                 IFile imageFile = _container.RootDirectory.GetFile(imagePath.Parts);
                 yield return imageFile;
             }
