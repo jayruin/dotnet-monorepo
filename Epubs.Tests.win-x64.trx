@@ -1,0 +1,384 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="3933c0ea-050e-468c-80c3-0f086f552617" name="runneradmin@runnervm8z2it 2026-12-26 14:03:36" runUser="runnervm8z2it\runneradmin" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-26T14:03:36.1341972+00:00" queuing="2026-12-26T14:03:36.1341973+00:00" start="2026-12-26T14:03:35.3594157+00:00" finish="2026-12-26T14:03:36.1907829+00:00" />
+  <TestSettings name="default" id="4392e2fd-3c94-4d6e-8666-0f00e4964fa4">
+    <Deployment runDeploymentRoot="runneradmin_runnervm8z2it_2026-12-26_14_03_36" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="138f1b8c-5e48-4a8d-b1e9-1cf0b09f9baf" testId="163d9d25-3781-8d01-aa89-fb0ed455ce67" testName="TestGetRelativePath (&quot;&quot;,&quot;a/b/c&quot;,&quot;../../..&quot;)" computerName="runnervm8z2it" duration="00:00:00.0000928" startTime="2026-12-26T14:03:36.0847995+00:00" endTime="2026-12-26T14:03:36.0849268+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="138f1b8c-5e48-4a8d-b1e9-1cf0b09f9baf" />
+    <UnitTestResult executionId="8a3434a7-d0a6-4e82-b332-31be553ce968" testId="1f027eb2-66bc-8be8-8300-bf63e361e75e" testName="TestGetRelativePath (&quot;a/b/c&quot;,&quot;b/c/d&quot;,&quot;../../../a/b/c&quot;)" computerName="runnervm8z2it" duration="00:00:00.0000121" startTime="2026-12-26T14:03:36.0850041+00:00" endTime="2026-12-26T14:03:36.0850387+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8a3434a7-d0a6-4e82-b332-31be553ce968" />
+    <UnitTestResult executionId="8eedd4c6-ee03-4c69-ae6d-313f70651193" testId="1d890bf7-586d-85b6-b06c-8f6a41e0ae1e" testName="TestAddLeftToRight (Epub3,&quot;epub3_ltr.opf&quot;)" computerName="runnervm8z2it" duration="00:00:00.0002768" startTime="2026-12-26T14:03:36.1066884+00:00" endTime="2026-12-26T14:03:36.1069914+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8eedd4c6-ee03-4c69-ae6d-313f70651193" />
+    <UnitTestResult executionId="c3d393c8-448d-4137-bc7d-5a178aff2f96" testId="17cbd791-edb7-8411-9f3d-d0fe1b2fcf02" testName="TestAddItemToSpine (Epub2,null,&quot;epub2_noproperties.opf&quot;)" computerName="runnervm8z2it" duration="00:00:00.0000782" startTime="2026-12-26T14:03:36.1049804+00:00" endTime="2026-12-26T14:03:36.1050729+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c3d393c8-448d-4137-bc7d-5a178aff2f96" />
+    <UnitTestResult executionId="cfadbdac-21a6-4d39-8fe1-da8c40c2a024" testId="171fe247-fe14-853b-b238-26ef0867ddea" testName="TestResolve (&quot;a/b/c&quot;,&quot;../../../d/e&quot;,&quot;d/e&quot;)" computerName="runnervm8z2it" duration="00:00:00.0000096" startTime="2026-12-26T14:03:36.1015625+00:00" endTime="2026-12-26T14:03:36.1015839+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cfadbdac-21a6-4d39-8fe1-da8c40c2a024" />
+    <UnitTestResult executionId="fbbd09c1-b4e8-49a0-866f-d3c8eab3ca53" testId="1f86d215-1c27-8857-97b9-0ba7f808e19d" testName="TestGetRelativePath (&quot;a/b/c&quot;,&quot;a&quot;,&quot;b/c&quot;)" computerName="runnervm8z2it" duration="00:00:00.0135355" startTime="2026-12-26T14:03:36.0314541+00:00" endTime="2026-12-26T14:03:36.0748987+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fbbd09c1-b4e8-49a0-866f-d3c8eab3ca53" />
+    <UnitTestResult executionId="82fed100-218d-49aa-98dd-83d9c98705a7" testId="10d1de2e-c930-8ee2-88dc-3fe7022492f4" testName="TestResolve (&quot;a/b/c&quot;,&quot;d/e&quot;,&quot;a/b/c/d/e&quot;)" computerName="runnervm8z2it" duration="00:00:00.0001827" startTime="2026-12-26T14:03:36.0855892+00:00" endTime="2026-12-26T14:03:36.0858095+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="82fed100-218d-49aa-98dd-83d9c98705a7" />
+    <UnitTestResult executionId="adadc7d2-13a6-48b4-bb19-253a56435ea0" testId="17b70e0f-1bb5-8232-bb22-ad292bd4ca53" testName="TestAddDescription (Epub3)" computerName="runnervm8z2it" duration="00:00:00.0002557" startTime="2026-12-26T14:03:36.1181940+00:00" endTime="2026-12-26T14:03:36.1185059+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="adadc7d2-13a6-48b4-bb19-253a56435ea0" />
+    <UnitTestResult executionId="7801a5a3-8061-41be-864c-cd26fef87909" testId="196202e8-80f4-8220-b7a4-03bed006a872" testName="TestAddLanguage (Epub2)" computerName="runnervm8z2it" duration="00:00:00.0002324" startTime="2026-12-26T14:03:36.1153503+00:00" endTime="2026-12-26T14:03:36.1156112+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7801a5a3-8061-41be-864c-cd26fef87909" />
+    <UnitTestResult executionId="7a6dd3d2-3bfd-43ad-af77-74a94b58a82a" testId="1c0b229c-cfde-842a-8c76-19a571413f49" testName="TestAddItemToManifest (Epub2,&quot;cover.jpg&quot;,&quot;cover-image&quot;,&quot;cover-id&quot;,&quot;epub2_properties_id.opf&quot;)" computerName="runnervm8z2it" duration="00:00:00.0005632" startTime="2026-12-26T14:03:36.0983511+00:00" endTime="2026-12-26T14:03:36.0989480+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7a6dd3d2-3bfd-43ad-af77-74a94b58a82a" />
+    <UnitTestResult executionId="a28867b9-35b7-4990-9bd3-b779a07d9f37" testId="18b99c28-043f-8fa7-a585-45f8db35abe5" testName="TestAddItemToManifest (Epub3,&quot;cover.jpg&quot;,null,null,&quot;epub3_noproperties_noid.opf&quot;)" computerName="runnervm8z2it" duration="00:00:00.0001871" startTime="2026-12-26T14:03:36.0989766+00:00" endTime="2026-12-26T14:03:36.0991881+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a28867b9-35b7-4990-9bd3-b779a07d9f37" />
+    <UnitTestResult executionId="33f39fab-379e-4750-8a89-c1ce5f724b71" testId="132c93fc-99cf-80a0-b0a6-22904c48670f" testName="TestAddNavItem (Epub2)" computerName="runnervm8z2it" duration="00:00:00.0010676" startTime="2026-12-26T14:03:36.1038905+00:00" endTime="2026-12-26T14:03:36.1049835+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="33f39fab-379e-4750-8a89-c1ce5f724b71" />
+    <UnitTestResult executionId="44b0ecde-4ea6-4ece-9bbe-3d303fd95b81" testId="17e7e5f5-8e92-8ea9-bd8b-79d2ff2868d6" testName="TestAddTitle (Epub3)" computerName="runnervm8z2it" duration="00:00:00.0002412" startTime="2026-12-26T14:03:36.1089073+00:00" endTime="2026-12-26T14:03:36.1091741+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="44b0ecde-4ea6-4ece-9bbe-3d303fd95b81" />
+    <UnitTestResult executionId="f3f84eb8-485c-4cd1-aa47-f1a8abfbb338" testId="16734436-cecd-83b5-8627-bcedb89c8296" testName="TestGetRelativePath (&quot;a/b/c&quot;,&quot;a/b/d&quot;,&quot;../c&quot;)" computerName="runnervm8z2it" duration="00:00:00.0005049" startTime="2026-12-26T14:03:36.0832523+00:00" endTime="2026-12-26T14:03:36.0842529+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f3f84eb8-485c-4cd1-aa47-f1a8abfbb338" />
+    <UnitTestResult executionId="e1634428-8cb1-4997-a9e4-bb943f809c5e" testId="178aa3ea-46b0-8718-8f38-a36a6d78e6f8" testName="TestAddItemToLandmarks (Epub3)" computerName="runnervm8z2it" duration="00:00:00.0005742" startTime="2026-12-26T14:03:36.1050098+00:00" endTime="2026-12-26T14:03:36.1056242+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e1634428-8cb1-4997-a9e4-bb943f809c5e" />
+    <UnitTestResult executionId="4d3b6b62-b289-400f-a732-d4da49f6d4fa" testId="13acc5b9-b971-8983-8930-49d6f4051f77" testName="TestAddDescription (Epub2)" computerName="runnervm8z2it" duration="00:00:00.0002354" startTime="2026-12-26T14:03:36.1185341+00:00" endTime="2026-12-26T14:03:36.1187937+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4d3b6b62-b289-400f-a732-d4da49f6d4fa" />
+    <UnitTestResult executionId="b2dd13d2-464e-468b-8674-50ab3fc2dac9" testId="104fae68-6cd5-841d-8283-464853a139a3" testName="TestGetRasterDocument (Epub2)" computerName="runnervm8z2it" duration="00:00:00.0006898" startTime="2026-12-26T14:03:36.1139479+00:00" endTime="2026-12-26T14:03:36.1146663+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b2dd13d2-464e-468b-8674-50ab3fc2dac9" />
+    <UnitTestResult executionId="6e981785-0f6d-4d1a-aedb-a31a920f5989" testId="1b20638b-a8a6-85af-8458-b3b7c366f1d5" testName="TestAddTitle (Epub2)" computerName="runnervm8z2it" duration="00:00:00.0002225" startTime="2026-12-26T14:03:36.1101052+00:00" endTime="2026-12-26T14:03:36.1103669+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6e981785-0f6d-4d1a-aedb-a31a920f5989" />
+    <UnitTestResult executionId="776f080d-1c8b-4fc4-9a77-efc82e7d6ae3" testId="1ec0effe-5d9b-8d26-ab26-1e26e51fca30" testName="TestAddItemToManifest (Epub2,&quot;cover.jpg&quot;,null,null,&quot;epub2_noproperties_noid.opf&quot;)" computerName="runnervm8z2it" duration="00:00:00.0000884" startTime="2026-12-26T14:03:36.0992144+00:00" endTime="2026-12-26T14:03:36.0998347+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="776f080d-1c8b-4fc4-9a77-efc82e7d6ae3" />
+    <UnitTestResult executionId="fb185673-b3ba-40ab-a3f8-ac1d67515df2" testId="18f58b21-b2c3-803b-8cb0-4e08dd113f73" testName="TestAddRightToLeft (Epub2,&quot;epub2_rtl.opf&quot;)" computerName="runnervm8z2it" duration="00:00:00.0002469" startTime="2026-12-26T14:03:36.1076048+00:00" endTime="2026-12-26T14:03:36.1078801+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fb185673-b3ba-40ab-a3f8-ac1d67515df2" />
+    <UnitTestResult executionId="4631a074-ae86-41dc-ae0e-c4819262ecd8" testId="1a5dc06e-54fd-8d2c-a693-2b5cb2a6574b" testName="TestAddIdentifier (Epub2)" computerName="runnervm8z2it" duration="00:00:00.0003088" startTime="2026-12-26T14:03:36.1085465+00:00" endTime="2026-12-26T14:03:36.1088829+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4631a074-ae86-41dc-ae0e-c4819262ecd8" />
+    <UnitTestResult executionId="d51ea6b2-a6e1-4aef-90c5-33b7486f0ecf" testId="1ad59a54-6162-8915-b78f-cbce5547287d" testName="TestAddCreator (Epub2,[&quot;aut&quot;],&quot;epub2_one_role.opf&quot;)" computerName="runnervm8z2it" duration="00:00:00.0000584" startTime="2026-12-26T14:03:36.1178366+00:00" endTime="2026-12-26T14:03:36.1179120+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d51ea6b2-a6e1-4aef-90c5-33b7486f0ecf" />
+    <UnitTestResult executionId="bea55b32-fc8f-453b-852f-fe588ea8b789" testId="11ca93a8-296b-8476-9f0b-6fc4b090990d" testName="TestGetRelativePath (&quot;a/b/c&quot;,&quot;&quot;,&quot;a/b/c&quot;)" computerName="runnervm8z2it" duration="00:00:00.0000121" startTime="2026-12-26T14:03:36.0849516+00:00" endTime="2026-12-26T14:03:36.0849897+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bea55b32-fc8f-453b-852f-fe588ea8b789" />
+    <UnitTestResult executionId="b4e23ee1-95a6-49e5-94c2-0f2d89856d1c" testId="1e8f751a-7342-8e0a-8749-cd28c43d3882" testName="TestGetContainerXmlDocument (Epub2)" computerName="runnervm8z2it" duration="00:00:00.0003251" startTime="2026-12-26T14:03:36.1113068+00:00" endTime="2026-12-26T14:03:36.1116673+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b4e23ee1-95a6-49e5-94c2-0f2d89856d1c" />
+    <UnitTestResult executionId="98244ebc-3054-4f31-b9fe-6cd4442de649" testId="1576e578-fb17-8c86-9f06-aa7cda5c1b5a" testName="TestAddTitle (Epub2)" computerName="runnervm8z2it" duration="00:00:00.0002262" startTime="2026-12-26T14:03:36.1147497+00:00" endTime="2026-12-26T14:03:36.1150026+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="98244ebc-3054-4f31-b9fe-6cd4442de649" />
+    <UnitTestResult executionId="d5ec08b3-0f04-4a1b-aebf-1ece69537846" testId="124a442d-5cef-8a5e-832b-b6cc6c966046" testName="TestAddIdentifier (Epub2)" computerName="runnervm8z2it" duration="00:00:00.0004150" startTime="2026-12-26T14:03:36.1111118+00:00" endTime="2026-12-26T14:03:36.1115580+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d5ec08b3-0f04-4a1b-aebf-1ece69537846" />
+    <UnitTestResult executionId="77cd514d-71f5-4ff7-95b1-a8dfa175f864" testId="178c28d6-788e-8eb5-bd79-d8ce91ec7454" testName="TestAddCreator (Epub3,[&quot;aut&quot;],&quot;epub3_one_role.opf&quot;)" computerName="runnervm8z2it" duration="00:00:00.0000743" startTime="2026-12-26T14:03:36.1177190+00:00" endTime="2026-12-26T14:03:36.1178189+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="77cd514d-71f5-4ff7-95b1-a8dfa175f864" />
+    <UnitTestResult executionId="3486becd-3737-4478-a980-311794d40297" testId="18633743-5a95-84ca-aa1a-84a0ca6b512e" testName="TestAddCreator (Epub3,[],&quot;epub3_no_roles.opf&quot;)" computerName="runnervm8z2it" duration="00:00:00.0006759" startTime="2026-12-26T14:03:36.1156367+00:00" endTime="2026-12-26T14:03:36.1163442+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3486becd-3737-4478-a980-311794d40297" />
+    <UnitTestResult executionId="83a840bc-9f69-4487-9706-1d71c3ad34c5" testId="1a7fb99e-f52f-8ccc-ab1f-13586db79d1e" testName="TestAddItemToLandmarks (Epub2)" computerName="runnervm8z2it" duration="00:00:00.0002850" startTime="2026-12-26T14:03:36.1103350+00:00" endTime="2026-12-26T14:03:36.1106594+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="83a840bc-9f69-4487-9706-1d71c3ad34c5" />
+    <UnitTestResult executionId="99c4891c-87d7-426c-90b0-455b6cef722b" testId="14c058b4-2c86-895b-b0b1-cc5b57859157" testName="TestAddNavItem (Epub2)" computerName="runnervm8z2it" duration="00:00:00.0002570" startTime="2026-12-26T14:03:36.1141237+00:00" endTime="2026-12-26T14:03:36.1144088+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="99c4891c-87d7-426c-90b0-455b6cef722b" />
+    <UnitTestResult executionId="7bf4998b-67ce-467e-851c-416600c28c82" testId="132a3618-bc6c-8626-b378-85737c5c1ffb" testName="TestAddItemToSpine (Epub2,&quot;page-spread-left&quot;,&quot;epub2_properties.opf&quot;)" computerName="runnervm8z2it" duration="00:00:00.0004259" startTime="2026-12-26T14:03:36.1043528+00:00" endTime="2026-12-26T14:03:36.1048103+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7bf4998b-67ce-467e-851c-416600c28c82" />
+    <UnitTestResult executionId="c030000a-5358-418a-b94f-48abbc14e4b9" testId="16e56989-76a7-8585-b943-e273cd2ed1c2" testName="TestAddDate (Epub2)" computerName="runnervm8z2it" duration="00:00:00.0002152" startTime="2026-12-26T14:03:36.1193768+00:00" endTime="2026-12-26T14:03:36.1196152+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c030000a-5358-418a-b94f-48abbc14e4b9" />
+    <UnitTestResult executionId="d85f812b-5e47-4b5d-8f78-e09b73c4b1c7" testId="1606129a-0ad6-89b1-8eb5-de137dec383d" testName="TestAddLeftToRight (Epub2,&quot;epub2_ltr.opf&quot;)" computerName="runnervm8z2it" duration="00:00:00.0002479" startTime="2026-12-26T14:03:36.1070158+00:00" endTime="2026-12-26T14:03:36.1072869+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d85f812b-5e47-4b5d-8f78-e09b73c4b1c7" />
+    <UnitTestResult executionId="40ea6cbc-ccec-44c6-97e2-d0bcceb0018e" testId="139f1cb2-b2ce-8c72-a0dc-23e529c29a74" testName="TestAddCreator (Epub2,[],&quot;epub2_no_roles.opf&quot;)" computerName="runnervm8z2it" duration="00:00:00.0002985" startTime="2026-12-26T14:03:36.1173679+00:00" endTime="2026-12-26T14:03:36.1176944+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="40ea6cbc-ccec-44c6-97e2-d0bcceb0018e" />
+    <UnitTestResult executionId="208546a8-c85e-4d70-9564-766d428d0bf6" testId="15879af3-5667-8627-8798-073634574cfb" testName="TestAddPrePaginated (Epub3)" computerName="runnervm8z2it" duration="00:00:00.0002934" startTime="2026-12-26T14:03:36.1206305+00:00" endTime="2026-12-26T14:03:36.1209565+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="208546a8-c85e-4d70-9564-766d428d0bf6" />
+    <UnitTestResult executionId="44728cac-2b94-4daa-8390-30367606875c" testId="12509452-eb51-8bd2-8023-5d9d95470f16" testName="TestAddReferenceToGuide (Epub3)" computerName="runnervm8z2it" duration="00:00:00.0331555" startTime="2026-12-26T14:03:36.0314671+00:00" endTime="2026-12-26T14:03:36.0920233+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="44728cac-2b94-4daa-8390-30367606875c" />
+    <UnitTestResult executionId="497629e5-c5fe-4126-8e5d-59f806f3649e" testId="1f20d052-efc6-827b-8ace-2d57870f3d7b" testName="TestGetRasterDocument (Epub3)" computerName="runnervm8z2it" duration="00:00:00.0012930" startTime="2026-12-26T14:03:36.1125740+00:00" endTime="2026-12-26T14:03:36.1139231+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="497629e5-c5fe-4126-8e5d-59f806f3649e" />
+    <UnitTestResult executionId="68db712d-e4f2-4543-8050-096e633ad61b" testId="1dc58f02-8bfb-87ff-8152-97912961162e" testName="TestAddModified (Epub2)" computerName="runnervm8z2it" duration="00:00:00.0002211" startTime="2026-12-26T14:03:36.1216336+00:00" endTime="2026-12-26T14:03:36.1232221+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="68db712d-e4f2-4543-8050-096e633ad61b" />
+    <UnitTestResult executionId="635bf4b1-f743-4c3d-ba72-7a398f07e219" testId="17163b0e-a15f-81ae-864e-083555ff6db1" testName="TestAddPrePaginated (Epub2)" computerName="runnervm8z2it" duration="00:00:00.0002280" startTime="2026-12-26T14:03:36.1209881+00:00" endTime="2026-12-26T14:03:36.1212399+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="635bf4b1-f743-4c3d-ba72-7a398f07e219" />
+    <UnitTestResult executionId="faecb3e7-a986-41e5-a805-27a344cefbe4" testId="1584ef67-fe1c-864d-a045-629d708e2516" testName="TestAddModified (Epub3)" computerName="runnervm8z2it" duration="00:00:00.0003204" startTime="2026-12-26T14:03:36.1212638+00:00" endTime="2026-12-26T14:03:36.1216098+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="faecb3e7-a986-41e5-a805-27a344cefbe4" />
+    <UnitTestResult executionId="c5d736be-7bad-4450-8749-ef7c14785408" testId="1c344ecb-28e7-8e25-b223-6e397f5054f4" testName="TestAddDate (Epub3)" computerName="runnervm8z2it" duration="00:00:00.0005000" startTime="2026-12-26T14:03:36.1188179+00:00" endTime="2026-12-26T14:03:36.1193516+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c5d736be-7bad-4450-8749-ef7c14785408" />
+    <UnitTestResult executionId="ba94f6f0-176e-40bc-95aa-206d18a650cb" testId="1bf56acc-bc6b-8496-947d-aa65e255463c" testName="TestAddNavItem (Epub3)" computerName="runnervm8z2it" duration="00:00:00.0022144" startTime="2026-12-26T14:03:36.1016064+00:00" endTime="2026-12-26T14:03:36.1038625+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ba94f6f0-176e-40bc-95aa-206d18a650cb" />
+    <UnitTestResult executionId="823bc68f-d4f9-475c-84b8-107ada704bd8" testId="19fedbcf-3e8f-80d3-8f00-c9b50d3782b5" testName="TestAddItemToSpine (Epub3,&quot;page-spread-left&quot;,&quot;epub3_properties.opf&quot;)" computerName="runnervm8z2it" duration="00:00:00.0005495" startTime="2026-12-26T14:03:36.0998703+00:00" endTime="2026-12-26T14:03:36.1005019+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="823bc68f-d4f9-475c-84b8-107ada704bd8" />
+    <UnitTestResult executionId="aaba35e7-6a44-4f54-81ed-9899e1e9ed8b" testId="1a00353d-820e-8fa3-9091-7b2ebff721ec" testName="TestAddItemToSpine (Epub3,null,&quot;epub3_noproperties.opf&quot;)" computerName="runnervm8z2it" duration="00:00:00.0000631" startTime="2026-12-26T14:03:36.1048670+00:00" endTime="2026-12-26T14:03:36.1049580+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="aaba35e7-6a44-4f54-81ed-9899e1e9ed8b" />
+    <UnitTestResult executionId="d94f5bea-8765-46eb-9bdf-b1dae590cc1b" testId="1d853697-1c40-8ef7-b701-75fcb83d716c" testName="TestAddRightToLeft (Epub3,&quot;epub3_rtl.opf&quot;)" computerName="runnervm8z2it" duration="00:00:00.0002304" startTime="2026-12-26T14:03:36.1073119+00:00" endTime="2026-12-26T14:03:36.1075748+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d94f5bea-8765-46eb-9bdf-b1dae590cc1b" />
+    <UnitTestResult executionId="06a0e1e6-1f92-4a8b-92e6-ccbfac603b5f" testId="101d1318-ed1a-8443-b35e-98ea1bfe93db" testName="TestResolve (&quot;a/b/c&quot;,&quot;../c&quot;,&quot;a/b/c&quot;)" computerName="runnervm8z2it" duration="00:00:00.0000240" startTime="2026-12-26T14:03:36.0997347+00:00" endTime="2026-12-26T14:03:36.0997854+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="06a0e1e6-1f92-4a8b-92e6-ccbfac603b5f" />
+    <UnitTestResult executionId="768772a6-75f6-4515-bd28-c22a2b231d96" testId="1e13994d-6844-8233-9112-553b896408e8" testName="TestAddReferenceToGuide (Epub2)" computerName="runnervm8z2it" duration="00:00:00.0004139" startTime="2026-12-26T14:03:36.0983361+00:00" endTime="2026-12-26T14:03:36.0998352+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="768772a6-75f6-4515-bd28-c22a2b231d96" />
+    <UnitTestResult executionId="89ac7b03-b74a-4ed9-86cf-2b3e142eaf5a" testId="1907624b-6009-89cb-a76c-8b426f68f298" testName="TestAddNcx (Epub2,&quot;epub2_ncx.opf&quot;)" computerName="runnervm8z2it" duration="00:00:00.0002623" startTime="2026-12-26T14:03:36.1063794+00:00" endTime="2026-12-26T14:03:36.1066645+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="89ac7b03-b74a-4ed9-86cf-2b3e142eaf5a" />
+    <UnitTestResult executionId="04528c9b-574f-4848-ab5a-db0679c97e5d" testId="1d6f9d40-3288-8453-b9b2-5ea56e2a4753" testName="TestAddItemToManifest (Epub3,&quot;cover.jpg&quot;,&quot;cover-image&quot;,&quot;cover-id&quot;,&quot;epub3_properties_id.opf&quot;)" computerName="runnervm8z2it" duration="00:00:00.0332688" startTime="2026-12-26T14:03:36.0314712+00:00" endTime="2026-12-26T14:03:36.0921519+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="04528c9b-574f-4848-ab5a-db0679c97e5d" />
+    <UnitTestResult executionId="5e0d98a4-9eb6-4433-ad00-db5b9c95d713" testId="1b32fea3-b10c-804b-9dfa-95d7d35c9259" testName="TestResolve (&quot;&quot;,&quot;a/b/c&quot;,&quot;a/b/c&quot;)" computerName="runnervm8z2it" duration="00:00:00.0004815" startTime="2026-12-26T14:03:36.0850528+00:00" endTime="2026-12-26T14:03:36.0855629+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5e0d98a4-9eb6-4433-ad00-db5b9c95d713" />
+    <UnitTestResult executionId="62444803-c9f4-4278-aaea-8a242a6ea81b" testId="1229b021-b396-8067-9d67-6db2b8bc72b7" testName="TestAddNavItem (Epub3)" computerName="runnervm8z2it" duration="00:00:00.0036456" startTime="2026-12-26T14:03:36.1104198+00:00" endTime="2026-12-26T14:03:36.1140927+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="62444803-c9f4-4278-aaea-8a242a6ea81b" />
+    <UnitTestResult executionId="a9a5435a-3aaa-4947-8c60-9d78bfbd981c" testId="12ab518a-33ba-8068-a833-7799730fcbd5" testName="TestAddCreator (Epub3,[&quot;aut&quot;,&quot;ill&quot;],&quot;epub3_two_roles.opf&quot;)" computerName="runnervm8z2it" duration="00:00:00.0000906" startTime="2026-12-26T14:03:36.1179323+00:00" endTime="2026-12-26T14:03:36.1180433+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a9a5435a-3aaa-4947-8c60-9d78bfbd981c" />
+    <UnitTestResult executionId="75e00bff-3f04-42e5-a7f9-f160842271b4" testId="12fc392e-8199-86c7-8604-b296f0959a0f" testName="TestAddTitle (Epub3)" computerName="runnervm8z2it" duration="00:00:00.0003945" startTime="2026-12-26T14:03:36.1115984+00:00" endTime="2026-12-26T14:03:36.1120199+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="75e00bff-3f04-42e5-a7f9-f160842271b4" />
+    <UnitTestResult executionId="77a96c20-3e40-404b-b3ea-2a5b0355e9ea" testId="1cef8686-5f34-86de-a6a3-8d35bb7afd79" testName="TestAddLanguage (Epub3)" computerName="runnervm8z2it" duration="00:00:00.0002712" startTime="2026-12-26T14:03:36.1150268+00:00" endTime="2026-12-26T14:03:36.1153236+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="77a96c20-3e40-404b-b3ea-2a5b0355e9ea" />
+    <UnitTestResult executionId="5b4f9763-2846-4d17-9803-e613441f27bd" testId="14d0cd07-d554-8a17-ae84-6d68b4a68e29" testName="TestAddNcx (Epub3,&quot;epub3_ncx.opf&quot;)" computerName="runnervm8z2it" duration="00:00:00.0002486" startTime="2026-12-26T14:03:36.1060697+00:00" endTime="2026-12-26T14:03:36.1063547+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5b4f9763-2846-4d17-9803-e613441f27bd" />
+    <UnitTestResult executionId="2097d7f7-7dc0-47d0-9ba1-b14819707783" testId="1011288e-031f-8748-b274-76a1b0e99c39" testName="TestGetContainerXmlDocument (Epub3)" computerName="runnervm8z2it" duration="00:00:00.0004789" startTime="2026-12-26T14:03:36.1106928+00:00" endTime="2026-12-26T14:03:36.1112243+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2097d7f7-7dc0-47d0-9ba1-b14819707783" />
+    <UnitTestResult executionId="ef9a9607-49c0-4f3e-8790-ebe260dce3f2" testId="110d5f63-5620-8288-a852-48415a5701b6" testName="TestAddIdentifier (Epub3)" computerName="runnervm8z2it" duration="00:00:00.0007164" startTime="2026-12-26T14:03:36.0998614+00:00" endTime="2026-12-26T14:03:36.1006678+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ef9a9607-49c0-4f3e-8790-ebe260dce3f2" />
+    <UnitTestResult executionId="4094c148-ee22-4dc2-8ad5-cdddfb7f6e93" testId="18fb7630-93a1-828b-a9e1-500b27327666" testName="TestAddCreator (Epub2,[&quot;aut&quot;,&quot;ill&quot;],&quot;epub2_two_roles.opf&quot;)" computerName="runnervm8z2it" duration="00:00:00.0000795" startTime="2026-12-26T14:03:36.1180663+00:00" endTime="2026-12-26T14:03:36.1181732+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4094c148-ee22-4dc2-8ad5-cdddfb7f6e93" />
+    <UnitTestResult executionId="6635fb3a-ecef-4a64-bdfc-9d0c0de832a3" testId="1555ea52-11b2-8b57-a008-a2494363d798" testName="TestResolve (&quot;a/b/c&quot;,&quot;../../d/e&quot;,&quot;a/d/e&quot;)" computerName="runnervm8z2it" duration="00:00:00.0000200" startTime="2026-12-26T14:03:36.1014926+00:00" endTime="2026-12-26T14:03:36.1015379+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6635fb3a-ecef-4a64-bdfc-9d0c0de832a3" />
+    <UnitTestResult executionId="7c03b03e-8833-4991-9de9-98bc966e0c2d" testId="13bb92f3-9643-8d68-aa0d-763f51bdbf81" testName="TestAddIdentifier (Epub3)" computerName="runnervm8z2it" duration="00:00:00.0005635" startTime="2026-12-26T14:03:36.1079075+00:00" endTime="2026-12-26T14:03:36.1085224+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7c03b03e-8833-4991-9de9-98bc966e0c2d" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="TestAddReferenceToGuide (Epub2)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="1e13994d-6844-8233-9112-553b896408e8">
+      <Execution id="768772a6-75f6-4515-bd28-c22a2b231d96" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.PackageDocumentTests.GuideTests" name="TestAddReferenceToGuide" />
+    </UnitTest>
+    <UnitTest name="TestAddModified (Epub2)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="1dc58f02-8bfb-87ff-8152-97912961162e">
+      <Execution id="68db712d-e4f2-4543-8050-096e633ad61b" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.PackageDocumentTests.MetadataTests" name="TestAddModified" />
+    </UnitTest>
+    <UnitTest name="TestAddTitle (Epub2)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="1576e578-fb17-8c86-9f06-aa7cda5c1b5a">
+      <Execution id="98244ebc-3054-4f31-b9fe-6cd4442de649" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.PackageDocumentTests.MetadataTests" name="TestAddTitle" />
+    </UnitTest>
+    <UnitTest name="TestGetRelativePath (&quot;a/b/c&quot;,&quot;a/b/d&quot;,&quot;../c&quot;)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="16734436-cecd-83b5-8627-bcedb89c8296">
+      <Execution id="f3f84eb8-485c-4cd1-aa47-f1a8abfbb338" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.EpubPathsTests" name="TestGetRelativePath" />
+    </UnitTest>
+    <UnitTest name="TestAddLeftToRight (Epub3,&quot;epub3_ltr.opf&quot;)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="1d890bf7-586d-85b6-b06c-8f6a41e0ae1e">
+      <Execution id="8eedd4c6-ee03-4c69-ae6d-313f70651193" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.PackageDocumentTests.SpineTests" name="TestAddLeftToRight" />
+    </UnitTest>
+    <UnitTest name="TestAddIdentifier (Epub2)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="1a5dc06e-54fd-8d2c-a693-2b5cb2a6574b">
+      <Execution id="4631a074-ae86-41dc-ae0e-c4819262ecd8" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.NavigationTests.NcxTests" name="TestAddIdentifier" />
+    </UnitTest>
+    <UnitTest name="TestAddItemToLandmarks (Epub3)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="178aa3ea-46b0-8718-8f38-a36a6d78e6f8">
+      <Execution id="e1634428-8cb1-4997-a9e4-bb943f809c5e" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.NavigationTests.NavigationDocumentTests" name="TestAddItemToLandmarks" />
+    </UnitTest>
+    <UnitTest name="TestGetContainerXmlDocument (Epub2)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="1e8f751a-7342-8e0a-8749-cd28c43d3882">
+      <Execution id="b4e23ee1-95a6-49e5-94c2-0f2d89856d1c" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.MetaInfTests.ContainerXmlTests" name="TestGetContainerXmlDocument" />
+    </UnitTest>
+    <UnitTest name="TestAddCreator (Epub2,[&quot;aut&quot;],&quot;epub2_one_role.opf&quot;)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="1ad59a54-6162-8915-b78f-cbce5547287d">
+      <Execution id="d51ea6b2-a6e1-4aef-90c5-33b7486f0ecf" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.PackageDocumentTests.MetadataTests" name="TestAddCreator" />
+    </UnitTest>
+    <UnitTest name="TestAddRightToLeft (Epub2,&quot;epub2_rtl.opf&quot;)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="18f58b21-b2c3-803b-8cb0-4e08dd113f73">
+      <Execution id="fb185673-b3ba-40ab-a3f8-ac1d67515df2" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.PackageDocumentTests.SpineTests" name="TestAddRightToLeft" />
+    </UnitTest>
+    <UnitTest name="TestAddModified (Epub3)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="1584ef67-fe1c-864d-a045-629d708e2516">
+      <Execution id="faecb3e7-a986-41e5-a805-27a344cefbe4" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.PackageDocumentTests.MetadataTests" name="TestAddModified" />
+    </UnitTest>
+    <UnitTest name="TestAddLanguage (Epub2)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="196202e8-80f4-8220-b7a4-03bed006a872">
+      <Execution id="7801a5a3-8061-41be-864c-cd26fef87909" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.PackageDocumentTests.MetadataTests" name="TestAddLanguage" />
+    </UnitTest>
+    <UnitTest name="TestAddDescription (Epub2)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="13acc5b9-b971-8983-8930-49d6f4051f77">
+      <Execution id="4d3b6b62-b289-400f-a732-d4da49f6d4fa" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.PackageDocumentTests.MetadataTests" name="TestAddDescription" />
+    </UnitTest>
+    <UnitTest name="TestAddNavItem (Epub2)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="14c058b4-2c86-895b-b0b1-cc5b57859157">
+      <Execution id="99c4891c-87d7-426c-90b0-455b6cef722b" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.NavigationTests.NcxTests" name="TestAddNavItem" />
+    </UnitTest>
+    <UnitTest name="TestGetContainerXmlDocument (Epub3)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="1011288e-031f-8748-b274-76a1b0e99c39">
+      <Execution id="2097d7f7-7dc0-47d0-9ba1-b14819707783" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.MetaInfTests.ContainerXmlTests" name="TestGetContainerXmlDocument" />
+    </UnitTest>
+    <UnitTest name="TestAddLeftToRight (Epub2,&quot;epub2_ltr.opf&quot;)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="1606129a-0ad6-89b1-8eb5-de137dec383d">
+      <Execution id="d85f812b-5e47-4b5d-8f78-e09b73c4b1c7" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.PackageDocumentTests.SpineTests" name="TestAddLeftToRight" />
+    </UnitTest>
+    <UnitTest name="TestAddNcx (Epub2,&quot;epub2_ncx.opf&quot;)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="1907624b-6009-89cb-a76c-8b426f68f298">
+      <Execution id="89ac7b03-b74a-4ed9-86cf-2b3e142eaf5a" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.PackageDocumentTests.SpineTests" name="TestAddNcx" />
+    </UnitTest>
+    <UnitTest name="TestGetRasterDocument (Epub3)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="1f20d052-efc6-827b-8ace-2d57870f3d7b">
+      <Execution id="497629e5-c5fe-4126-8e5d-59f806f3649e" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.CoverXhtmlTests.RasterTests" name="TestGetRasterDocument" />
+    </UnitTest>
+    <UnitTest name="TestAddItemToManifest (Epub2,&quot;cover.jpg&quot;,null,null,&quot;epub2_noproperties_noid.opf&quot;)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="1ec0effe-5d9b-8d26-ab26-1e26e51fca30">
+      <Execution id="776f080d-1c8b-4fc4-9a77-efc82e7d6ae3" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.PackageDocumentTests.ManifestTests" name="TestAddItemToManifest" />
+    </UnitTest>
+    <UnitTest name="TestAddRightToLeft (Epub3,&quot;epub3_rtl.opf&quot;)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="1d853697-1c40-8ef7-b701-75fcb83d716c">
+      <Execution id="d94f5bea-8765-46eb-9bdf-b1dae590cc1b" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.PackageDocumentTests.SpineTests" name="TestAddRightToLeft" />
+    </UnitTest>
+    <UnitTest name="TestAddNavItem (Epub3)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="1bf56acc-bc6b-8496-947d-aa65e255463c">
+      <Execution id="ba94f6f0-176e-40bc-95aa-206d18a650cb" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.NavigationTests.NavigationDocumentTests" name="TestAddNavItem" />
+    </UnitTest>
+    <UnitTest name="TestResolve (&quot;a/b/c&quot;,&quot;../c&quot;,&quot;a/b/c&quot;)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="101d1318-ed1a-8443-b35e-98ea1bfe93db">
+      <Execution id="06a0e1e6-1f92-4a8b-92e6-ccbfac603b5f" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.EpubPathsTests" name="TestResolve" />
+    </UnitTest>
+    <UnitTest name="TestResolve (&quot;a/b/c&quot;,&quot;d/e&quot;,&quot;a/b/c/d/e&quot;)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="10d1de2e-c930-8ee2-88dc-3fe7022492f4">
+      <Execution id="82fed100-218d-49aa-98dd-83d9c98705a7" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.EpubPathsTests" name="TestResolve" />
+    </UnitTest>
+    <UnitTest name="TestAddDate (Epub2)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="16e56989-76a7-8585-b943-e273cd2ed1c2">
+      <Execution id="c030000a-5358-418a-b94f-48abbc14e4b9" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.PackageDocumentTests.MetadataTests" name="TestAddDate" />
+    </UnitTest>
+    <UnitTest name="TestResolve (&quot;a/b/c&quot;,&quot;../../../d/e&quot;,&quot;d/e&quot;)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="171fe247-fe14-853b-b238-26ef0867ddea">
+      <Execution id="cfadbdac-21a6-4d39-8fe1-da8c40c2a024" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.EpubPathsTests" name="TestResolve" />
+    </UnitTest>
+    <UnitTest name="TestGetRelativePath (&quot;a/b/c&quot;,&quot;&quot;,&quot;a/b/c&quot;)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="11ca93a8-296b-8476-9f0b-6fc4b090990d">
+      <Execution id="bea55b32-fc8f-453b-852f-fe588ea8b789" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.EpubPathsTests" name="TestGetRelativePath" />
+    </UnitTest>
+    <UnitTest name="TestGetRelativePath (&quot;a/b/c&quot;,&quot;a&quot;,&quot;b/c&quot;)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="1f86d215-1c27-8857-97b9-0ba7f808e19d">
+      <Execution id="fbbd09c1-b4e8-49a0-866f-d3c8eab3ca53" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.EpubPathsTests" name="TestGetRelativePath" />
+    </UnitTest>
+    <UnitTest name="TestAddIdentifier (Epub3)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="110d5f63-5620-8288-a852-48415a5701b6">
+      <Execution id="ef9a9607-49c0-4f3e-8790-ebe260dce3f2" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.PackageDocumentTests.MetadataTests" name="TestAddIdentifier" />
+    </UnitTest>
+    <UnitTest name="TestAddIdentifier (Epub3)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="13bb92f3-9643-8d68-aa0d-763f51bdbf81">
+      <Execution id="7c03b03e-8833-4991-9de9-98bc966e0c2d" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.NavigationTests.NcxTests" name="TestAddIdentifier" />
+    </UnitTest>
+    <UnitTest name="TestAddPrePaginated (Epub2)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="17163b0e-a15f-81ae-864e-083555ff6db1">
+      <Execution id="635bf4b1-f743-4c3d-ba72-7a398f07e219" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.PackageDocumentTests.MetadataTests" name="TestAddPrePaginated" />
+    </UnitTest>
+    <UnitTest name="TestAddDescription (Epub3)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="17b70e0f-1bb5-8232-bb22-ad292bd4ca53">
+      <Execution id="adadc7d2-13a6-48b4-bb19-253a56435ea0" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.PackageDocumentTests.MetadataTests" name="TestAddDescription" />
+    </UnitTest>
+    <UnitTest name="TestGetRasterDocument (Epub2)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="104fae68-6cd5-841d-8283-464853a139a3">
+      <Execution id="b2dd13d2-464e-468b-8674-50ab3fc2dac9" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.CoverXhtmlTests.RasterTests" name="TestGetRasterDocument" />
+    </UnitTest>
+    <UnitTest name="TestAddItemToLandmarks (Epub2)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="1a7fb99e-f52f-8ccc-ab1f-13586db79d1e">
+      <Execution id="83a840bc-9f69-4487-9706-1d71c3ad34c5" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.NavigationTests.NavigationDocumentTests" name="TestAddItemToLandmarks" />
+    </UnitTest>
+    <UnitTest name="TestAddReferenceToGuide (Epub3)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="12509452-eb51-8bd2-8023-5d9d95470f16">
+      <Execution id="44728cac-2b94-4daa-8390-30367606875c" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.PackageDocumentTests.GuideTests" name="TestAddReferenceToGuide" />
+    </UnitTest>
+    <UnitTest name="TestAddTitle (Epub3)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="12fc392e-8199-86c7-8604-b296f0959a0f">
+      <Execution id="75e00bff-3f04-42e5-a7f9-f160842271b4" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.PackageDocumentTests.MetadataTests" name="TestAddTitle" />
+    </UnitTest>
+    <UnitTest name="TestResolve (&quot;a/b/c&quot;,&quot;../../d/e&quot;,&quot;a/d/e&quot;)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="1555ea52-11b2-8b57-a008-a2494363d798">
+      <Execution id="6635fb3a-ecef-4a64-bdfc-9d0c0de832a3" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.EpubPathsTests" name="TestResolve" />
+    </UnitTest>
+    <UnitTest name="TestAddNcx (Epub3,&quot;epub3_ncx.opf&quot;)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="14d0cd07-d554-8a17-ae84-6d68b4a68e29">
+      <Execution id="5b4f9763-2846-4d17-9803-e613441f27bd" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.PackageDocumentTests.SpineTests" name="TestAddNcx" />
+    </UnitTest>
+    <UnitTest name="TestAddDate (Epub3)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="1c344ecb-28e7-8e25-b223-6e397f5054f4">
+      <Execution id="c5d736be-7bad-4450-8749-ef7c14785408" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.PackageDocumentTests.MetadataTests" name="TestAddDate" />
+    </UnitTest>
+    <UnitTest name="TestAddCreator (Epub3,[&quot;aut&quot;,&quot;ill&quot;],&quot;epub3_two_roles.opf&quot;)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="12ab518a-33ba-8068-a833-7799730fcbd5">
+      <Execution id="a9a5435a-3aaa-4947-8c60-9d78bfbd981c" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.PackageDocumentTests.MetadataTests" name="TestAddCreator" />
+    </UnitTest>
+    <UnitTest name="TestAddCreator (Epub3,[&quot;aut&quot;],&quot;epub3_one_role.opf&quot;)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="178c28d6-788e-8eb5-bd79-d8ce91ec7454">
+      <Execution id="77cd514d-71f5-4ff7-95b1-a8dfa175f864" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.PackageDocumentTests.MetadataTests" name="TestAddCreator" />
+    </UnitTest>
+    <UnitTest name="TestAddIdentifier (Epub2)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="124a442d-5cef-8a5e-832b-b6cc6c966046">
+      <Execution id="d5ec08b3-0f04-4a1b-aebf-1ece69537846" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.PackageDocumentTests.MetadataTests" name="TestAddIdentifier" />
+    </UnitTest>
+    <UnitTest name="TestAddCreator (Epub2,[&quot;aut&quot;,&quot;ill&quot;],&quot;epub2_two_roles.opf&quot;)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="18fb7630-93a1-828b-a9e1-500b27327666">
+      <Execution id="4094c148-ee22-4dc2-8ad5-cdddfb7f6e93" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.PackageDocumentTests.MetadataTests" name="TestAddCreator" />
+    </UnitTest>
+    <UnitTest name="TestAddItemToSpine (Epub2,null,&quot;epub2_noproperties.opf&quot;)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="17cbd791-edb7-8411-9f3d-d0fe1b2fcf02">
+      <Execution id="c3d393c8-448d-4137-bc7d-5a178aff2f96" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.PackageDocumentTests.SpineTests" name="TestAddItemToSpine" />
+    </UnitTest>
+    <UnitTest name="TestAddItemToManifest (Epub3,&quot;cover.jpg&quot;,null,null,&quot;epub3_noproperties_noid.opf&quot;)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="18b99c28-043f-8fa7-a585-45f8db35abe5">
+      <Execution id="a28867b9-35b7-4990-9bd3-b779a07d9f37" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.PackageDocumentTests.ManifestTests" name="TestAddItemToManifest" />
+    </UnitTest>
+    <UnitTest name="TestAddItemToSpine (Epub3,&quot;page-spread-left&quot;,&quot;epub3_properties.opf&quot;)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="19fedbcf-3e8f-80d3-8f00-c9b50d3782b5">
+      <Execution id="823bc68f-d4f9-475c-84b8-107ada704bd8" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.PackageDocumentTests.SpineTests" name="TestAddItemToSpine" />
+    </UnitTest>
+    <UnitTest name="TestAddPrePaginated (Epub3)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="15879af3-5667-8627-8798-073634574cfb">
+      <Execution id="208546a8-c85e-4d70-9564-766d428d0bf6" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.PackageDocumentTests.MetadataTests" name="TestAddPrePaginated" />
+    </UnitTest>
+    <UnitTest name="TestAddCreator (Epub2,[],&quot;epub2_no_roles.opf&quot;)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="139f1cb2-b2ce-8c72-a0dc-23e529c29a74">
+      <Execution id="40ea6cbc-ccec-44c6-97e2-d0bcceb0018e" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.PackageDocumentTests.MetadataTests" name="TestAddCreator" />
+    </UnitTest>
+    <UnitTest name="TestAddItemToSpine (Epub2,&quot;page-spread-left&quot;,&quot;epub2_properties.opf&quot;)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="132a3618-bc6c-8626-b378-85737c5c1ffb">
+      <Execution id="7bf4998b-67ce-467e-851c-416600c28c82" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.PackageDocumentTests.SpineTests" name="TestAddItemToSpine" />
+    </UnitTest>
+    <UnitTest name="TestAddItemToManifest (Epub3,&quot;cover.jpg&quot;,&quot;cover-image&quot;,&quot;cover-id&quot;,&quot;epub3_properties_id.opf&quot;)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="1d6f9d40-3288-8453-b9b2-5ea56e2a4753">
+      <Execution id="04528c9b-574f-4848-ab5a-db0679c97e5d" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.PackageDocumentTests.ManifestTests" name="TestAddItemToManifest" />
+    </UnitTest>
+    <UnitTest name="TestAddNavItem (Epub3)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="1229b021-b396-8067-9d67-6db2b8bc72b7">
+      <Execution id="62444803-c9f4-4278-aaea-8a242a6ea81b" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.NavigationTests.NcxTests" name="TestAddNavItem" />
+    </UnitTest>
+    <UnitTest name="TestGetRelativePath (&quot;a/b/c&quot;,&quot;b/c/d&quot;,&quot;../../../a/b/c&quot;)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="1f027eb2-66bc-8be8-8300-bf63e361e75e">
+      <Execution id="8a3434a7-d0a6-4e82-b332-31be553ce968" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.EpubPathsTests" name="TestGetRelativePath" />
+    </UnitTest>
+    <UnitTest name="TestAddTitle (Epub3)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="17e7e5f5-8e92-8ea9-bd8b-79d2ff2868d6">
+      <Execution id="44b0ecde-4ea6-4ece-9bbe-3d303fd95b81" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.NavigationTests.NcxTests" name="TestAddTitle" />
+    </UnitTest>
+    <UnitTest name="TestAddItemToSpine (Epub3,null,&quot;epub3_noproperties.opf&quot;)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="1a00353d-820e-8fa3-9091-7b2ebff721ec">
+      <Execution id="aaba35e7-6a44-4f54-81ed-9899e1e9ed8b" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.PackageDocumentTests.SpineTests" name="TestAddItemToSpine" />
+    </UnitTest>
+    <UnitTest name="TestAddItemToManifest (Epub2,&quot;cover.jpg&quot;,&quot;cover-image&quot;,&quot;cover-id&quot;,&quot;epub2_properties_id.opf&quot;)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="1c0b229c-cfde-842a-8c76-19a571413f49">
+      <Execution id="7a6dd3d2-3bfd-43ad-af77-74a94b58a82a" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.PackageDocumentTests.ManifestTests" name="TestAddItemToManifest" />
+    </UnitTest>
+    <UnitTest name="TestAddTitle (Epub2)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="1b20638b-a8a6-85af-8458-b3b7c366f1d5">
+      <Execution id="6e981785-0f6d-4d1a-aedb-a31a920f5989" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.NavigationTests.NcxTests" name="TestAddTitle" />
+    </UnitTest>
+    <UnitTest name="TestAddLanguage (Epub3)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="1cef8686-5f34-86de-a6a3-8d35bb7afd79">
+      <Execution id="77a96c20-3e40-404b-b3ea-2a5b0355e9ea" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.PackageDocumentTests.MetadataTests" name="TestAddLanguage" />
+    </UnitTest>
+    <UnitTest name="TestAddNavItem (Epub2)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="132c93fc-99cf-80a0-b0a6-22904c48670f">
+      <Execution id="33f39fab-379e-4750-8a89-c1ce5f724b71" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.NavigationTests.NavigationDocumentTests" name="TestAddNavItem" />
+    </UnitTest>
+    <UnitTest name="TestAddCreator (Epub3,[],&quot;epub3_no_roles.opf&quot;)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="18633743-5a95-84ca-aa1a-84a0ca6b512e">
+      <Execution id="3486becd-3737-4478-a980-311794d40297" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.WriterTests.PackageDocumentTests.MetadataTests" name="TestAddCreator" />
+    </UnitTest>
+    <UnitTest name="TestGetRelativePath (&quot;&quot;,&quot;a/b/c&quot;,&quot;../../..&quot;)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="163d9d25-3781-8d01-aa89-fb0ed455ce67">
+      <Execution id="138f1b8c-5e48-4a8d-b1e9-1cf0b09f9baf" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.EpubPathsTests" name="TestGetRelativePath" />
+    </UnitTest>
+    <UnitTest name="TestResolve (&quot;&quot;,&quot;a/b/c&quot;,&quot;a/b/c&quot;)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\epubs.tests\release_win-x64\epubs.tests.dll" id="1b32fea3-b10c-804b-9dfa-95d7d35c9259">
+      <Execution id="5e0d98a4-9eb6-4433-ad00-db5b9c95d713" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Epubs.Tests.EpubPathsTests" name="TestResolve" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="163d9d25-3781-8d01-aa89-fb0ed455ce67" executionId="138f1b8c-5e48-4a8d-b1e9-1cf0b09f9baf" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1f027eb2-66bc-8be8-8300-bf63e361e75e" executionId="8a3434a7-d0a6-4e82-b332-31be553ce968" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1d890bf7-586d-85b6-b06c-8f6a41e0ae1e" executionId="8eedd4c6-ee03-4c69-ae6d-313f70651193" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="17cbd791-edb7-8411-9f3d-d0fe1b2fcf02" executionId="c3d393c8-448d-4137-bc7d-5a178aff2f96" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="171fe247-fe14-853b-b238-26ef0867ddea" executionId="cfadbdac-21a6-4d39-8fe1-da8c40c2a024" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1f86d215-1c27-8857-97b9-0ba7f808e19d" executionId="fbbd09c1-b4e8-49a0-866f-d3c8eab3ca53" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="10d1de2e-c930-8ee2-88dc-3fe7022492f4" executionId="82fed100-218d-49aa-98dd-83d9c98705a7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="17b70e0f-1bb5-8232-bb22-ad292bd4ca53" executionId="adadc7d2-13a6-48b4-bb19-253a56435ea0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="196202e8-80f4-8220-b7a4-03bed006a872" executionId="7801a5a3-8061-41be-864c-cd26fef87909" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1c0b229c-cfde-842a-8c76-19a571413f49" executionId="7a6dd3d2-3bfd-43ad-af77-74a94b58a82a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="18b99c28-043f-8fa7-a585-45f8db35abe5" executionId="a28867b9-35b7-4990-9bd3-b779a07d9f37" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="132c93fc-99cf-80a0-b0a6-22904c48670f" executionId="33f39fab-379e-4750-8a89-c1ce5f724b71" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="17e7e5f5-8e92-8ea9-bd8b-79d2ff2868d6" executionId="44b0ecde-4ea6-4ece-9bbe-3d303fd95b81" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="16734436-cecd-83b5-8627-bcedb89c8296" executionId="f3f84eb8-485c-4cd1-aa47-f1a8abfbb338" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="178aa3ea-46b0-8718-8f38-a36a6d78e6f8" executionId="e1634428-8cb1-4997-a9e4-bb943f809c5e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="13acc5b9-b971-8983-8930-49d6f4051f77" executionId="4d3b6b62-b289-400f-a732-d4da49f6d4fa" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="104fae68-6cd5-841d-8283-464853a139a3" executionId="b2dd13d2-464e-468b-8674-50ab3fc2dac9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1b20638b-a8a6-85af-8458-b3b7c366f1d5" executionId="6e981785-0f6d-4d1a-aedb-a31a920f5989" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1ec0effe-5d9b-8d26-ab26-1e26e51fca30" executionId="776f080d-1c8b-4fc4-9a77-efc82e7d6ae3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="18f58b21-b2c3-803b-8cb0-4e08dd113f73" executionId="fb185673-b3ba-40ab-a3f8-ac1d67515df2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1a5dc06e-54fd-8d2c-a693-2b5cb2a6574b" executionId="4631a074-ae86-41dc-ae0e-c4819262ecd8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1ad59a54-6162-8915-b78f-cbce5547287d" executionId="d51ea6b2-a6e1-4aef-90c5-33b7486f0ecf" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="11ca93a8-296b-8476-9f0b-6fc4b090990d" executionId="bea55b32-fc8f-453b-852f-fe588ea8b789" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1e8f751a-7342-8e0a-8749-cd28c43d3882" executionId="b4e23ee1-95a6-49e5-94c2-0f2d89856d1c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1576e578-fb17-8c86-9f06-aa7cda5c1b5a" executionId="98244ebc-3054-4f31-b9fe-6cd4442de649" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="124a442d-5cef-8a5e-832b-b6cc6c966046" executionId="d5ec08b3-0f04-4a1b-aebf-1ece69537846" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="178c28d6-788e-8eb5-bd79-d8ce91ec7454" executionId="77cd514d-71f5-4ff7-95b1-a8dfa175f864" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="18633743-5a95-84ca-aa1a-84a0ca6b512e" executionId="3486becd-3737-4478-a980-311794d40297" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1a7fb99e-f52f-8ccc-ab1f-13586db79d1e" executionId="83a840bc-9f69-4487-9706-1d71c3ad34c5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="14c058b4-2c86-895b-b0b1-cc5b57859157" executionId="99c4891c-87d7-426c-90b0-455b6cef722b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="132a3618-bc6c-8626-b378-85737c5c1ffb" executionId="7bf4998b-67ce-467e-851c-416600c28c82" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="16e56989-76a7-8585-b943-e273cd2ed1c2" executionId="c030000a-5358-418a-b94f-48abbc14e4b9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1606129a-0ad6-89b1-8eb5-de137dec383d" executionId="d85f812b-5e47-4b5d-8f78-e09b73c4b1c7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="139f1cb2-b2ce-8c72-a0dc-23e529c29a74" executionId="40ea6cbc-ccec-44c6-97e2-d0bcceb0018e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="15879af3-5667-8627-8798-073634574cfb" executionId="208546a8-c85e-4d70-9564-766d428d0bf6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="12509452-eb51-8bd2-8023-5d9d95470f16" executionId="44728cac-2b94-4daa-8390-30367606875c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1f20d052-efc6-827b-8ace-2d57870f3d7b" executionId="497629e5-c5fe-4126-8e5d-59f806f3649e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1dc58f02-8bfb-87ff-8152-97912961162e" executionId="68db712d-e4f2-4543-8050-096e633ad61b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="17163b0e-a15f-81ae-864e-083555ff6db1" executionId="635bf4b1-f743-4c3d-ba72-7a398f07e219" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1584ef67-fe1c-864d-a045-629d708e2516" executionId="faecb3e7-a986-41e5-a805-27a344cefbe4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1c344ecb-28e7-8e25-b223-6e397f5054f4" executionId="c5d736be-7bad-4450-8749-ef7c14785408" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1bf56acc-bc6b-8496-947d-aa65e255463c" executionId="ba94f6f0-176e-40bc-95aa-206d18a650cb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="19fedbcf-3e8f-80d3-8f00-c9b50d3782b5" executionId="823bc68f-d4f9-475c-84b8-107ada704bd8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1a00353d-820e-8fa3-9091-7b2ebff721ec" executionId="aaba35e7-6a44-4f54-81ed-9899e1e9ed8b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1d853697-1c40-8ef7-b701-75fcb83d716c" executionId="d94f5bea-8765-46eb-9bdf-b1dae590cc1b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="101d1318-ed1a-8443-b35e-98ea1bfe93db" executionId="06a0e1e6-1f92-4a8b-92e6-ccbfac603b5f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1e13994d-6844-8233-9112-553b896408e8" executionId="768772a6-75f6-4515-bd28-c22a2b231d96" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1907624b-6009-89cb-a76c-8b426f68f298" executionId="89ac7b03-b74a-4ed9-86cf-2b3e142eaf5a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1d6f9d40-3288-8453-b9b2-5ea56e2a4753" executionId="04528c9b-574f-4848-ab5a-db0679c97e5d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1b32fea3-b10c-804b-9dfa-95d7d35c9259" executionId="5e0d98a4-9eb6-4433-ad00-db5b9c95d713" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1229b021-b396-8067-9d67-6db2b8bc72b7" executionId="62444803-c9f4-4278-aaea-8a242a6ea81b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="12ab518a-33ba-8068-a833-7799730fcbd5" executionId="a9a5435a-3aaa-4947-8c60-9d78bfbd981c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="12fc392e-8199-86c7-8604-b296f0959a0f" executionId="75e00bff-3f04-42e5-a7f9-f160842271b4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1cef8686-5f34-86de-a6a3-8d35bb7afd79" executionId="77a96c20-3e40-404b-b3ea-2a5b0355e9ea" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="14d0cd07-d554-8a17-ae84-6d68b4a68e29" executionId="5b4f9763-2846-4d17-9803-e613441f27bd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1011288e-031f-8748-b274-76a1b0e99c39" executionId="2097d7f7-7dc0-47d0-9ba1-b14819707783" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="110d5f63-5620-8288-a852-48415a5701b6" executionId="ef9a9607-49c0-4f3e-8790-ebe260dce3f2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="18fb7630-93a1-828b-a9e1-500b27327666" executionId="4094c148-ee22-4dc2-8ad5-cdddfb7f6e93" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1555ea52-11b2-8b57-a008-a2494363d798" executionId="6635fb3a-ecef-4a64-bdfc-9d0c0de832a3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="13bb92f3-9643-8d68-aa0d-763f51bdbf81" executionId="7c03b03e-8833-4991-9de9-98bc966e0c2d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="60" executed="60" passed="60" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>Test Parallelization enabled for D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\Epubs.Tests\release_win-x64\Epubs.Tests.dll (Workers: 4, Scope: ClassLevel)&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

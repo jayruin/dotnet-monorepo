@@ -1,0 +1,84 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="2c3f9d9e-909e-4f6b-b761-dab53430ebc2" name="runneradmin@runnervm8z2it 2026-12-26 14:01:57" runUser="runnervm8z2it\runneradmin" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-26T14:01:57.1402754+00:00" queuing="2026-12-26T14:01:57.1402756+00:00" start="2026-12-26T14:01:56.5912475+00:00" finish="2026-12-26T14:01:57.1590790+00:00" />
+  <TestSettings name="default" id="a2eda254-f5a1-4b9f-9073-ad9a37bb35d3">
+    <Deployment runDeploymentRoot="runneradmin_runnervm8z2it_2026-12-26_14_01_57" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="3e82e823-b3a5-4a5c-adfd-4576fe21c327" testId="10891ea7-c1c8-8d48-97f1-f7941c4c1465" testName="Test_MainId_ToCombinedString (&quot;vendor&quot;,&quot;content&quot;,&quot;vendor.content&quot;)" computerName="runnervm8z2it" duration="00:00:00.0006369" startTime="2026-12-26T14:01:57.1013557+00:00" endTime="2026-12-26T14:01:57.1030286+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3e82e823-b3a5-4a5c-adfd-4576fe21c327" />
+    <UnitTestResult executionId="e94a9db9-8fdb-4b07-a283-25cce2540d59" testId="1e507f92-a65a-8b69-9b05-d70cc07e749d" testName="Test_MainId_FromCombinedString_Fails (&quot;vendor&quot;)" computerName="runnervm8z2it" duration="00:00:00.0004534" startTime="2026-12-26T14:01:57.1004674+00:00" endTime="2026-12-26T14:01:57.1009806+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e94a9db9-8fdb-4b07-a283-25cce2540d59" />
+    <UnitTestResult executionId="2c720eb2-4a68-4177-bb29-963bf101bf06" testId="1b196890-d513-8f3f-b0fc-33df65e64028" testName="Test_FullId_ToCombinedString (&quot;vendor&quot;,&quot;content&quot;,&quot;&quot;,&quot;vendor.content&quot;)" computerName="runnervm8z2it" duration="00:00:00.0004439" startTime="2026-12-26T14:01:57.1015442+00:00" endTime="2026-12-26T14:01:57.1020177+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2c720eb2-4a68-4177-bb29-963bf101bf06" />
+    <UnitTestResult executionId="56f7be04-0cec-4cf8-8db8-24f0f44e12fd" testId="1c6d3616-c264-8901-9c85-d2cc0be827c3" testName="Test_MainId_FromCombinedString_Fails (&quot;vendor.content.part&quot;)" computerName="runnervm8z2it" duration="00:00:00.0001315" startTime="2026-12-26T14:01:57.1010364+00:00" endTime="2026-12-26T14:01:57.1011904+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="56f7be04-0cec-4cf8-8db8-24f0f44e12fd" />
+    <UnitTestResult executionId="0b4b70ef-47c8-4488-9b62-738975489a33" testId="163250cb-97e1-8765-9d5c-47e4dbc79399" testName="Test_FullId_ToCombinedString (&quot;vendor&quot;,&quot;content&quot;,&quot;part&quot;,&quot;vendor.content.part&quot;)" computerName="runnervm8z2it" duration="00:00:00.0004052" startTime="2026-12-26T14:01:57.1118052+00:00" endTime="2026-12-26T14:01:57.1134794+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0b4b70ef-47c8-4488-9b62-738975489a33" />
+    <UnitTestResult executionId="09fd5ea8-1f9f-41ad-8a1d-0be2472cf1a7" testId="1e536d23-a4ef-8a29-8d92-cb0e183bbf0a" testName="Test_FullId_FromCombinedString_Fails (&quot;vendor&quot;)" computerName="runnervm8z2it" duration="00:00:00.0001351" startTime="2026-12-26T14:01:57.1013502+00:00" endTime="2026-12-26T14:01:57.1015144+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="09fd5ea8-1f9f-41ad-8a1d-0be2472cf1a7" />
+    <UnitTestResult executionId="0db8497e-487d-4771-ba89-e93774fec994" testId="1812fa91-4b40-8d2c-a06f-33e38a680aa2" testName="Test_MainId_FromCombinedString_Succeeds (&quot;vendor.content&quot;,&quot;vendor&quot;,&quot;content&quot;)" computerName="runnervm8z2it" duration="00:00:00.0093099" startTime="2026-12-26T14:01:57.0609833+00:00" endTime="2026-12-26T14:01:57.0928110+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0db8497e-487d-4771-ba89-e93774fec994" />
+    <UnitTestResult executionId="a9c9d52b-b764-4d8e-9670-b9e5195abc30" testId="18e21466-8bf4-8517-81c0-a3d671980bfe" testName="Test_FullId_FromCombinedString_Succeeds (&quot;vendor.content.part&quot;,&quot;vendor&quot;,&quot;content&quot;,&quot;part&quot;)" computerName="runnervm8z2it" duration="00:00:00.0004870" startTime="2026-12-26T14:01:57.1000167+00:00" endTime="2026-12-26T14:01:57.1009834+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a9c9d52b-b764-4d8e-9670-b9e5195abc30" />
+    <UnitTestResult executionId="dfc13aae-1497-419d-9b95-67dc56711ea2" testId="1954043b-9b98-8d06-b9f6-fefc9f600e4a" testName="Test_FullId_FromCombinedString_Succeeds (&quot;vendor.content&quot;,&quot;vendor&quot;,&quot;content&quot;,&quot;&quot;)" computerName="runnervm8z2it" duration="00:00:00.0093129" startTime="2026-12-26T14:01:57.0609833+00:00" endTime="2026-12-26T14:01:57.0928111+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="dfc13aae-1497-419d-9b95-67dc56711ea2" />
+    <UnitTestResult executionId="d346abe7-5911-4910-990a-2917f653586f" testId="13e471bf-8585-89f3-a9d0-897fa3ab673e" testName="Test_FullId_FromCombinedString_Fails (&quot;&quot;)" computerName="runnervm8z2it" duration="00:00:00.0000747" startTime="2026-12-26T14:01:57.1010362+00:00" endTime="2026-12-26T14:01:57.1011372+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d346abe7-5911-4910-990a-2917f653586f" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Test_MainId_FromCombinedString_Succeeds (&quot;vendor.content&quot;,&quot;vendor&quot;,&quot;content&quot;)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\umm.library.tests\release_win-x64\umm.library.tests.dll" id="1812fa91-4b40-8d2c-a06f-33e38a680aa2">
+      <Execution id="0db8497e-487d-4771-ba89-e93774fec994" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\umm.Library.Tests\release_win-x64\umm.Library.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="umm.Library.Tests.MediaMainIdTests" name="Test_MainId_FromCombinedString_Succeeds" />
+    </UnitTest>
+    <UnitTest name="Test_FullId_FromCombinedString_Succeeds (&quot;vendor.content.part&quot;,&quot;vendor&quot;,&quot;content&quot;,&quot;part&quot;)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\umm.library.tests\release_win-x64\umm.library.tests.dll" id="18e21466-8bf4-8517-81c0-a3d671980bfe">
+      <Execution id="a9c9d52b-b764-4d8e-9670-b9e5195abc30" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\umm.Library.Tests\release_win-x64\umm.Library.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="umm.Library.Tests.MediaFullIdTests" name="Test_FullId_FromCombinedString_Succeeds" />
+    </UnitTest>
+    <UnitTest name="Test_FullId_ToCombinedString (&quot;vendor&quot;,&quot;content&quot;,&quot;part&quot;,&quot;vendor.content.part&quot;)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\umm.library.tests\release_win-x64\umm.library.tests.dll" id="163250cb-97e1-8765-9d5c-47e4dbc79399">
+      <Execution id="0b4b70ef-47c8-4488-9b62-738975489a33" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\umm.Library.Tests\release_win-x64\umm.Library.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="umm.Library.Tests.MediaFullIdTests" name="Test_FullId_ToCombinedString" />
+    </UnitTest>
+    <UnitTest name="Test_FullId_ToCombinedString (&quot;vendor&quot;,&quot;content&quot;,&quot;&quot;,&quot;vendor.content&quot;)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\umm.library.tests\release_win-x64\umm.library.tests.dll" id="1b196890-d513-8f3f-b0fc-33df65e64028">
+      <Execution id="2c720eb2-4a68-4177-bb29-963bf101bf06" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\umm.Library.Tests\release_win-x64\umm.Library.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="umm.Library.Tests.MediaFullIdTests" name="Test_FullId_ToCombinedString" />
+    </UnitTest>
+    <UnitTest name="Test_MainId_FromCombinedString_Fails (&quot;vendor&quot;)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\umm.library.tests\release_win-x64\umm.library.tests.dll" id="1e507f92-a65a-8b69-9b05-d70cc07e749d">
+      <Execution id="e94a9db9-8fdb-4b07-a283-25cce2540d59" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\umm.Library.Tests\release_win-x64\umm.Library.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="umm.Library.Tests.MediaMainIdTests" name="Test_MainId_FromCombinedString_Fails" />
+    </UnitTest>
+    <UnitTest name="Test_FullId_FromCombinedString_Fails (&quot;&quot;)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\umm.library.tests\release_win-x64\umm.library.tests.dll" id="13e471bf-8585-89f3-a9d0-897fa3ab673e">
+      <Execution id="d346abe7-5911-4910-990a-2917f653586f" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\umm.Library.Tests\release_win-x64\umm.Library.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="umm.Library.Tests.MediaFullIdTests" name="Test_FullId_FromCombinedString_Fails" />
+    </UnitTest>
+    <UnitTest name="Test_FullId_FromCombinedString_Succeeds (&quot;vendor.content&quot;,&quot;vendor&quot;,&quot;content&quot;,&quot;&quot;)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\umm.library.tests\release_win-x64\umm.library.tests.dll" id="1954043b-9b98-8d06-b9f6-fefc9f600e4a">
+      <Execution id="dfc13aae-1497-419d-9b95-67dc56711ea2" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\umm.Library.Tests\release_win-x64\umm.Library.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="umm.Library.Tests.MediaFullIdTests" name="Test_FullId_FromCombinedString_Succeeds" />
+    </UnitTest>
+    <UnitTest name="Test_MainId_FromCombinedString_Fails (&quot;vendor.content.part&quot;)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\umm.library.tests\release_win-x64\umm.library.tests.dll" id="1c6d3616-c264-8901-9c85-d2cc0be827c3">
+      <Execution id="56f7be04-0cec-4cf8-8db8-24f0f44e12fd" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\umm.Library.Tests\release_win-x64\umm.Library.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="umm.Library.Tests.MediaMainIdTests" name="Test_MainId_FromCombinedString_Fails" />
+    </UnitTest>
+    <UnitTest name="Test_MainId_ToCombinedString (&quot;vendor&quot;,&quot;content&quot;,&quot;vendor.content&quot;)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\umm.library.tests\release_win-x64\umm.library.tests.dll" id="10891ea7-c1c8-8d48-97f1-f7941c4c1465">
+      <Execution id="3e82e823-b3a5-4a5c-adfd-4576fe21c327" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\umm.Library.Tests\release_win-x64\umm.Library.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="umm.Library.Tests.MediaMainIdTests" name="Test_MainId_ToCombinedString" />
+    </UnitTest>
+    <UnitTest name="Test_FullId_FromCombinedString_Fails (&quot;vendor&quot;)" storage="d:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\umm.library.tests\release_win-x64\umm.library.tests.dll" id="1e536d23-a4ef-8a29-8d92-cb0e183bbf0a">
+      <Execution id="09fd5ea8-1f9f-41ad-8a1d-0be2472cf1a7" />
+      <TestMethod codeBase="D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\umm.Library.Tests\release_win-x64\umm.Library.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="umm.Library.Tests.MediaFullIdTests" name="Test_FullId_FromCombinedString_Fails" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="10891ea7-c1c8-8d48-97f1-f7941c4c1465" executionId="3e82e823-b3a5-4a5c-adfd-4576fe21c327" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1e507f92-a65a-8b69-9b05-d70cc07e749d" executionId="e94a9db9-8fdb-4b07-a283-25cce2540d59" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1b196890-d513-8f3f-b0fc-33df65e64028" executionId="2c720eb2-4a68-4177-bb29-963bf101bf06" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1c6d3616-c264-8901-9c85-d2cc0be827c3" executionId="56f7be04-0cec-4cf8-8db8-24f0f44e12fd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="163250cb-97e1-8765-9d5c-47e4dbc79399" executionId="0b4b70ef-47c8-4488-9b62-738975489a33" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1e536d23-a4ef-8a29-8d92-cb0e183bbf0a" executionId="09fd5ea8-1f9f-41ad-8a1d-0be2472cf1a7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1812fa91-4b40-8d2c-a06f-33e38a680aa2" executionId="0db8497e-487d-4771-ba89-e93774fec994" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="18e21466-8bf4-8517-81c0-a3d671980bfe" executionId="a9c9d52b-b764-4d8e-9670-b9e5195abc30" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1954043b-9b98-8d06-b9f6-fefc9f600e4a" executionId="dfc13aae-1497-419d-9b95-67dc56711ea2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="13e471bf-8585-89f3-a9d0-897fa3ab673e" executionId="d346abe7-5911-4910-990a-2917f653586f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="10" executed="10" passed="10" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>Test Parallelization enabled for D:\a\dotnet-monorepo\dotnet-monorepo\src\artifacts\bin\umm.Library.Tests\release_win-x64\umm.Library.Tests.dll (Workers: 4, Scope: ClassLevel)&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>
