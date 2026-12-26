@@ -17,6 +17,7 @@ internal sealed class BrowserHtmlClient : IHtmlClient, IAsyncDisposable
     private IBrowser? _browser;
     private IBrowserContext? _browserContext;
     private IPage? _page;
+    private bool _userAgentChangePending;
 
     public BrowserHtmlClient(IPlaywright playwright, IOptionsSnapshot<BrowserHtmlClientOptions>? options = null)
     {
@@ -28,7 +29,15 @@ internal sealed class BrowserHtmlClient : IHtmlClient, IAsyncDisposable
 
     public Uri? BaseUri { get; set; }
 
-    public string? UserAgent { get; set; }
+    public string? UserAgent
+    {
+        get;
+        set
+        {
+            field = value;
+            _userAgentChangePending = true;
+        }
+    }
 
     public async ValueTask DisposeAsync()
     {
@@ -82,6 +91,20 @@ internal sealed class BrowserHtmlClient : IHtmlClient, IAsyncDisposable
         {
             Headless = false,
         }).ConfigureAwait(false);
+        if (_userAgentChangePending)
+        {
+            if (_page is not null)
+            {
+                await _page.CloseAsync().ConfigureAwait(false);
+                _page = null;
+            }
+            if (_browserContext is not null)
+            {
+                await _browserContext.DisposeAsync().ConfigureAwait(false);
+                _browserContext = null;
+            }
+            _userAgentChangePending = false;
+        }
         _browserContext ??= await _browser.NewContextAsync(new()
         {
             UserAgent = UserAgent,
