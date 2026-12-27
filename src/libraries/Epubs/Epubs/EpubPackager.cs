@@ -227,24 +227,42 @@ public sealed class EpubPackager
         if (relativeFileNameOverrides is null) return;
         XElement? html = xhtmlDocument.Element((XNamespace)EpubXmlNamespaces.Xhtml + "html");
         if (html is null) return;
-        AdjustXhtmlElementReferences("script", "src", relativeFileNameOverrides, html, xhtmlPath);
-        AdjustXhtmlElementReferences("link", "href", relativeFileNameOverrides, html, xhtmlPath);
-        AdjustXhtmlElementReferences("a", "href", relativeFileNameOverrides, html, xhtmlPath);
-        AdjustXhtmlElementReferences("img", "src", relativeFileNameOverrides, html, xhtmlPath);
+        AdjustXhtmlElementsReference("script", "src", relativeFileNameOverrides, html, xhtmlPath);
+        AdjustXhtmlElementsReference("link", "href", relativeFileNameOverrides, html, xhtmlPath);
+        AdjustXhtmlElementsReference("a", "href", relativeFileNameOverrides, html, xhtmlPath);
+        AdjustXhtmlElementsReference("img", "src", relativeFileNameOverrides, html, xhtmlPath);
+        AdjustElementsReference((XNamespace)EpubXmlNamespaces.Svg + "image", (XNamespace)EpubXmlNamespaces.Xlink + "href",
+            relativeFileNameOverrides, html, xhtmlPath);
+        AdjustXhtmlElementsReference("audio", "src", relativeFileNameOverrides, html, xhtmlPath);
+        AdjustXhtmlElementsReference("video", "src", relativeFileNameOverrides, html, xhtmlPath);
+        AdjustXhtmlElementsReferences("source", ["src", "srcset"], relativeFileNameOverrides, html, xhtmlPath);
     }
 
     private static void AdjustElementReference(XElement element, XName attributeName,
         Dictionary<string, string?> relativeFileNameOverrides, EpubPath filePath)
     {
+        AdjustElementReferences(element, [attributeName], relativeFileNameOverrides, filePath);
+    }
+
+    private static void AdjustElementReferences(XElement element, IEnumerable<XName> attributeNames,
+        Dictionary<string, string?> relativeFileNameOverrides, EpubPath filePath)
+    {
         EpubPath directoryPath = filePath.Parent;
-        string? reference = element.Attribute(attributeName)?.Value;
-        if (string.IsNullOrWhiteSpace(reference)) return;
-        string[] referenceParts = reference.Split('#');
-        string path = referenceParts[0];
-        EpubPath absolutePath = directoryPath.Resolve(path);
-        string normalizedRelativePath = absolutePath.GetRelativePath(directoryPath).ToString();
-        if (relativeFileNameOverrides.TryGetValue(normalizedRelativePath, out string? overridePath))
+        foreach (XName attributeName in attributeNames)
         {
+            string? reference = element.Attribute(attributeName)?.Value;
+            if (string.IsNullOrWhiteSpace(reference))
+            {
+                continue;
+            }
+            string[] referenceParts = reference.Split('#');
+            string path = referenceParts[0];
+            EpubPath absolutePath = directoryPath.Resolve(path);
+            string normalizedRelativePath = absolutePath.GetRelativePath(directoryPath).ToString();
+            if (!relativeFileNameOverrides.TryGetValue(normalizedRelativePath, out string? overridePath))
+            {
+                continue;
+            }
             if (string.IsNullOrWhiteSpace(overridePath))
             {
                 element.Remove();
@@ -257,14 +275,35 @@ public sealed class EpubPackager
         }
     }
 
-    private static void AdjustXhtmlElementReferences(string elementName, string attributeName,
+    private static void AdjustElementsReference(XName elementName, XName attributeName,
         Dictionary<string, string?> relativeFileNameOverrides,
         XElement htmlElement, EpubPath xhtmlPath)
     {
-        foreach (XElement element in htmlElement.Descendants((XNamespace)EpubXmlNamespaces.Xhtml + elementName).ToList())
+        AdjustElementsReferences(elementName, [attributeName], relativeFileNameOverrides, htmlElement, xhtmlPath);
+    }
+
+    private static void AdjustElementsReferences(XName elementName, IEnumerable<XName> attributeNames,
+        Dictionary<string, string?> relativeFileNameOverrides,
+        XElement htmlElement, EpubPath xhtmlPath)
+    {
+        foreach (XElement element in htmlElement.Descendants(elementName).ToList())
         {
-            AdjustElementReference(element, attributeName, relativeFileNameOverrides, xhtmlPath);
+            AdjustElementReferences(element, attributeNames, relativeFileNameOverrides, xhtmlPath);
         }
+    }
+
+    private static void AdjustXhtmlElementsReference(string elementName, string attributeName,
+        Dictionary<string, string?> relativeFileNameOverrides,
+        XElement htmlElement, EpubPath xhtmlPath)
+    {
+        AdjustXhtmlElementsReferences(elementName, [attributeName], relativeFileNameOverrides, htmlElement, xhtmlPath);
+    }
+
+    private static void AdjustXhtmlElementsReferences(string elementName, IEnumerable<string> attributeNames,
+        Dictionary<string, string?> relativeFileNameOverrides,
+        XElement htmlElement, EpubPath xhtmlPath)
+    {
+        AdjustElementsReferences((XNamespace)EpubXmlNamespaces.Xhtml + elementName, attributeNames.Select(XName.Get), relativeFileNameOverrides, htmlElement, xhtmlPath);
     }
 
     private async Task<ImmutableArray<XhtmlProperties>> WriteXhtmlFilesAsync(EpubContents contents, IDirectory outputDirectory, CancellationToken cancellationToken)
