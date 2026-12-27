@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="38506751-a84b-4a16-81d6-0dff7383e35e" name="@sat12-bq160-fee1434a-d547-40b6-b451-958324c42052-F25A2A125B20 2026-12-27 23:05:44" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-27T23:05:44.2590000+00:00" queuing="2026-12-27T23:05:44.2590000+00:00" start="2026-12-27T23:05:43.7824110+00:00" finish="2026-12-27T23:05:44.2639180+00:00" />
+  <TestSettings name="default" id="d00deafd-0db4-4284-a6c3-6c641686d9b6">
+    <Deployment runDeploymentRoot="_sat12-bq160-fee1434a-d547-40b6-b451-958324c42052-F25A2A125B20_2026-12-27_23_05_44" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="e7716b50-015c-403b-9edd-abd27120572a" testId="116eae1f-9144-82c5-aecc-984dcda3184f" testName="TestMultipleFileExtensionsForOneMediaType" computerName="sat12-bq160-fee1434a-d547-40b6-b451-958324c42052-F25A2A125B20" duration="00:00:00.0066170" startTime="2026-12-27T23:05:44.2043580+00:00" endTime="2026-12-27T23:05:44.2139250+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e7716b50-015c-403b-9edd-abd27120572a" />
+    <UnitTestResult executionId="7bd8f435-ab9a-4ca3-8a2e-56dfbe9a3cbc" testId="16871a75-76f2-8de3-b59a-d29b6a96b288" testName="TestNoEmptyArrays" computerName="sat12-bq160-fee1434a-d547-40b6-b451-958324c42052-F25A2A125B20" duration="00:00:00.0107317" startTime="2026-12-27T23:05:44.1751800+00:00" endTime="2026-12-27T23:05:44.2000330+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7bd8f435-ab9a-4ca3-8a2e-56dfbe9a3cbc" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="TestNoEmptyArrays" storage="/users/runner/work/dotnet-monorepo/dotnet-monorepo/src/artifacts/bin/mediatypes.tests/release_osx-arm64/mediatypes.tests.dll" id="16871a75-76f2-8de3-b59a-d29b6a96b288">
+      <Execution id="7bd8f435-ab9a-4ca3-8a2e-56dfbe9a3cbc" />
+      <TestMethod codeBase="/Users/runner/work/dotnet-monorepo/dotnet-monorepo/src/artifacts/bin/MediaTypes.Tests/release_osx-arm64/MediaTypes.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="MediaTypes.Tests.MediaTypeFileExtensionsMappingTests" name="TestNoEmptyArrays" />
+    </UnitTest>
+    <UnitTest name="TestMultipleFileExtensionsForOneMediaType" storage="/users/runner/work/dotnet-monorepo/dotnet-monorepo/src/artifacts/bin/mediatypes.tests/release_osx-arm64/mediatypes.tests.dll" id="116eae1f-9144-82c5-aecc-984dcda3184f">
+      <Execution id="e7716b50-015c-403b-9edd-abd27120572a" />
+      <TestMethod codeBase="/Users/runner/work/dotnet-monorepo/dotnet-monorepo/src/artifacts/bin/MediaTypes.Tests/release_osx-arm64/MediaTypes.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="MediaTypes.Tests.MediaTypeFileExtensionsMappingTests" name="TestMultipleFileExtensionsForOneMediaType" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="116eae1f-9144-82c5-aecc-984dcda3184f" executionId="e7716b50-015c-403b-9edd-abd27120572a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="16871a75-76f2-8de3-b59a-d29b6a96b288" executionId="7bd8f435-ab9a-4ca3-8a2e-56dfbe9a3cbc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="2" executed="2" passed="2" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>Test Parallelization enabled for /Users/runner/work/dotnet-monorepo/dotnet-monorepo/src/artifacts/bin/MediaTypes.Tests/release_osx-arm64/MediaTypes.Tests.dll (Workers: 3, Scope: ClassLevel)
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>
