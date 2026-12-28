@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.IO;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
 using umm.Library;
@@ -22,6 +23,7 @@ internal sealed class GithubEpubUpdateMetadata : ISerializableMetadata<GithubEpu
     public required Release Release { get; init; }
     public required ReleaseAsset ReleaseAsset { get; init; }
 
+    [JsonIgnore]
     public string? LastUpdated => ReleaseAsset.UpdatedAt;
 
     public static async Task<GithubEpubUpdateMetadata> FromJsonAsync(Stream stream, CancellationToken cancellationToken = default)
